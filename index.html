@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Shop Asoherbs herbal wellness products. Fallosure Kit with free delivery within Nigeria.">
-<title>ASOHERBS | Fertility & Wellness Home</title>
+<meta name="description" content="Asoherbs Nutraceuticals Ltd. is a Nigerian nutraceutical company developing herbal wellness products and food-based solutions.">
+<title>Asoherbs Nutraceuticals Ltd. | Herbal Wellness & Nutraceuticals</title>
 <style>
 :root{--green:#008037;--leaf:#689F38;--cream:#FAFFF7;--gold:#F6BC00;--ink:#183323;--muted:#66756a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
 a{color:inherit}.topline{background:var(--green);color:white;text-align:center;padding:8px 12px;font-size:13px}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e4eadf;padding:14px max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-weight:900;color:var(--green);font-size:25px;letter-spacing:.5px;line-height:1.1}.logo small{display:block;font-size:9px;letter-spacing:1.2px;color:var(--muted);margin-top:5px}
+.logo{display:flex;align-items:center;max-width:230px}.logo img{display:block;width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left center}
 nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;font-size:14px;font-weight:700}
 .cartbtn,.btn{border:0;border-radius:8px;background:var(--green);color:#fff;padding:13px 19px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .cartbtn{white-space:nowrap}.btn.gold{background:var(--gold);color:var(--ink)}
-.hero{background:linear-gradient(120deg,#edf6e9,#fff8e6);padding:70px 5%;text-align:center}.hero-inner{max-width:850px;margin:auto}
+.hero{background:linear-gradient(120deg,#edf6e9,#fff8e6);padding:66px 5% 58px;text-align:center}.hero-inner{max-width:940px;margin:auto}.hero h1{max-width:850px;margin:14px auto 18px}.hero .eyebrow{font-size:clamp(14px,2vw,18px);letter-spacing:.5px;font-weight:900;color:var(--green)}.hero .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}.hero .hero-note{font-size:14px;margin-top:15px}.btn.outline{background:#fff;color:var(--green);border:1px solid var(--green)}
 .eyebrow{color:var(--leaf);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:clamp(34px,6vw,58px);line-height:1.08;color:var(--green);margin:13px 0 18px}
 .hero p{font-size:18px;max-width:680px;margin:0 auto 25px;color:#435448}
@@ -31,32 +31,98 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}select,inpu
 .contact{text-align:center;background:#eef6eb}.contact p{color:var(--muted)}
 footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p{margin:6px 0;color:#e5f0e5;font-size:14px}
 .overlay{display:none;position:fixed;inset:0;background:#07170dcc;z-index:20;align-items:center;justify-content:center;padding:16px}.panel{background:white;border-radius:14px;width:min(100%,520px);max-height:90vh;overflow:auto;padding:25px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel h2{color:var(--green);margin:0}.xbtn{border:0;border-radius:7px;padding:8px 12px;cursor:pointer}.cartrow{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e8eee5}.total{font-size:22px;font-weight:900;margin:18px 0}.empty{color:var(--muted);padding:20px 0}.checkout-note{font-size:12px;color:var(--muted)}
-@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}nav a{font-size:13px}.product{grid-template-columns:1fr}.productphoto{min-height:250px}.perkgrid{grid-template-columns:1fr}.hero{padding:55px 6%}}
+.product .details h3{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:10px 0 14px}.product .sellingpoints{font-size:16px;line-height:1.8}.product .price{font-size:clamp(30px,4vw,40px);font-weight:900;color:var(--green);margin:12px 0}.product .btn{font-size:16px;padding:15px 25px}.product .tag{display:inline-block;background:#edf6e9;color:var(--green);padding:7px 11px;border-radius:30px;font-weight:800;font-size:12px;letter-spacing:.7px}.brand-promise{background:#123b25;color:#fff;text-align:center;padding:25px 5%}.brand-promise strong{font-size:clamp(20px,3vw,28px);letter-spacing:.2px}.brand-promise p{margin:5px 0 0;color:#e5f0e5}.product .delivery{font-weight:900;color:var(--green);font-size:16px}.hero .btn{min-width:190px}@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}nav a{font-size:13px}.product{grid-template-columns:1fr}.productphoto{min-height:250px}.perkgrid{grid-template-columns:1fr}.hero{padding:55px 6%}}
+
+.contentgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.infocard{background:#fff;border:1px solid #e5ebdf;border-radius:14px;padding:25px}
+.infocard h3{color:var(--green);margin-top:0}
+.product .details h3{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:10px 0 14px}.product .sellingpoints{font-size:16px;line-height:1.8}.product .price{font-size:clamp(30px,4vw,40px);font-weight:900;color:var(--green);margin:12px 0}.product .btn{font-size:16px;padding:15px 25px}.product .tag{display:inline-block;background:#edf6e9;color:var(--green);padding:7px 11px;border-radius:30px;font-weight:800;font-size:12px;letter-spacing:.7px}.brand-promise{background:#123b25;color:#fff;text-align:center;padding:25px 5%}.brand-promise strong{font-size:clamp(20px,3vw,28px);letter-spacing:.2px}.brand-promise p{margin:5px 0 0;color:#e5f0e5}.product .delivery{font-weight:900;color:var(--green);font-size:16px}.hero .btn{min-width:190px}@media(max-width:760px){.contentgrid{grid-template-columns:1fr}}
+
+.fallosure-details{max-width:1000px;margin:42px auto 0}
+.detail-block{background:#fff;border:1px solid #e5ebdf;border-radius:16px;padding:clamp(22px,4vw,38px);margin:22px 0}
+.detail-block h2{color:var(--green);font-size:clamp(23px,3.5vw,31px);line-height:1.2;margin:0 0 16px}
+.detail-block h3{color:var(--green);margin:22px 0 8px}
+.detail-block h4{color:#244b32;margin:18px 0 6px}
+.detail-block p,.detail-block li{color:#435448}
+.detail-block li{margin:7px 0}
+.gallery{display:block!important;padding:16px!important}
+.gallery figure{margin:0;background:#fff;border-radius:12px;overflow:hidden}
+.gallery-main img{width:100%;height:auto;max-height:none;display:block;object-fit:contain}
+.gallery-secondary{margin-top:14px!important;padding:12px}
+.gallery-secondary img{width:100%;height:auto;max-height:320px;object-fit:contain;display:block}
+.gallery-secondary figcaption{text-align:center;font-size:13px;color:var(--muted);padding:8px}
+.recommended{border:2px solid var(--gold)}
+.order-block>.btn{margin-top:18px}
+.closing-line{font-weight:800;color:var(--green)}
+@media(max-width:760px){.gallery{min-height:0!important}.gallery-secondary img{max-height:260px}}
+
+
+.founder-profile{margin:30px 0 0;display:grid;grid-template-columns:minmax(180px,.7fr) 2fr;gap:20px;align-items:start}
+.founder-heading h3{color:var(--green);font-size:clamp(22px,3vw,28px);margin:0 0 8px}
+.founder-heading p{color:var(--muted);margin:0}
+.founder-profile .infocard{margin:0}
+@media(max-width:700px){.founder-profile{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="topline">FREE DELIVERY WITHIN NIGERIA ON FALLOSURE KIT BUNDLES</div>
+<div class="topline">FREE DELIVERY NATIONWIDE</div>
 <header>
-  <a class="logo" href="#home" style="text-decoration:none">ASOHERBS<small>FERTILITY &amp; WELLNESS HOME</small></a>
-  <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <a class="logo" href="#home" aria-label="Asoherbs Nutraceuticals Ltd. home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#shop">Products</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
   <button class="cartbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 <main>
 <section class="hero" id="home"><div class="hero-inner">
-  <div class="eyebrow">Bridging Traditional Wisdom and Modern Wellness</div>
-  <h1>Thoughtful herbal wellness, delivered to your door.</h1>
-  <p>Welcome to Asoherbs Fertility &amp; Wellness Home. Explore our products and place your order online with convenient nationwide delivery.</p>
-  <a class="btn" href="#shop">Shop Fallosure Kit</a>
+  <div class="eyebrow"><strong>Bridging Traditional Wisdom and Modern Wellness</strong></div>
+  <h1>Diagnosed of hydrosalpinx? Discover the Asoherbs Fallosure Kit</h1>
+  <p>A structured 90-day, five-component herbal wellness programme, thoughtfully presented in three 30-day kits. Explore the programme, choose your bundle and order directly from Asoherbs Nutraceuticals Ltd.</p>
+  <div class="hero-cta"><a class="btn" href="#shop">Explore Fallosure Kit</a><a class="btn outline" href="#about">Discover Asoherbs</a></div>
+  <p class="hero-note"><strong>FREE DELIVERY NATIONWIDE</strong></p>
 </div></section>
+<div class="brand-promise"><strong>Bridging Traditional Wisdom and Modern Wellness</strong><p>Thoughtfully developed herbal wellness products from Asoherbs Nutraceuticals Ltd.</p></div>
+
+<section class="wrap" id="about">
+ <div class="sectionhead"><h2>About Asoherbs Nutraceuticals Ltd.</h2><p>Bridging traditional wisdom and modern wellness.</p></div>
+ <div class="contentgrid">
+  <article class="infocard"><h3>Who We Are</h3><p>Asoherbs Nutraceuticals Ltd. is a Nigerian nutraceutical company focused on the development and production of herbal wellness products and food-based solutions. We draw inspiration from traditional herbal knowledge and combine it with a commitment to quality, innovation and responsible product development.</p><p>Our work centres on harnessing the potential of natural ingredients to develop thoughtfully formulated products that support different aspects of health and wellbeing.</p></article>
+  <article class="infocard"><h3>Our Mission &amp; Vision</h3><p><strong>Our Mission:</strong> To make quality herbal and food products accessible to all through innovation, responsible formulation and a commitment to natural wellness.</p><p><strong>Our Vision:</strong> To become a trusted name in the nutraceutical industry, advancing natural health solutions and contributing to a healthier society.</p></article>
+ </div>
+
+ <div class="founder-profile">
+  <div class="founder-heading"><h3>Founder &amp; Chief Executive Officer</h3><p>Leadership guided by natural health, nutraceutical development and a commitment to wellness.</p></div>
+  <article class="infocard">
+   <h3>Oluwabukola Davies</h3>
+   <p><strong>Founder &amp; Chief Executive Officer, Asoherbs Nutraceuticals Ltd.</strong></p>
+   <p>Oluwabukola Davies is a natural health practitioner with a strong interest in herbal medicine, nutraceutical development and holistic wellness. She has undertaken professional training in natural health and brings a multidisciplinary perspective to her work in herbal wellness and product development.</p>
+   <p>She is a Professional Member of the National Institute of Food Science and Technology (NIFST) and a Licensed Food Professional under the Nigerian Council of Food Science and Technology (NiCFoST).</p>
+   <p>She also heads Asoherbs Fertility &amp; Wellness Home, the wellness service centre operated by Asoherbs Nutraceuticals Ltd.</p>
+  </article>
+ </div>
+
+</section>
+<section class="perks" id="services"><div class="wrap"><div class="sectionhead"><h2>Our Services</h2><p>Product development and complementary wellness services.</p></div>
+ <div class="contentgrid">
+  <article class="infocard"><h3>Nutraceuticals &amp; Product Development</h3><p>We develop herbal wellness products and food-based solutions with an emphasis on thoughtful formulation, quality and consumer wellbeing.</p></article>
+  <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
+ </div></div></section>
+
+
 <section class="wrap" id="shop">
-  <div class="sectionhead"><h2>Featured Product</h2><p>Explore the Asoherbs Fallosure Kit</p></div>
+  <div class="sectionhead"><h2>ASOHERBS FALLOSURE KIT</h2><p>90-Day Herbal Reproductive Wellness Programme</p></div>
   <article class="product">
-    <div class="productphoto"><img src="fallosure-kit.png" alt="Asoherbs Fallosure Kit product pack"></div>
+    <div class="productphoto gallery">
+      <figure class="gallery-main"><img src="fallosure-kit-main.jpg" alt="Asoherbs Fallosure Kit — 90-day herbal tubal wellness programme"></figure>
+      <figure class="gallery-secondary"><img src="fallosure-kit.png" alt="Asoherbs Fallosure Kit product pack, secondary product photograph"><figcaption>Fallosure Kit product pack</figcaption></figure>
+    </div>
     <div class="details">
       <span class="tag">ASOHERBS SIGNATURE KIT</span>
       <h3>Fallosure Kit</h3>
-      <p>A five-pack herbal wellness programme presented by Asoherbs.</p>
-      <ul class="sellingpoints"><li>Complete five-pack kit</li><li>Clear bundle pricing</li><li>Free delivery within Nigeria on the bundles below</li></ul>
+      <p><strong>Take a structured approach to your reproductive health with Asoherbs Fallosure Kit.</strong></p>
+      <p>Hydrosalpinx. Recurring ovarian cysts. Hemorrhagic ovarian cysts.</p>
+      <p>These reproductive health concerns can be frustrating, especially when you are trying to understand your fertility and plan your next steps.</p>
+      <p>Asoherbs Fallosure Kit is a specially developed multi-component herbal programme designed to support reproductive and pelvic wellness through a coordinated 30-day cycle-based protocol.</p>
+      <p>It brings together carefully selected herbal preparations, oral herbal support and a rectal herbal enema component in one structured programme.</p>
+      <p><strong>One kit covers 30 days. Three kits complete the recommended 90-day programme.</strong></p>
       <label for="bundle">Choose your bundle</label>
       <select id="bundle" onchange="updatePrice()">
         <option value="1">1 Kit — ₦167,000</option>
@@ -64,15 +130,102 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
         <option value="3">3 Kits — ₦467,000</option>
       </select>
       <div class="price" id="price">₦167,000</div>
-      <p class="delivery">✓ FREE DELIVERY WITHIN NIGERIA</p>
+      <p class="delivery">✓ FREE DELIVERY NATIONWIDE</p>
       <button class="btn" onclick="addToCart()">Add to Cart</button>
-      <p class="smallprint">Product information is for general information. Individual experiences may vary. This product is not a substitute for medical diagnosis or treatment.</p>
     </div>
   </article>
+
+  <div class="fallosure-details">
+    <section class="detail-block">
+      <h2>WHAT MAKES FALLOSURE DIFFERENT?</h2>
+      <p>Fallosure is not built around just one herbal preparation. It combines complementary components into a coordinated programme.</p>
+      <p>Each component has a defined place in the overall protocol.</p>
+      <h3>WHAT IS INSIDE YOUR FALLOSURE KIT?</h3>
+      <h4>1. Herbal Pack 1 – First Phase Support</h4>
+      <p>The first phase begins on Cycle Day 1 and introduces the programme's initial herbal preparation. Its role within the programme is to provide the first stage of oral herbal support and establish the foundation for the subsequent phases.</p>
+      <h4>2. Herbal Pack 2 – Second Phase Support</h4>
+      <p>The second phase continues the programme with a complementary herbal preparation. It forms part of the coordinated approach to reproductive and pelvic wellness throughout the menstrual cycle.</p>
+      <h4>3. Herbal Pack 3 – Third Phase Support</h4>
+      <p>The third phase completes the 30-day herbal cycle. It provides the final stage of the monthly programme before the next menstrual cycle and the beginning of another kit.</p>
+      <h4>4. Herbal Enema Pack – Rectal Herbal Support</h4>
+      <p>The Fallosure herbal enema is an important component of the programme. It is administered rectally as directed in the treatment guide and complements the oral herbal preparations.</p>
+      <h4>5. Notoginseng Powder – Additional Herbal Component</h4>
+      <p>The kit includes Notoginseng powder as part of its multi-component formulation. It is supplied as a concentrated herbal preparation with its own prescribed daily dosage.</p>
+    </section>
+    <section class="detail-block">
+      <h2>HOW TO USE YOUR FALLOSURE KIT</h2>
+      <p>One Fallosure Kit is designed to cover 30 days, beginning from the first day of menstruation.</p>
+      <p>The programme follows a cycle-based schedule:</p>
+      <ul>
+        <li><strong>Cycle Days 1–10:</strong> Pack 1.</li>
+        <li><strong>Cycle Days 11–20:</strong> Pack 2.</li>
+        <li><strong>Cycle Days 21–30:</strong> Pack 3.</li>
+        <li><strong>Cycle Days 5–14:</strong> Rectal herbal enema, according to the supplied instructions.</li>
+        <li><strong>Notoginseng powder:</strong> One flat scoop daily, as directed.</li>
+      </ul>
+      <p>Follow the supplied dosage instructions for each preparation.</p>
+      <h3>HOW TO ADMINISTER THE HERBAL ENEMA</h3>
+      <p>The Fallosure enema is administered rectally.</p>
+      <ol>
+        <li>Prepare the herbal enema according to the instructions supplied with your kit.</li>
+        <li>Allow the preparation to reach the instructed temperature.</li>
+        <li>Use the designated clean enema equipment.</li>
+        <li>Administer rectally, following the prescribed quantity and technique.</li>
+        <li>Clean and store the equipment appropriately after use.</li>
+      </ol>
+      <p>Follow the supplied enema guide for the exact preparation quantity, administration volume and schedule.</p>
+    </section>
+    <section class="detail-block">
+      <h2>WHY THREE KITS ARE RECOMMENDED</h2>
+      <div class="contentgrid">
+        <article class="infocard"><h3>ONE KIT = 30 DAYS</h3><p>The first month introduces you to the complete cycle-based programme.</p></article>
+        <article class="infocard"><h3>THREE KITS = 90 DAYS</h3><p>For women undertaking the full Fallosure programme, we recommend three consecutive kits for 90 days of consistent use.</p></article>
+      </div>
+      <p>Consistency is an important part of following a structured herbal programme. Completing the recommended duration allows you to follow the protocol across three menstrual cycles and assess your progress over time.</p>
+      <p><strong>Our recommendation: Choose the three-kit option for the complete 90-day programme.</strong></p>
+    </section>
+    <section class="detail-block">
+      <h2>WHAT SOME WOMEN HAVE REPORTED DURING USE</h2>
+      <p>Every woman's experience is individual, but some observations have been shared during Fallosure use.</p>
+      <h3>Watery vaginal discharge</h3><p>Some users have reported episodes of watery vaginal discharge once or twice during the programme.</p>
+      <h3>Earlier menstruation</h3><p>Some users have reported that their menstruation arrived earlier than expected during the first month.</p>
+      <p>These are experiences reported by users during their programme.</p>
+    </section>
+    <section class="detail-block">
+      <h2>OUR CUSTOMER FOLLOW-UP EXPERIENCE</h2>
+      <p>At Asoherbs, we encourage customers to monitor their progress and carry out appropriate follow-up assessments.</p>
+      <p>In our reported customer follow-ups, approximately <strong>7 out of every 10 users who underwent repeat HSG assessment reported no hydrosalpinx on their subsequent assessment.</strong></p>
+      <p>We have also received encouraging reports of improved hemorrhagic ovarian cyst findings on follow-up imaging.</p>
+      <p>These customer experiences are an important part of our ongoing follow-up programme.</p>
+    </section>
+    <section class="detail-block">
+      <h2>WHO IS FALLOSURE FOR?</h2>
+      <p>Fallosure is designed for women seeking structured herbal reproductive wellness support, particularly those concerned about:</p>
+      <ul><li>Hydrosalpinx.</li><li>Recurring ovarian cysts.</li><li>Hemorrhagic ovarian cysts.</li><li>Pelvic and reproductive wellness.</li><li>Preparing for the next stage of their fertility journey.</li></ul>
+    </section>
+    <section class="detail-block order-block">
+      <h2>CHOOSE YOUR FALLOSURE PROGRAMME</h2>
+      <div class="contentgrid">
+        <article class="infocard"><h3>OPTION 1: ONE-MONTH STARTER</h3><p><strong>1 Fallosure Kit</strong><br>30 days of use.</p><p class="price">₦167,000</p></article>
+        <article class="infocard recommended"><span class="tag">RECOMMENDED OPTION</span><h3>OPTION 2: COMPLETE 90-DAY PROGRAMME</h3><p><strong>3 Fallosure Kits</strong><br>90 days of consistent use.</p><p class="price">₦467,000</p><p><strong>Recommended option: Three kits.</strong></p></article>
+      </div>
+      <button class="btn" onclick="document.getElementById('bundle').value='3';updatePrice();document.getElementById('shop').scrollIntoView({behavior:'smooth'});">Choose the 90-Day Programme</button>
+    </section>
+    <section class="detail-block order-block">
+      <h2>START YOUR FALLOSURE JOURNEY TODAY</h2>
+      <p>Your reproductive health deserves attention, consistency and a structured approach.</p>
+      <p>Let Asoherbs guide you through a coordinated herbal wellness programme.</p>
+      <p><strong>Order your Asoherbs Fallosure Kit today.</strong></p>
+      <p><strong>ASOHERBS FERTILITY &amp; WELLNESS HOME</strong><br>Asoherbs Nutraceuticals Ltd.</p>
+      <p>Website: <a href="https://asoherbs.com">https://asoherbs.com</a><br>Email: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a><br>WhatsApp: 09067894339</p>
+      <p class="closing-line">One kit. Thirty days. Three kits. Ninety days. A structured approach to reproductive wellness.</p>
+      <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Order via WhatsApp</a>
+    </section>
+  </div>
 </section>
 <section class="perks"><div class="wrap">
   <div class="sectionhead"><h2>Shopping with Asoherbs</h2><p>A straightforward way to explore and order our products.</p></div>
-  <div class="perkgrid"><div class="perk"><h3>Convenient Ordering</h3><p>Select your bundle and add it to your shopping cart.</p></div><div class="perk"><h3>Free Nationwide Delivery</h3><p>Delivery is included in the displayed Fallosure Kit bundle prices.</p></div><div class="perk"><h3>Customer Support</h3><p>Contact our team if you need help with an order.</p></div></div>
+  <div class="perkgrid"><div class="perk"><h3>Convenient Ordering</h3><p>Select your bundle and add it to your shopping cart.</p></div><div class="perk"><h3>Free Nationwide Delivery</h3><p>Free delivery nationwide.</p></div><div class="perk"><h3>Customer Support</h3><p><a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br><a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p></div></div>
 </div></section>
 <section class="wrap" id="reviews"><div class="sectionhead"><h2>Customer Reviews</h2><p>Read and share genuine shopping experiences.</p></div>
   <div class="reviews">
@@ -89,15 +242,15 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
   </div>
 </section>
 <section class="wrap contact" id="contact"><div class="sectionhead"><h2>Need Assistance?</h2><p>Our team is available for product and order enquiries.</p></div>
-  <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with Asoherbs on WhatsApp</a><p style="margin-top:14px">Email: asoherbs@gmail.com</p>
+  <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with Asoherbs on WhatsApp</a><p style="margin-top:14px">Support: <a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br>General enquiries: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p><p>Phone/WhatsApp: 09067894339</p><p>Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja, Nigeria.</p>
 </section>
 </main>
-<footer><h2>ASOHERBS FERTILITY &amp; WELLNESS HOME</h2><p>Bridging Traditional Wisdom and Modern Wellness.</p><p>© 2026 Asoherbs Nutraceuticals Ltd. All rights reserved.</p></footer>
+<footer><h2>ASOHERBS NUTRACEUTICALS LTD.</h2><p><strong>Bridging Traditional Wisdom and Modern Wellness.</strong></p><p>Asoherbs Fertility &amp; Wellness Home — A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</p><p>© 2026 Asoherbs Nutraceuticals Ltd. All rights reserved.</p></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="panel">
   <div class="panelhead"><h2>Your Shopping Cart</h2><button class="xbtn" onclick="closeCart()">Close</button></div>
   <div id="cartItems" class="empty">Your cart is empty.</div><div class="total" id="cartTotal">Total: ₦0</div>
   <button class="btn" style="width:100%" onclick="beginCheckout()">Proceed to checkout</button>
-  <p class="checkout-note">Secure Paystack checkout will be enabled after we connect the server-side payment service. No payment is taken on this preview.</p>
+  <p class="checkout-note">You will continue to secure checkout to complete your order.</p>
 </div></div>
 <script>
 const prices={1:167000,2:327000,3:467000};let cart=[];
