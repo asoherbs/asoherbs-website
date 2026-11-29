@@ -108,7 +108,51 @@ function renderCart(){const count=cart.reduce((s,x)=>s+x.quantity*x.count,0);con
 function removeItem(i){cart.splice(i,1);renderCart();}
 function openCart(){document.getElementById("cartOverlay").style.display="flex";}
 function closeCart(){document.getElementById("cartOverlay").style.display="none";}
-function beginCheckout(){alert("The cart is ready. We will connect secure Paystack checkout and order confirmation before accepting live orders.");}
+async function beginCheckout(){
+  if(cart.length !== 1 || cart[0].count !== 1){
+    alert("Please check out one bundle at a time.");
+    return;
+  }
+
+  const name = prompt("Enter your full name:");
+  if(!name || !name.trim()) return;
+
+  const email = prompt("Enter your email address:");
+  if(!email || !email.trim()) return;
+
+  const phone = prompt("Enter your phone number:");
+  if(!phone || !phone.trim()) return;
+
+  const button = document.querySelector("#cartOverlay .btn");
+  button.disabled = true;
+  button.textContent = "Connecting to Paystack...";
+
+  try {
+    const response = await fetch("/api/initialize", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        bundle: cart[0].quantity,
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim()
+      })
+    });
+
+    const result = await response.json();
+
+    if(!response.ok || !result.authorization_url){
+  throw new Error(result.error || "Unable to initialize payment.");
+}
+
+window.location.href = result.authorization_url;
+
+  } catch(error) {
+    alert(error.message);
+    button.disabled = false;
+    button.textContent = "Proceed to checkout";
+  }
+}
 document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("reviewStatus").textContent="The review database is not connected yet, so your review has not been submitted. We will activate submissions after backend setup.";});
 </script>
 </body>
