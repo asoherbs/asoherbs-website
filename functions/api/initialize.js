@@ -75,8 +75,8 @@ export async function onRequestPost({ request, env }) {
   const phone = String(body.phone || "").trim();
   const address = String(body.address || "").trim();
   const landmark = String(body.landmark || "").trim();
-  const state = String(body.state || "").trim();
   const city = String(body.city || "").trim();
+  const state = String(body.state || "").trim();
 
   if (!name || name.length > 100) {
     return json({ error: "Please provide your full name." }, 400, origin);
@@ -93,12 +93,28 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Please provide a valid phone number." }, 400, origin);
   }
 
+  if (!address || address.length > 300) {
+    return json({ error: "Please provide your complete delivery address." }, 400, origin);
+  }
+
+  if (!city || city.length > 100) {
+    return json({ error: "Please provide your city or town." }, 400, origin);
+  }
+
+  if (!state || state.length > 100) {
+    return json({ error: "Please select your state." }, 400, origin);
+  }
+
+  if (landmark.length > 200) {
+    return json({ error: "Please provide a shorter landmark." }, 400, origin);
+  }
+
   const reference = `ASO-${crypto.randomUUID()}`;
 
   const orderNumber =
     `ASO-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
-  // Record the order before sending the customer to Paystack.
+  // Save the complete order before payment initialization.
   try {
     await env.ORDERS_DB.prepare(`
       INSERT INTO orders (
@@ -119,9 +135,7 @@ export async function onRequestPost({ request, env }) {
         payment_status,
         fulfillment_status
       )
-      VALUES (
-        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'NGN', 'pending', 'pending'
-      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'NGN', 'pending', 'pending')
     `).bind(
       orderNumber,
       reference,
@@ -143,7 +157,7 @@ export async function onRequestPost({ request, env }) {
     }, 500, origin);
   }
 
-  // Initialize payment with Paystack.
+  // Initialize Paystack payment.
   try {
     const response = await fetch(
       "https://api.paystack.co/transaction/initialize",
@@ -163,6 +177,10 @@ export async function onRequestPost({ request, env }) {
             order_number: orderNumber,
             customer_name: name,
             customer_phone: phone,
+            delivery_address: address,
+            delivery_landmark: landmark,
+            delivery_city: city,
+            delivery_state: state,
             product: PRODUCT_NAME,
             quantity: bundle,
             amount_naira: amountKobo / 100
