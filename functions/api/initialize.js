@@ -1,14 +1,16 @@
 
 const PRICES = {
-  1: 167000,
-  2: 327000,
-  3: 467000
+  1: 16700000,
+  2: 32700000,
+  3: 46700000
 };
 
 const ALLOWED_ORIGINS = [
   "https://asoherbs.com",
   "https://www.asoherbs.com"
 ];
+
+const PRODUCT_NAME = "Asoherbs Fallosure Kit";
 
 function json(data, status = 200, origin = "") {
   return new Response(JSON.stringify(data), {
@@ -24,6 +26,7 @@ function json(data, status = 200, origin = "") {
 
 export async function onRequestOptions({ request }) {
   const origin = request.headers.get("Origin") || "";
+
   if (!ALLOWED_ORIGINS.includes(origin)) {
     return new Response(null, { status: 403 });
   }
@@ -46,8 +49,10 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Origin not allowed." }, 403);
   }
 
-  if (!env.PAYSTACK_SECRET_KEY) {
-    return json({ error: "Payment service is not configured." }, 500, origin);
+  if (!env.PAYSTACK_SECRET_KEY || !env.ORDERS_DB) {
+    return json({
+      error: "Payment or order-recording service is not configured."
+    }, 500, origin);
   }
 
   let body;
@@ -59,30 +64,81 @@ export async function onRequestPost({ request, env }) {
   }
 
   const bundle = Number(body.bundle);
-  const amountNaira = PRICES[bundle];
+  const amountKobo = PRICES[bundle];
 
-  if (!amountNaira) {
+  if (!amountKobo) {
     return json({ error: "Invalid product quantity." }, 400, origin);
   }
 
   const name = String(body.name || "").trim();
   const email = String(body.email || "").trim().toLowerCase();
   const phone = String(body.phone || "").trim();
-
+const address = String(body.address || "").trim();
+const landmark = String(body.landmark || "").trim();
+const state = String(body.state || "").trim();
+const city = String(body.city || "").trim();
   if (!name || name.length > 100) {
     return json({ error: "Please provide your full name." }, 400, origin);
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+  if (
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    email.length > 254
+  ) {
     return json({ error: "Please provide a valid email address." }, 400, origin);
   }
 
-  if (phone.length > 30) {
-    return json({ error: "Invalid phone number." }, 400, origin);
+  if (!phone || phone.length > 30) {
+    return json({ error: "Please provide a valid phone number." }, 400, origin);
   }
 
   const reference = `ASO-${crypto.randomUUID()}`;
+  const orderNumber =
+    `ASO-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
+  // Record the order before sending the customer to Paystack.
+  try {
+    await env.ORDERS_DB.prepare(`
+      INSERT INTO orders (
+        order_number,
+        paystack_reference,
+        customer_name,
+        customer_email,
+       customer_phone,
+delivery_address,
+delivery_landmark,
+delivery_state,
+delivery_city,
+product_name,
+        quantity,
+        amount_expected,
+        amount_paid,
+        currency,
+        payment_status,
+        fulfillment_status
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0,
+    `).bind(
+      orderNumber,
+      reference,
+      name,
+      email,
+      phone,
+      address,
+landmark,
+state,
+city,
+      PRODUCT_NAME,
+      bundle,
+      amountKobo
+    ).run();
+
+  } catch (error) {
+    return json({
+      error: "We could not record your order. Please try again."
+    }, 500, origin);
+  }
+
+  // Initialize payment with Paystack.
   try {
     const response = await fetch(
       "https://api.paystack.co/transaction/initialize",
@@ -94,16 +150,17 @@ export async function onRequestPost({ request, env }) {
         },
         body: JSON.stringify({
           email,
-          amount: amountNaira * 100,
+          amount: amountKobo,
           currency: "NGN",
           reference,
           callback_url: "https://asoherbs.com/?payment=callback",
           metadata: {
+            order_number: orderNumber,
             customer_name: name,
             customer_phone: phone,
-            product: "Asoherbs Fallosure Kit",
+            product: PRODUCT_NAME,
             quantity: bundle,
-            amount_naira: amountNaira
+            amount_naira: amountKobo / 100
           }
         })
       }
@@ -111,7 +168,14 @@ export async function onRequestPost({ request, env }) {
 
     const result = await response.json();
 
-    if (!response.ok || !result.status) {
+    if (!response.ok || !result.status || !result.data?.authorization_url) {
+      await env.ORDERS_DB.prepare(`
+        UPDATE orders
+        SET payment_status = 'initialization_failed',
+            updated_at = CURRENT_TIMESTAMP
+        WHERE paystack_reference = ?
+      `).bind(reference).run();
+
       return json({
         error: "Unable to initialize payment. Please try again."
       }, 502, origin);
@@ -119,10 +183,18 @@ export async function onRequestPost({ request, env }) {
 
     return json({
       authorization_url: result.data.authorization_url,
-      reference: result.data.reference
+      reference,
+      order_number: orderNumber
     }, 200, origin);
 
-  } catch {
+  } catch (error) {
+    await env.ORDERS_DB.prepare(`
+      UPDATE orders
+      SET payment_status = 'initialization_failed',
+          updated_at = CURRENT_TIMESTAMP
+      WHERE paystack_reference = ?
+    `).bind(reference).run();
+
     return json({
       error: "Payment service temporarily unavailable."
     }, 502, origin);
