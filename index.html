@@ -276,6 +276,17 @@ async function beginCheckout(){
   const phone = prompt("Enter your phone number:");
   if(!phone || !phone.trim()) return;
 
+  const address = prompt("Enter your full delivery address (house number, street and area):");
+  if(!address || !address.trim()) return;
+
+  const landmark = prompt("Enter a nearby landmark (optional):") || "";
+
+  const city = prompt("Enter your city or town:");
+  if(!city || !city.trim()) return;
+
+  const state = prompt("Enter your state:");
+  if(!state || !state.trim()) return;
+
   const button = document.querySelector("#cartOverlay .btn");
   button.disabled = true;
   button.textContent = "Connecting to Paystack...";
@@ -288,17 +299,21 @@ async function beginCheckout(){
         bundle: cart[0].quantity,
         name: name.trim(),
         email: email.trim(),
-        phone: phone.trim()
+        phone: phone.trim(),
+        address: address.trim(),
+        landmark: landmark.trim(),
+        city: city.trim(),
+        state: state.trim()
       })
     });
 
     const result = await response.json();
 
     if(!response.ok || !result.authorization_url){
-  throw new Error(result.error || "Unable to initialize payment.");
-}
+      throw new Error(result.error || "Unable to initialize payment.");
+    }
 
-window.location.href = result.authorization_url;
+    window.location.href = result.authorization_url;
 
   } catch(error) {
     alert(error.message);
@@ -306,6 +321,7 @@ window.location.href = result.authorization_url;
     button.textContent = "Proceed to checkout";
   }
 }
+
 document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("reviewStatus").textContent="The review database is not connected yet, so your review has not been submitted. We will activate submissions after backend setup.";});
 </script>
 </body>
