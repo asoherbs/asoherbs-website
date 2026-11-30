@@ -73,10 +73,11 @@ export async function onRequestPost({ request, env }) {
   const name = String(body.name || "").trim();
   const email = String(body.email || "").trim().toLowerCase();
   const phone = String(body.phone || "").trim();
-const address = String(body.address || "").trim();
-const landmark = String(body.landmark || "").trim();
-const state = String(body.state || "").trim();
-const city = String(body.city || "").trim();
+  const address = String(body.address || "").trim();
+  const landmark = String(body.landmark || "").trim();
+  const state = String(body.state || "").trim();
+  const city = String(body.city || "").trim();
+
   if (!name || name.length > 100) {
     return json({ error: "Please provide your full name." }, 400, origin);
   }
@@ -93,6 +94,7 @@ const city = String(body.city || "").trim();
   }
 
   const reference = `ASO-${crypto.randomUUID()}`;
+
   const orderNumber =
     `ASO-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
@@ -104,19 +106,22 @@ const city = String(body.city || "").trim();
         paystack_reference,
         customer_name,
         customer_email,
-       customer_phone,
-delivery_address,
-delivery_landmark,
-delivery_state,
-delivery_city,
-product_name,
+        customer_phone,
+        delivery_address,
+        delivery_landmark,
+        delivery_state,
+        delivery_city,
+        product_name,
         quantity,
         amount_expected,
         amount_paid,
         currency,
         payment_status,
         fulfillment_status
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0,
+      )
+      VALUES (
+        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'NGN', 'pending', 'pending'
+      )
     `).bind(
       orderNumber,
       reference,
@@ -124,9 +129,9 @@ product_name,
       email,
       phone,
       address,
-landmark,
-state,
-city,
+      landmark,
+      state,
+      city,
       PRODUCT_NAME,
       bundle,
       amountKobo
