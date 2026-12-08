@@ -1,27 +1,29 @@
 
-const PRICES = {
+const FALLOSURE_PRICES = {
   1: 16700000,
   2: 32700000,
   3: 46700000
 };
+
+const MENSTRUAL_CUP_PRICE = 500000; // ₦5,000 in kobo
 
 const ALLOWED_ORIGINS = [
   "https://asoherbs.com",
   "https://www.asoherbs.com"
 ];
 
-const PRODUCT_NAME = "Asoherbs Fallosure Kit";
-
 function json(data, status = 200, origin = "") {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-      "Access-Control-Allow-Origin": origin,
-      "Vary": "Origin"
-    }
-  });
+  const headers = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Vary": "Origin"
+  };
+
+  if (origin) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 export async function onRequestOptions({ request }) {
@@ -37,7 +39,8 @@ export async function onRequestOptions({ request }) {
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Access-Control-Max-Age": "86400"
+      "Access-Control-Max-Age": "86400",
+      "Vary": "Origin"
     }
   });
 }
@@ -63,11 +66,33 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Invalid request." }, 400, origin);
   }
 
-  const bundle = Number(body.bundle);
-  const amountKobo = PRICES[bundle];
+  const productId = String(body.product_id || "").trim();
+  const quantity = Number(body.quantity);
 
-  if (!amountKobo) {
-    return json({ error: "Invalid product quantity." }, 400, origin);
+  let productName;
+  let amountKobo;
+  const deliveryChargeKobo = 0;
+
+  if (productId === "menstrual_cup") {
+    productName = "Asoherbs Reusable Menstrual Cup";
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      return json({ error: "Please select a valid quantity." }, 400, origin);
+    }
+
+    amountKobo = MENSTRUAL_CUP_PRICE * quantity;
+
+  } else if (productId === "fallosure_kit") {
+    productName = "Asoherbs Fallosure Kit";
+
+    if (!Number.isInteger(quantity) || !FALLOSURE_PRICES[quantity]) {
+      return json({ error: "Invalid Fallosure Kit quantity." }, 400, origin);
+    }
+
+    amountKobo = FALLOSURE_PRICES[quantity];
+
+  } else {
+    return json({ error: "Invalid product selected." }, 400, origin);
   }
 
   const name = String(body.name || "").trim();
@@ -82,10 +107,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Please provide your full name." }, 400, origin);
   }
 
-  if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    email.length > 254
-  ) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
     return json({ error: "Please provide a valid email address." }, 400, origin);
   }
 
@@ -114,7 +136,7 @@ export async function onRequestPost({ request, env }) {
   const orderNumber =
     `ASO-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
-  // Save the complete order before payment initialization.
+  // Record the order before sending the customer to Paystack.
   try {
     await env.ORDERS_DB.prepare(`
       INSERT INTO orders (
@@ -146,8 +168,8 @@ export async function onRequestPost({ request, env }) {
       landmark,
       state,
       city,
-      PRODUCT_NAME,
-      bundle,
+      productName,
+      quantity,
       amountKobo
     ).run();
 
@@ -157,7 +179,7 @@ export async function onRequestPost({ request, env }) {
     }, 500, origin);
   }
 
-  // Initialize Paystack payment.
+  // Initialize Paystack using the server-calculated amount.
   try {
     const response = await fetch(
       "https://api.paystack.co/transaction/initialize",
@@ -175,14 +197,16 @@ export async function onRequestPost({ request, env }) {
           callback_url: "https://asoherbs.com/?payment=callback",
           metadata: {
             order_number: orderNumber,
+            product_id: productId,
+            product: productName,
+            quantity,
             customer_name: name,
             customer_phone: phone,
             delivery_address: address,
             delivery_landmark: landmark,
             delivery_city: city,
             delivery_state: state,
-            product: PRODUCT_NAME,
-            quantity: bundle,
+            delivery_charge_kobo: deliveryChargeKobo,
             amount_naira: amountKobo / 100
           }
         })
