@@ -1,36 +1,53 @@
 
-const PRICES = {
-  1: 16700000,
-  2: 32700000,
-  3: 46700000
-};
+const ALLOWED_ORIGINS = [
+  "https://asoherbs.com",
+  "https://www.asoherbs.com"
+];
+
+function json(data, status = 200, origin = "") {
+  const headers = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Vary": "Origin"
+  };
+
+  if (origin) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+export async function onRequestOptions({ request }) {
+  const origin = request.headers.get("Origin") || "";
+
+  if (!ALLOWED_ORIGINS.includes(origin)) {
+    return new Response(null, { status: 403 });
+  }
+
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400",
+      "Vary": "Origin"
+    }
+  });
+}
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin") || "";
 
-  const allowedOrigins = [
-    "https://asoherbs.com",
-    "https://www.asoherbs.com"
-  ];
-
-  if (!allowedOrigins.includes(origin)) {
-    return Response.json(
-      { error: "Origin not allowed." },
-      { status: 403 }
-    );
+  if (!ALLOWED_ORIGINS.includes(origin)) {
+    return json({ error: "Origin not allowed." }, 403);
   }
 
-  const headers = {
-    "Access-Control-Allow-Origin": origin,
-    "Vary": "Origin",
-    "Cache-Control": "no-store"
-  };
-
-  if (!env.PAYSTACK_SECRET_KEY) {
-    return Response.json(
-      { error: "Payment service is not configured." },
-      { status: 500, headers }
-    );
+  if (!env.PAYSTACK_SECRET_KEY || !env.ORDERS_DB) {
+    return json({
+      error: "Payment verification or order-recording service is not configured."
+    }, 500, origin);
   }
 
   let body;
@@ -38,22 +55,17 @@ export async function onRequestPost({ request, env }) {
   try {
     body = await request.json();
   } catch {
-    return Response.json(
-      { error: "Invalid request." },
-      { status: 400, headers }
-    );
+    return json({ error: "Invalid request." }, 400, origin);
   }
 
   const reference = String(body.reference || "").trim();
 
   if (!/^ASO-[0-9a-f-]{36}$/i.test(reference)) {
-    return Response.json(
-      { error: "Invalid transaction reference." },
-      { status: 400, headers }
-    );
+    return json({ error: "Invalid transaction reference." }, 400, origin);
   }
 
   try {
+    // Verify the transaction directly with Paystack.
     const response = await fetch(
       `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
       {
@@ -66,56 +78,99 @@ export async function onRequestPost({ request, env }) {
     const result = await response.json();
 
     if (!response.ok || !result.status || !result.data) {
-      return Response.json(
-        { error: "Unable to verify this transaction." },
-        { status: 502, headers }
-      );
+      return json({
+        error: "Unable to verify this transaction."
+      }, 502, origin);
     }
 
     const transaction = result.data;
-    const quantity = Number(transaction.metadata?.quantity);
-    const expectedAmount = PRICES[quantity];
+    const metadata = transaction.metadata || {};
 
-    const isValid =
-      transaction.status === "success" &&
-      transaction.reference === reference &&
-      transaction.currency === "NGN" &&
-      expectedAmount !== undefined &&
-      transaction.amount === expectedAmount &&
-      transaction.metadata?.product === "Asoherbs Fallosure Kit";
-
-    if (!isValid) {
-      return Response.json(
-        {
-          verified: false,
-          message: "Payment has not been confirmed."
-        },
-        { status: 400, headers }
-      );
+    if (
+      transaction.status !== "success" ||
+      transaction.reference !== reference ||
+      transaction.currency !== "NGN"
+    ) {
+      return json({
+        verified: false,
+        message: "Payment has not been confirmed."
+      }, 400, origin);
     }
 
-    return Response.json(
-      {
-        verified: true,
-        reference: transaction.reference,
-        product: "Asoherbs Fallosure Kit",
+    // Find the original order in D1.
+    const order = await env.ORDERS_DB.prepare(`
+      SELECT
+        order_number,
+        paystack_reference,
+        customer_name,
+        customer_email,
+        customer_phone,
+        product_name,
         quantity,
-        amount: transaction.amount / 100,
-        currency: "NGN",
-        customer: {
-          name: transaction.metadata.customer_name,
-          email: transaction.customer.email,
-          phone: transaction.metadata.customer_phone
-        },
-        message: "Payment successfully verified."
-      },
-      { status: 200, headers }
-    );
+        amount_expected,
+        amount_paid,
+        payment_status
+      FROM orders
+      WHERE paystack_reference = ?
+      LIMIT 1
+    `).bind(reference).first();
 
-  } catch {
-    return Response.json(
-      { error: "Verification service temporarily unavailable." },
-      { status: 502, headers }
-    );
+    if (!order) {
+      return json({
+        error: "No matching order was found."
+      }, 404, origin);
+    }
+
+    // Confirm the payment matches the recorded order.
+    const metadataOrderNumber = metadata.order_number;
+
+    const isValid =
+      Number(transaction.amount) === Number(order.amount_expected) &&
+      Number(transaction.amount) > 0 &&
+      Number(metadata.quantity) === Number(order.quantity) &&
+      String(metadata.product || "") === String(order.product_name) &&
+      (!metadataOrderNumber ||
+        metadataOrderNumber === order.order_number);
+
+    if (!isValid) {
+      return json({
+        verified: false,
+        message: "Payment details do not match the recorded order."
+      }, 400, origin);
+    }
+
+    // Update the existing order. Repeated verification is safe.
+    await env.ORDERS_DB.prepare(`
+      UPDATE orders
+      SET payment_status = 'paid',
+          amount_paid = ?,
+          updated_at = CURRENT_TIMESTAMP
+      WHERE paystack_reference = ?
+    `).bind(
+      transaction.amount,
+      reference
+    ).run();
+
+    return json({
+      verified: true,
+      reference: transaction.reference,
+      order_number: order.order_number,
+      product: order.product_name,
+      quantity: order.quantity,
+      amount: transaction.amount / 100,
+      currency: "NGN",
+      payment_status: "paid",
+      customer: {
+        name: order.customer_name,
+        email: order.customer_email,
+        phone: order.customer_phone
+      },
+      message: "Payment successfully verified and order updated."
+    }, 200, origin);
+
+  } catch (error) {
+    return json({
+      error: "Verification service temporarily unavailable."
+    }, 502, origin);
   }
 }
