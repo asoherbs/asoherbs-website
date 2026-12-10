@@ -69,7 +69,7 @@ export async function onRequestPost({ request, env }) {
     return json({ authenticated: true, email: ADMIN_EMAIL }, 200, {
       "Set-Cookie": `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_SECONDS}`
     });
-  } catch {
+   } catch (error) {
+    console.error("Admin sign-in failure:", error);
     return json({ error: "Unable to sign in right now." }, 500);
   }
-}
