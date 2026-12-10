@@ -73,3 +73,4 @@ export async function onRequestPost({ request, env }) {
     console.error("Admin sign-in failure:", error);
     return json({ error: "Unable to sign in right now." }, 500);
   }
+}
