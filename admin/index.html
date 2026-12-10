@@ -2,151 +2,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asoherbs | Admin Dashboard</title>
-  <style>
-    :root {
-      --green: #008037;
-      --light-green: #689F38;
-      --background: #FAFFF7;
-      --gold: #F5BD00;
-      --text: #243329;
-      --muted: #68756b;
-      --border: #e3eae1;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asoherbs | Admin Dashboard</title>
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--green);
-      color: white;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 21px;
-    }
-
-    header p {
-      margin: 5px 0 0;
-      font-size: 13px;
-      opacity: .9;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 28px auto;
-      padding: 0 18px;
-    }
-
-    .notice {
-      background: #fff8df;
-      border: 1px solid #f0d77e;
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 22px;
-      line-height: 1.5;
-      font-size: 14px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-
-    .card, .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-
-    .card span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .card strong {
-      display: block;
-      font-size: 25px;
-      margin-top: 12px;
-      color: var(--green);
-    }
-
-    .panel h2 {
-      margin: 0 0 16px;
-      font-size: 18px;
-    }
-
-    .empty {
-      padding: 28px 10px;
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 700px;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 13px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      background: #f6faf4;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-  </style>
+<style>
+:root {
+  --green:#008037;
+  --light-green:#689F38;
+  --background:#FAFFF7;
+  --gold:#F5BD00;
+  --text:#243329;
+  --muted:#68756b;
+  --border:#e3eae1;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--background);
+  color:var(--text);
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+header h1 { margin:0; font-size:21px; }
+header p { margin:5px 0 0; font-size:13px; }
+button {
+  border:0;
+  border-radius:6px;
+  padding:11px 16px;
+  background:var(--green);
+  color:white;
+  cursor:pointer;
+  font-weight:600;
+}
+button:hover { opacity:.9; }
+button:disabled { opacity:.6; cursor:wait; }
+.secondary { background:#526456; }
+main {
+  max-width:1250px;
+  margin:28px auto;
+  padding:0 18px;
+}
+.hidden { display:none !important; }
+.panel,.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+.login-panel {
+  max-width:420px;
+  margin:65px auto;
+}
+.login-panel h2 { margin-top:0; }
+label {
+  display:block;
+  margin:14px 0 6px;
+  font-size:14px;
+  font-weight:600;
+}
+input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:15px;
+}
+.login-panel button { width:100%; margin-top:18px; }
+.message {
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.5;
+  color:#a12c24;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+  margin:22px 0;
+}
+.card span { color:var(--muted); font-size:13px; }
+.card strong {
+  display:block;
+  font-size:25px;
+  margin-top:12px;
+  color:var(--green);
+  overflow-wrap:anywhere;
+}
+.panel h2 { margin:0 0 16px; font-size:18px; }
+.toolbar {
+  display:flex;
+  gap:10px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.toolbar input { flex:1; min-width:200px; }
+.table-wrap { overflow-x:auto; }
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:850px;
+  font-size:13px;
+}
+th,td {
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+th { color:var(--muted); background:#f6faf4; }
+.status {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:5px;
+  background:#edf3e9;
+  font-size:12px;
+}
+.empty {
+  padding:25px 10px;
+  text-align:center;
+  color:var(--muted);
+}
+.topline {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+#dashboardMessage {
+  margin:12px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div>
-      <h1>ASOHERBS ADMINISTRATION</h1>
-      <p>Asoherbs Nutraceuticals Ltd.</p>
-    </div>
-    <div>Private Administration</div>
-  </header>
 
-  <main>
-    <div class="notice">
-      <strong>Dashboard setup:</strong>
-      This is the dashboard interface. Live order figures and customer records
-      will appear after the secure backend connection is configured.
-      This page alone does not provide access protection.
+<header>
+  <div>
+    <h1>ASOHERBS ADMINISTRATION</h1>
+    <p>Asoherbs Nutraceuticals Ltd.</p>
+  </div>
+  <div id="headerActions" class="hidden">
+    <span id="adminEmail" style="margin-right:12px;font-size:13px;"></span>
+    <button id="logoutButton" class="secondary">Log out</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- SIGN-IN SCREEN -->
+  <section id="loginSection" class="panel login-panel hidden">
+    <h2>Administrator Sign In</h2>
+    <p style="color:var(--muted);font-size:14px;">
+      Sign in to access Asoherbs order management.
+    </p>
+
+    <form id="loginForm">
+      <label for="email">Administrator Email</label>
+      <input
+        id="email"
+        type="email"
+        value="bukola@asoherbs.com"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">Sign In</button>
+      <div id="loginMessage" class="message" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardSection" class="hidden">
+
+    <div class="topline">
+      <div>
+        <h2 style="margin:0;">Order Management Dashboard</h2>
+        <p style="color:var(--muted);font-size:13px;">
+          Private administrator workspace
+        </p>
+      </div>
+      <button id="refreshButton">Refresh Orders</button>
+    </div>
+
+    <div id="dashboardMessage" aria-live="polite">
+      Loading dashboard...
     </div>
 
     <section class="cards">
@@ -172,37 +238,310 @@
     </section>
 
     <section class="panel">
-      <h2>Recent Customer Orders</h2>
-      <div class="empty">
-        Order records will be displayed here once the secure
-        administrator API has been connected.
+      <h2>Customer Orders</h2>
+
+      <div class="toolbar">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search order number, customer, email or phone"
+        >
+        <button id="searchButton">Search</button>
+        <button id="clearButton" class="secondary">Clear</button>
       </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Order Number</th>
+              <th>Date</th>
               <th>Customer</th>
+              <th>Contact</th>
               <th>Product</th>
+              <th>Qty</th>
               <th>Amount</th>
               <th>Payment</th>
               <th>Fulfilment</th>
+              <th>Delivery Address</th>
+              <th>Tracking</th>
             </tr>
           </thead>
           <tbody id="ordersTable">
             <tr>
-              <td colspan="6" style="text-align:center">
-                No live data connected yet.
-              </td>
+              <td colspan="11" class="empty">Loading orders...</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
-  </main>
+  </section>
 
-  <footer>
-    Asoherbs Nutraceuticals Ltd. | Internal Administration
-  </footer>
+</main>
+
+<footer>
+  Asoherbs Nutraceuticals Ltd. | Internal Administration
+</footer>
+
+<script>
+const loginSection = document.getElementById("loginSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const headerActions = document.getElementById("headerActions");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+const ordersTable = document.getElementById("ordersTable");
+
+let currentSearch = "";
+
+function showLogin() {
+  loginSection.classList.remove("hidden");
+  dashboardSection.classList.add("hidden");
+  headerActions.classList.add("hidden");
+}
+
+function showDashboard(email) {
+  loginSection.classList.add("hidden");
+  dashboardSection.classList.remove("hidden");
+  headerActions.classList.remove("hidden");
+  document.getElementById("adminEmail").textContent = email || "";
+}
+
+function naira(kobo) {
+  return new Intl.NumberFormat("en-NG", {
+    style:"currency",
+    currency:"NGN",
+    maximumFractionDigits:0
+  }).format(Number(kobo || 0) / 100);
+}
+
+function safeDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return isNaN(date.getTime()) ? String(value) :
+    date.toLocaleString("en-NG");
+}
+
+function cell(row, value) {
+  const td = document.createElement("td");
+  td.textContent = value == null || value === "" ? "—" : String(value);
+  row.appendChild(td);
+}
+
+async function checkSession() {
+  try {
+    const response = await fetch("/api/admin/session", {
+      method:"GET",
+      credentials:"same-origin",
+      cache:"no-store"
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.authenticated) {
+      showDashboard(data.email);
+      await loadOrders();
+    } else {
+      showLogin();
+    }
+  } catch {
+    showLogin();
+    loginMessage.textContent =
+      "Unable to contact the administrator service. Please refresh.";
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  loginMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/admin-login", {
+      method:"POST",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        email:document.getElementById("email").value,
+        password:document.getElementById("password").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.authenticated) {
+      loginMessage.textContent = data.error || "Sign-in failed.";
+      return;
+    }
+
+    document.getElementById("password").value = "";
+    showDashboard(data.email);
+    await loadOrders();
+
+  } catch {
+    loginMessage.textContent =
+      "Unable to sign in. Please check your connection and try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign In";
+  }
+});
+
+async function loadOrders(search = "") {
+  dashboardMessage.textContent = "Loading orders...";
+  ordersTable.innerHTML =
+    '<tr><td colspan="11" class="empty">Loading orders...</td></tr>';
+
+  try {
+    const params = new URLSearchParams({limit:"100"});
+    if (search) params.set("search", search);
+
+    const response = await fetch(
+      "/api/admin/orders?" + params.toString(),
+      {
+        method:"GET",
+        credentials:"same-origin",
+        cache:"no-store"
+      }
+    );
+
+    const data = await response.json();
+
+    if (response.status === 401) {
+      showLogin();
+      dashboardMessage.textContent = "";
+      return;
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Unable to retrieve orders.");
+    }
+
+    const summary = data.summary || {};
+
+    document.getElementById("totalOrders").textContent =
+      Number(summary.total_orders || 0).toLocaleString("en-NG");
+
+    document.getElementById("paidOrders").textContent =
+      Number(summary.paid_orders || 0).toLocaleString("en-NG");
+
+    document.getElementById("pendingOrders").textContent =
+      Number(summary.pending_payments || 0).toLocaleString("en-NG");
+
+    document.getElementById("totalRevenue").textContent =
+      naira(summary.total_revenue);
+
+    ordersTable.innerHTML = "";
+
+    const orders = data.orders || [];
+
+    if (!orders.length) {
+      ordersTable.innerHTML =
+        '<tr><td colspan="11" class="empty">No orders found.</td></tr>';
+    } else {
+      orders.forEach(order => {
+        const tr = document.createElement("tr");
+
+        cell(tr, order.order_number);
+        cell(tr, safeDate(order.created_at));
+        cell(tr, order.customer_name);
+
+        const contact = document.createElement("td");
+        const email = document.createElement("div");
+        const phone = document.createElement("div");
+        email.textContent = order.customer_email || "—";
+        phone.textContent = order.customer_phone || "—";
+        contact.append(email, phone);
+        tr.appendChild(contact);
+
+        cell(tr, order.product_name);
+        cell(tr, order.quantity);
+
+        const amount = order.payment_status === "paid"
+          ? order.amount_paid
+          : order.amount_expected;
+
+        cell(tr, naira(amount));
+
+        const payment = document.createElement("td");
+        const paymentBadge = document.createElement("span");
+        paymentBadge.className = "status";
+        paymentBadge.textContent = order.payment_status || "unknown";
+        payment.appendChild(paymentBadge);
+        tr.appendChild(payment);
+
+        cell(tr, order.fulfillment_status);
+
+        const address = [
+          order.delivery_address,
+          order.delivery_landmark,
+          order.delivery_city,
+          order.delivery_state
+        ].filter(Boolean).join(", ");
+
+        cell(tr, address);
+        cell(tr, order.tracking_number);
+
+        ordersTable.appendChild(tr);
+      });
+    }
+
+    dashboardMessage.textContent =
+      "Showing " + orders.length + " order(s).";
+
+  } catch (error) {
+    dashboardMessage.textContent =
+      error.message || "Unable to load dashboard.";
+    ordersTable.innerHTML =
+      '<tr><td colspan="11" class="empty">Unable to retrieve orders.</td></tr>';
+  }
+}
+
+document.getElementById("searchButton").addEventListener("click", () => {
+  currentSearch = document.getElementById("searchInput").value.trim();
+  loadOrders(currentSearch);
+});
+
+document.getElementById("searchInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    currentSearch = event.target.value.trim();
+    loadOrders(currentSearch);
+  }
+});
+
+document.getElementById("clearButton").addEventListener("click", () => {
+  document.getElementById("searchInput").value = "";
+  currentSearch = "";
+  loadOrders();
+});
+
+document.getElementById("refreshButton").addEventListener("click", () => {
+  loadOrders(currentSearch);
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const button = document.getElementById("logoutButton");
+  button.disabled = true;
+
+  try {
+    await fetch("/api/admin/logout", {
+      method:"POST",
+      credentials:"same-origin",
+      cache:"no-store"
+    });
+  } catch {
+    // Still return to the sign-in screen.
+  }
+
+  showLogin();
+  loginMessage.textContent = "You have been signed out.";
+  button.disabled = false;
+});
+
+checkSession();
+</script>
+
 </body>
 </html>
