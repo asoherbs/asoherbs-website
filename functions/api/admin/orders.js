@@ -82,8 +82,10 @@ async function authenticate(request, env) {
   }
 }
 
-export async function onRequestGet({ request, env }) {
-  if (!(await authenticate(request, env))) {
+export async function onRequestGet({ request, env, data }) {
+  // data.adminEmail is set by _middleware.js only after a valid Cloudflare Access token.
+  const accessVerified = Boolean(data && data.adminEmail);
+  if (!accessVerified && !(await authenticate(request, env))) {
     return json({ error: "Please sign in to access orders." }, 401);
   }
 
