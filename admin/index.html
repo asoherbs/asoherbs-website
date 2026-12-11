@@ -175,6 +175,11 @@ footer {
       Sign in to access Asoherbs order management.
     </p>
 
+    <div id="accessNotice" class="hidden">
+      <p id="accessNoticeText" style="font-size:14px;line-height:1.5;"></p>
+      <button id="accessSignInButton" type="button">Sign in again</button>
+    </div>
+
     <form id="loginForm">
       <label for="email">Administrator Email</label>
       <input
@@ -292,6 +297,21 @@ const dashboardMessage = document.getElementById("dashboardMessage");
 const ordersTable = document.getElementById("ordersTable");
 
 let currentSearch = "";
+let accessMode = false; // true when signed in through Cloudflare Access
+
+function showAccessSignIn(message) {
+  accessMode = true;
+  showLogin();
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("accessNotice").classList.remove("hidden");
+  document.getElementById("accessNoticeText").textContent =
+    message || "Your sign-in has expired. Please sign in again.";
+}
+
+document.getElementById("accessSignInButton").addEventListener("click", () => {
+  // Reloading sends the browser back through the Cloudflare sign-in page.
+  window.location.reload();
+});
 
 function showLogin() {
   loginSection.classList.remove("hidden");
@@ -338,8 +358,11 @@ async function checkSession() {
     const data = await response.json();
 
     if (response.ok && data.authenticated) {
+      accessMode = data.auth === "cloudflare-access";
       showDashboard(data.email);
       await loadOrders();
+    } else if (data.auth === "cloudflare-access") {
+      showAccessSignIn(data.error);
     } else {
       showLogin();
     }
@@ -408,6 +431,13 @@ async function loadOrders(search = "") {
     );
 
     const data = await response.json();
+
+    if (data.auth === "cloudflare-access" &&
+        (response.status === 401 || response.status === 403)) {
+      showAccessSignIn(data.error);
+      dashboardMessage.textContent = "";
+      return;
+    }
 
     if (response.status === 401) {
       showLogin();
@@ -492,6 +522,12 @@ async function loadOrders(search = "") {
       "Showing " + orders.length + " order(s).";
 
   } catch (error) {
+    if (accessMode && error instanceof SyntaxError) {
+      // The reply was a Cloudflare sign-in page, not data: the session ended.
+      showAccessSignIn();
+      dashboardMessage.textContent = "";
+      return;
+    }
     dashboardMessage.textContent =
       error.message || "Unable to load dashboard.";
     ordersTable.innerHTML =
@@ -533,6 +569,12 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
     });
   } catch {
     // Still return to the sign-in screen.
+  }
+
+  if (accessMode) {
+    // Ends the Cloudflare Access session too, so the next visit asks for a new code.
+    window.location.href = "/cdn-cgi/access/logout";
+    return;
   }
 
   showLogin();
