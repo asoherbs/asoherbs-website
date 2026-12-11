@@ -43,11 +43,21 @@ async function verifySignature(part, signature, secret) {
   );
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet({ request, env, data }) {
   const origin = request.headers.get("Origin") || "";
 
   if (origin && !ALLOWED_ORIGINS.has(origin)) {
     return json({ authenticated: false }, 403);
+  }
+
+  // Cloudflare Access login (verified by _middleware.js before this code runs).
+  if (data && data.adminEmail) {
+    return json({
+      authenticated: true,
+      auth: "cloudflare-access",
+      email: data.adminEmail,
+      expires_at: data.adminExpires
+    });
   }
 
   if (!env.ADMIN_PASSWORD_HASH) {
@@ -110,6 +120,7 @@ export async function onRequestGet({ request, env }) {
 
     return json({
       authenticated: true,
+      auth: "legacy",
       email: ADMIN_EMAIL,
       expires_at: payload.exp
     });
