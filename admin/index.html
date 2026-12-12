@@ -127,6 +127,25 @@ th { color:var(--muted); background:#f6faf4; }
   background:#edf3e9;
   font-size:12px;
 }
+/* WhatsApp test messaging */
+.whatsapp-panel { margin-top:20px; }
+.whatsapp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.whatsapp-panel textarea {
+  width:100%; min-height:120px; padding:12px;
+  border:1px solid var(--border); border-radius:6px;
+  font:15px Arial,sans-serif; resize:vertical;
+}
+.whatsapp-panel .wide { grid-column:1 / -1; }
+.whatsapp-panel .consent-row {
+  display:flex; align-items:flex-start; gap:9px;
+  font-size:13px; font-weight:normal; line-height:1.5;
+}
+.whatsapp-panel .consent-row input { width:auto; margin-top:3px; }
+#whatsappMessage { margin-top:12px; font-size:13px; line-height:1.5; }
+@media (max-width:650px) {
+  .whatsapp-grid { grid-template-columns:1fr; }
+  .whatsapp-panel .wide { grid-column:auto; }
+}
 .empty {
   padding:25px 10px;
   text-align:center;
@@ -279,6 +298,36 @@ footer {
           </tbody>
         </table>
       </div>
+    </section>
+
+    <!-- WHATSAPP TEST MESSAGING -->
+    <section class="panel whatsapp-panel">
+      <h2>WhatsApp Test Message</h2>
+      <p style="color:var(--muted);font-size:13px;line-height:1.5;">
+        Send a test message to a number you control. Use the international format with country code,
+        for example 2348012345678. Free-form text messages require an active 24-hour customer-service
+        window with the recipient.
+      </p>
+      <form id="whatsappTestForm" class="whatsapp-grid">
+        <div>
+          <label for="whatsappRecipient">Recipient WhatsApp number</label>
+          <input id="whatsappRecipient" type="tel" inputmode="numeric"
+            placeholder="2348012345678" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="whatsappTestText">Message</label>
+          <textarea id="whatsappTestText" maxlength="4096"
+            placeholder="This is a test message from Asoherbs." required></textarea>
+        </div>
+        <label class="consent-row wide" for="whatsappConsent">
+          <input id="whatsappConsent" type="checkbox" required>
+          <span>I confirm that the recipient has agreed to receive this test message.</span>
+        </label>
+        <div class="wide">
+          <button id="whatsappSendButton" type="submit">Send Test WhatsApp</button>
+          <div id="whatsappMessage" role="status" aria-live="polite"></div>
+        </div>
+      </form>
     </section>
   </section>
 
@@ -555,6 +604,55 @@ document.getElementById("clearButton").addEventListener("click", () => {
 
 document.getElementById("refreshButton").addEventListener("click", () => {
   loadOrders(currentSearch);
+});
+
+document.getElementById("whatsappTestForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("whatsappSendButton");
+  const status = document.getElementById("whatsappMessage");
+  const recipient = document.getElementById("whatsappRecipient").value.trim();
+  const message = document.getElementById("whatsappTestText").value.trim();
+  const consent = document.getElementById("whatsappConsent").checked;
+
+  if (!consent) {
+    status.textContent = "Please confirm the recipient's consent before sending.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  status.textContent = "";
+
+  try {
+    const response = await fetch("/api/admin/whatsapp-test", {
+      method:"POST",
+      credentials:"same-origin",
+      cache:"no-store",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({to:recipient, message, confirmConsent:consent})
+    });
+    const data = await response.json();
+
+    if (data.auth === "cloudflare-access" &&
+        (response.status === 401 || response.status === 403)) {
+      showAccessSignIn(data.error);
+      return;
+    }
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "WhatsApp message could not be sent.");
+    }
+
+    status.style.color = "var(--green)";
+    status.textContent = "Meta accepted the message for delivery. Message ID: " +
+      (data.message_id || "not provided") + ".";
+  } catch (error) {
+    status.style.color = "#a12c24";
+    status.textContent = error.message || "Unable to send the WhatsApp message.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Test WhatsApp";
+  }
 });
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
