@@ -4,6 +4,15 @@ const ALLOWED_ORIGINS = [
   "https://www.asoherbs.com"
 ];
 
+// Staging only: the Preview environment sets PREVIEW_ALLOWED_ORIGIN to its own
+// https://<name>.pages.dev address so test checkout can run there. It is never set
+// in Production, so Production behaviour is unchanged.
+function originAllowed(origin, env) {
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  const extra = String((env && env.PREVIEW_ALLOWED_ORIGIN) || "").trim();
+  return Boolean(extra) && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.pages\.dev$/.test(extra) && origin === extra;
+}
+
 function json(data, status = 200, origin = "") {
   const headers = {
     "Content-Type": "application/json",
@@ -18,10 +27,10 @@ function json(data, status = 200, origin = "") {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
-export async function onRequestOptions({ request }) {
+export async function onRequestOptions({ request, env }) {
   const origin = request.headers.get("Origin") || "";
 
-  if (!ALLOWED_ORIGINS.includes(origin)) {
+  if (!originAllowed(origin, env)) {
     return new Response(null, { status: 403 });
   }
 
@@ -40,7 +49,7 @@ export async function onRequestOptions({ request }) {
 export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin") || "";
 
-  if (!ALLOWED_ORIGINS.includes(origin)) {
+  if (!originAllowed(origin, env)) {
     return json({ error: "Origin not allowed." }, 403);
   }
 
@@ -151,8 +160,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
       reference
     ).run();
 
+    // Status history is a convenience record. If its table is missing or D1 hiccups,
+    // the verified payment above must still be reported as successful.
     if (order.payment_status !== "paid") {
-      await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, 'payment_confirmed', 'Paystack payment verified successfully.')`).bind(order.order_number).run();
+      try {
+        await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, 'payment_confirmed', 'Paystack payment verified successfully.')`).bind(order.order_number).run();
+      } catch (historyError) {
+        console.error("Status history not recorded:", historyError?.message || "unknown");
+      }
     }
 
     // Optional WhatsApp "payment received" message. It runs in the background,

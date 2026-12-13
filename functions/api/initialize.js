@@ -12,6 +12,15 @@ const ALLOWED_ORIGINS = [
   "https://www.asoherbs.com"
 ];
 
+// Staging only: the Preview environment sets PREVIEW_ALLOWED_ORIGIN to its own
+// https://<name>.pages.dev address so test checkout can run there. It is never set
+// in Production, so Production behaviour is unchanged.
+function originAllowed(origin, env) {
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  const extra = String((env && env.PREVIEW_ALLOWED_ORIGIN) || "").trim();
+  return Boolean(extra) && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.pages\.dev$/.test(extra) && origin === extra;
+}
+
 function json(data, status = 200, origin = "") {
   const headers = {
     "Content-Type": "application/json",
@@ -26,10 +35,10 @@ function json(data, status = 200, origin = "") {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
-export async function onRequestOptions({ request }) {
+export async function onRequestOptions({ request, env }) {
   const origin = request.headers.get("Origin") || "";
 
-  if (!ALLOWED_ORIGINS.includes(origin)) {
+  if (!originAllowed(origin, env)) {
     return new Response(null, { status: 403 });
   }
 
@@ -48,7 +57,7 @@ export async function onRequestOptions({ request }) {
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin") || "";
 
-  if (!ALLOWED_ORIGINS.includes(origin)) {
+  if (!originAllowed(origin, env)) {
     return json({ error: "Origin not allowed." }, 403);
   }
 
@@ -194,7 +203,7 @@ export async function onRequestPost({ request, env }) {
           amount: amountKobo,
           currency: "NGN",
           reference,
-          callback_url: "https://asoherbs.com/?payment=callback",
+          callback_url: (ALLOWED_ORIGINS.includes(origin) ? "https://asoherbs.com" : origin) + "/?payment=callback",
           metadata: {
             order_number: orderNumber,
             product_id: productId,

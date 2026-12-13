@@ -232,7 +232,7 @@ footer {
           Private administrator workspace
         </p>
       </div>
-      <button id="refreshButton">Refresh Orders</button>
+      <span><a href="/admin/reviews.html" style="color:var(--green);font-weight:600;margin-right:14px">Review moderation</a><button id="refreshButton">Refresh Orders</button></span>
     </div>
 
     <div id="dashboardMessage" aria-live="polite">
@@ -472,6 +472,28 @@ function makeActionButton(order, action, label) {
   return button;
 }
 
+function makeTrackingLinkButton(order) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.style.cssText = "display:block;margin:2px 0;white-space:nowrap";
+  button.textContent = "Tracking link";
+  button.addEventListener("click", async () => {
+    if (!window.confirm("Create a NEW private tracking link for " + order.order_number + "? Any earlier link for this order will stop working.")) return;
+    try {
+      const response = await fetch("/api/admin/order-notify", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_number: order.order_number, action: "tracking_link" })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Unable to create the link.");
+      window.prompt("Private tracking link (copy it and send it to this customer only):", data.tracking_url);
+    } catch (error) { window.alert(error.message || "Unable to create the link."); }
+  });
+  return button;
+}
+
 function makeWhatsAppLogButton(order) {
   const button = document.createElement("button");
   button.type = "button";
@@ -704,6 +726,7 @@ async function loadOrders(search = "") {
         actions.appendChild(makeWhatsAppLogButton(order));
         const fulfilment = String(order.fulfillment_status || "").toLowerCase();
         if (order.payment_status === "paid") {
+          actions.appendChild(makeTrackingLinkButton(order));
           if (fulfilment !== "shipped" && fulfilment !== "delivered") {
             actions.appendChild(makeActionButton(order, "shipped", "Mark shipped"));
           }

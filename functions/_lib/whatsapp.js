@@ -162,7 +162,7 @@ async function callGraph(env, payload) {
   return { ok: true, messageId: result?.messages?.[0]?.id || null };
 }
 
-export async function sendTemplateOnce(env, { ref, kind, to, template, params, resend = false }) {
+export async function sendTemplateOnce(env, { ref, kind, to, template, params, resend = false, urlButtonSuffix = null }) {
   try {
     if (!isConfigured(env)) return { sent: false, skipped: true, reason: "not_configured" };
     const phone = normalizePhone(to);
@@ -175,7 +175,11 @@ export async function sendTemplateOnce(env, { ref, kind, to, template, params, r
       template: {
         name: template,
         language: { code: env.WHATSAPP_TEMPLATE_LANGUAGE || "en" },
-        components: [{ type: "body", parameters: (params || []).map(value => ({ type: "text", text: cleanParam(value) })) }]
+        components: [
+          { type: "body", parameters: (params || []).map(value => ({ type: "text", text: cleanParam(value) })) },
+          // Only used once a Meta-approved template with a dynamic URL button exists.
+          ...(urlButtonSuffix ? [{ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: String(urlButtonSuffix).slice(0, 200) }] }] : [])
+        ]
       }
     });
     if (!result.ok) {
@@ -242,10 +246,14 @@ function deliverySummary(details, deliveryTime) {
   return [eta, ...parts].filter(Boolean).join(". ");
 }
 
-export function notifyShipped(env, order, deliveryTime, deliveryDetails, resend) {
+export function notifyShipped(env, order, deliveryTime, deliveryDetails, resend, trackingToken) {
+  // Optional: name of an approved template whose button opens /track-order/?token={{1}}
+  const linkTemplate = env.WHATSAPP_SHIPPED_LINK_TEMPLATE || "";
+  const useLink = Boolean(linkTemplate && trackingToken);
   return sendTemplateOnce(env, {
     ref: order.order_number, kind: "order_shipped", to: order.customer_phone,
-    template: "order_shipped",
+    template: useLink ? linkTemplate : "order_shipped",
+    urlButtonSuffix: useLink ? trackingToken : null,
     // Keep the existing four approved body parameters. The fourth parameter
     // contains ETA plus the delivery method/details entered by the admin.
     params: [order.customer_name, order.order_number, order.delivery_city, deliverySummary(deliveryDetails, deliveryTime)],
@@ -290,7 +298,7 @@ async function findOrderByOriginalMessage(env, originalMessageId) {
     FROM whatsapp_notifications n
     JOIN orders o ON o.order_number = n.ref
     LEFT JOIN order_delivery_details d ON d.order_number = o.order_number
-    WHERE n.message_id = ? AND n.kind = 'order_shipped'
+    WHERE n.message_id = ? AND n.kind IN ('payment_received','order_shipped','order_delivered')
     LIMIT 1
   `).bind(originalMessageId).first();
   if (row && row.detail_tracking_number) row.tracking_number = row.detail_tracking_number;
@@ -316,7 +324,7 @@ export async function handleInboundMessage(env, message) {
     } else if (tapped === "leave a review") {
       await sendTextOnce(env, {
         ref: message.id, kind: "auto_reply_review", to: message.from,
-        body: "Thank you for choosing Asoherbs! We would love to hear your feedback. Please reply here or email info@asoherbs.com."
+        body: "Thank you for choosing Asoherbs! We would love to hear about your experience. Tap here to leave your review:\nhttps://asoherbs.com/reviews/"
       });
     }
   } catch (error) {

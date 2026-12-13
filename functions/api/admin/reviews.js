@@ -18,12 +18,12 @@ async function cookieAuthenticated(request, env) {
 }
 async function authorized(request, env, data) { return String(data?.adminEmail || "").toLowerCase() === ADMIN || cookieAuthenticated(request, env); }
 async function setup(db) {
-  await db.prepare(`CREATE TABLE IF NOT EXISTS customer_reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT NOT NULL, product_name TEXT NOT NULL, rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), review_text TEXT NOT NULL, photo_url TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, moderated_at TEXT, moderated_by TEXT)`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS customer_reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT NOT NULL, product_name TEXT NOT NULL, rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), review_text TEXT NOT NULL, photo_url TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, moderated_at TEXT, moderated_by TEXT, ip_hash TEXT)`).run();
 }
 export async function onRequestGet({ request, env, data }) {
   if (!(await authorized(request, env, data))) return json({ error: "Administrator sign-in required." }, 401);
   if (!env.ORDERS_DB) return json({ error: "Database unavailable." }, 503);
-  try { await setup(env.ORDERS_DB); const r = await env.ORDERS_DB.prepare("SELECT * FROM customer_reviews ORDER BY created_at DESC LIMIT 200").all(); return json({ success: true, reviews: r.results || [] }); }
+  try { await setup(env.ORDERS_DB); const r = await env.ORDERS_DB.prepare("SELECT id,customer_name,product_name,rating,review_text,photo_url,status,created_at,moderated_at,moderated_by FROM customer_reviews ORDER BY created_at DESC LIMIT 200").all(); return json({ success: true, reviews: r.results || [] }); }
   catch { return json({ error: "Unable to retrieve reviews." }, 500); }
 }
 export async function onRequestPost({ request, env, data }) {

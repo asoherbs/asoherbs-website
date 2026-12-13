@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env, data }) {
   const orderNumber = clean(body?.order_number, 60);
   const action = body?.action;
   if (!validOrderNumber(orderNumber)) return json({ error: "Invalid order number." }, 400);
-  if (action !== "shipped" && action !== "delivered") return json({ error: "Action must be shipped or delivered." }, 400);
+  if (!["shipped", "delivered", "tracking_link"].includes(action)) return json({ error: "Action must be shipped, delivered or tracking_link." }, 400);
 
   const order = await env.ORDERS_DB.prepare(`
     SELECT order_number, customer_name, customer_phone, delivery_city,
@@ -58,6 +58,15 @@ export async function onRequestPost({ request, env, data }) {
   `).bind(orderNumber).first();
   if (!order) return json({ error: "Order not found." }, 404);
   if (order.payment_status !== "paid") return json({ error: "Only paid orders can be marked " + action + "." }, 400);
+  const siteOrigin = new URL(request.url).origin;   // staging link on staging, live link on live
+
+  if (action === "tracking_link") {
+    // Issue a fresh private link without changing the order or messaging the customer.
+    const rawToken = randomToken();
+    await env.ORDERS_DB.prepare(`CREATE TABLE IF NOT EXISTS order_tracking_tokens (order_number TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, revoked_at TEXT)`).run();
+    await env.ORDERS_DB.prepare(`INSERT INTO order_tracking_tokens(order_number,token_hash,revoked_at) VALUES(?,?,NULL) ON CONFLICT(order_number) DO UPDATE SET token_hash=excluded.token_hash,created_at=CURRENT_TIMESTAMP,revoked_at=NULL`).bind(orderNumber, await sha256(rawToken)).run();
+    return json({ success: true, order_number: orderNumber, tracking_url: `${siteOrigin}/track-order/?token=${rawToken}`, note: "Any earlier link for this order no longer works." });
+  }
   if (action === "shipped" && order.fulfillment_status === "delivered") return json({ error: "This order is already marked delivered." }, 400);
 
   let delivery = null;
@@ -86,7 +95,7 @@ export async function onRequestPost({ request, env, data }) {
     const tokenHash = await sha256(rawToken);
     await env.ORDERS_DB.prepare(`CREATE TABLE IF NOT EXISTS order_tracking_tokens (order_number TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, revoked_at TEXT)`).run();
     await env.ORDERS_DB.prepare(`INSERT INTO order_tracking_tokens(order_number,token_hash,revoked_at) VALUES(?,?,NULL) ON CONFLICT(order_number) DO UPDATE SET token_hash=excluded.token_hash,created_at=CURRENT_TIMESTAMP,revoked_at=NULL`).bind(orderNumber, tokenHash).run();
-    trackingUrl = `https://asoherbs.com/track-order/?token=${rawToken}`;
+    trackingUrl = `${siteOrigin}/track-order/?token=${rawToken}`;
     await env.ORDERS_DB.prepare(`
       INSERT INTO order_delivery_details
         (order_number, delivery_method, delivery_company, tracking_number, transport_park, driver_name, driver_phone, delivery_time, updated_at)
@@ -110,11 +119,11 @@ export async function onRequestPost({ request, env, data }) {
         updated_at = CURRENT_TIMESTAMP WHERE order_number = ?
     `).bind(delivery.tracking_number, delivery.tracking_number, orderNumber).run();
     if (delivery.tracking_number) order.tracking_number = delivery.tracking_number;
-    await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, 'shipped', ?)`).bind(orderNumber, `Dispatch method: ${delivery.delivery_method}; ETA: ${deliveryTime}`).run();
+    await addHistory(env, orderNumber, "shipped", `Dispatch method: ${delivery.delivery_method}; ETA: ${deliveryTime}`);
   } else {
     await env.ORDERS_DB.prepare(`UPDATE orders SET fulfillment_status = 'delivered', updated_at = CURRENT_TIMESTAMP WHERE order_number = ?`)
       .bind(orderNumber).run();
-    await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, 'delivered', 'Order marked delivered by administrator.')`).bind(orderNumber).run();
+    await addHistory(env, orderNumber, "delivered", "Order marked delivered by administrator.");
   }
   order.fulfillment_status = action;
 
@@ -124,7 +133,7 @@ export async function onRequestPost({ request, env, data }) {
     else {
       const resend = body?.resend === true;
       whatsapp = action === "shipped"
-        ? await notifyShipped(env, order, deliveryTime, delivery, resend)
+        ? await notifyShipped(env, order, deliveryTime, delivery, resend, trackingUrl ? trackingUrl.split("token=")[1] : null)
         : await notifyDelivered(env, order, resend);
     }
   }
@@ -135,5 +144,9 @@ export async function onRequestPost({ request, env, data }) {
   });
 }
 
+async function addHistory(env, orderNumber, status, note) {
+  try { await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, ?, ?)`).bind(orderNumber, status, note).run(); }
+  catch (error) { console.error("Status history not recorded:", error?.message || "unknown"); }
+}
 function randomToken() { const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); return [...bytes].map(x => x.toString(16).padStart(2, "0")).join(""); }
 async function sha256(value) { const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)); return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join(""); }
