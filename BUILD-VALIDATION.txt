@@ -1,0 +1,22 @@
+ASOHERBS INTEGRATED PACKAGE - LOCAL VALIDATION
+
+Checks completed:
+- JavaScript syntax check: PASS for all Cloudflare Pages Functions.
+- Inline JavaScript syntax check: PASS for all HTML pages.
+- SQLite migration simulation: PASS against the existing orders and whatsapp_webhook_events table definitions.
+- Migration idempotency: statements use CREATE TABLE/INDEX IF NOT EXISTS.
+- ZIP archive integrity: checked after packaging.
+
+Not performed / cannot be claimed:
+- No Cloudflare Pages preview deployment was performed.
+- No live D1 migration was applied by this build process.
+- No Paystack test transaction was executed.
+- No Meta WhatsApp API call or real webhook round-trip was executed.
+- No R2-backed review photo upload is implemented.
+- Existing Meta quick-reply buttons are not converted to URL buttons; private tracking URL can be copied and sent manually until a URL-button template is approved and integrated.
+
+Deployment safety:
+- Preview must bind ORDERS_DB to asoherbs-staging.
+- Do not bind preview to asoherbs-order-records or asoherbs-orders.
+- Keep WhatsApp notifications disabled until controlled tests are ready.
+- Do not deploy to production until the preview checklist passes.

@@ -251,14 +251,15 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
 <section class="wrap" id="reviews"><div class="sectionhead"><h2>Customer Reviews</h2><p>Read and share genuine shopping experiences.</p></div>
   <div class="reviews">
     <p class="reviewintro">We welcome feedback from customers who have purchased from Asoherbs.</p>
-    <div id="reviewList"><p class="empty">Customer reviews will appear here once the review service is connected.</p></div>
+    <div id="reviewList"><p class="empty">Loading published customer reviews…</p></div>
     <form class="reviewform" id="reviewForm">
       <h3 style="color:var(--green);margin-bottom:8px">Leave a review</h3>
       <label for="reviewName">Your name</label><input id="reviewName" maxlength="60" required placeholder="Your name">
+      <label for="reviewProduct">Product purchased</label><input id="reviewProduct" maxlength="100" required placeholder="Product name">
       <label for="reviewRating">Your rating</label><select id="reviewRating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Very good</option><option value="3">★★★ — Good</option><option value="2">★★ — Fair</option><option value="1">★ — Poor</option></select>
       <label for="reviewText">Your review</label><textarea id="reviewText" rows="4" maxlength="700" required placeholder="Share your shopping experience"></textarea>
       <button class="btn" type="submit">Submit review</button>
-      <p class="reviewstatus" id="reviewStatus">Reviews will be stored and displayed after we connect the secure review database. This form is not yet accepting submissions.</p>
+      <p class="reviewstatus" id="reviewStatus" aria-live="polite">Reviews are published after moderation by our team.</p>
     </form>
   </div>
 </section>
@@ -425,7 +426,10 @@ async function verifyPaymentCallback(){
   }
 }
 
-document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("reviewStatus").textContent="The review database is not connected yet, so your review has not been submitted. We will activate submissions after backend setup.";});
+async function loadPublishedReviews(){const list=document.getElementById("reviewList");try{const r=await fetch("/api/reviews",{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error();list.innerHTML=(d.reviews||[]).length?d.reviews.map(x=>`<article class="reviewitem"><strong>${escapeHtml(x.customer_name)} · ${escapeHtml(x.product_name)}</strong><span class="stars">${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</span><p>${escapeHtml(x.review_text)}</p></article>`).join(""):'<p class="empty">No published reviews yet.</p>';}catch{list.textContent="Reviews are temporarily unavailable.";}}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("reviewForm").addEventListener("submit",async e=>{e.preventDefault();const status=document.getElementById("reviewStatus");status.textContent="Submitting…";try{const response=await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("reviewName").value,product:document.getElementById("reviewProduct").value,rating:document.getElementById("reviewRating").value,review:document.getElementById("reviewText").value})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit review.");status.textContent=data.message;e.target.reset();}catch(error){status.textContent=error.message;}});
+loadPublishedReviews();
 verifyPaymentCallback();
 </script>
 </body>

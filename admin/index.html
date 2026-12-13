@@ -289,11 +289,12 @@ footer {
               <th>Fulfilment</th>
               <th>Delivery Address</th>
               <th>Tracking</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="ordersTable">
             <tr>
-              <td colspan="11" class="empty">Loading orders...</td>
+              <td colspan="12" class="empty">Loading orders...</td>
             </tr>
           </tbody>
         </table>
@@ -461,10 +462,146 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
   }
 });
 
+function makeActionButton(order, action, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.style.cssText = "display:block;margin:2px 0;white-space:nowrap";
+  button.textContent = label;
+  button.addEventListener("click", () => updateFulfilment(order, action, button));
+  return button;
+}
+
+function makeWhatsAppLogButton(order) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.style.cssText = "display:block;margin:2px 0;white-space:nowrap";
+  button.textContent = "WhatsApp log";
+  button.addEventListener("click", () => showWhatsAppLog(order));
+  return button;
+}
+
+async function showWhatsAppLog(order) {
+  try {
+    const response = await fetch("/api/admin/order-notify?order_number=" + encodeURIComponent(order.order_number), {
+      credentials: "same-origin", cache: "no-store"
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || "Unable to load WhatsApp history.");
+    const lines = ["WhatsApp history for " + order.order_number];
+    const d = data.delivery;
+    if (d) {
+      lines.push("Delivery method: " + (d.delivery_method || "—"));
+      if (d.delivery_company) lines.push("Delivery partner: " + d.delivery_company);
+      if (d.tracking_number) lines.push("Tracking number: " + d.tracking_number);
+      if (d.transport_park) lines.push("Transport park: " + d.transport_park);
+      if (d.driver_name) lines.push("Driver: " + d.driver_name);
+      if (d.driver_phone) lines.push("Driver contact: " + d.driver_phone);
+      if (d.delivery_time) lines.push("Estimated delivery: " + d.delivery_time);
+    }
+    if (data.notifications.length) {
+      lines.push("", "Notification status:");
+      data.notifications.forEach(n => {
+        lines.push(n.kind + ": " + n.status);
+        if (n.message_id) lines.push("  Message ID: " + n.message_id);
+        if (n.sent_at) lines.push("  Sent: " + n.sent_at);
+        if (n.delivered_at) lines.push("  Delivered: " + n.delivered_at);
+        if (n.read_at) lines.push("  Read: " + n.read_at);
+        if (n.failed_at) lines.push("  Failed: " + n.failed_at);
+        if (n.error) lines.push("  Error: " + n.error + (n.error_code ? " (" + n.error_code + ")" : ""));
+      });
+    } else {
+      lines.push("", "No WhatsApp notifications recorded for this order yet.");
+    }
+    window.alert(lines.join("\n"));
+  } catch (error) {
+    window.alert(error.message || "Unable to load WhatsApp history.");
+  }
+}
+
+async function updateFulfilment(order, action, button) {
+  const payload = { order_number: order.order_number, action: action, notify: true };
+
+  if (action === "shipped") {
+    const method = window.prompt(
+      "Delivery method: courier, registered park, direct delivery, or other",
+      "courier");
+    if (method === null) return;
+    payload.delivery_method = method.trim().toLowerCase().replace(/[ -]+/g, "_");
+    if (!["courier", "registered_park", "direct_delivery", "other"].includes(payload.delivery_method)) {
+      window.alert("Please enter courier, registered_park, direct_delivery, or other.");
+      return;
+    }
+    const time = window.prompt("Estimated delivery time:", "3-7 working days");
+    if (time === null) return;
+    payload.delivery_time = time.trim() || "3-7 working days";
+
+    if (payload.delivery_method === "courier" || payload.delivery_method === "other") {
+      const company = window.prompt("Delivery company / partner name (optional):", "");
+      if (company === null) return;
+      payload.delivery_company = company.trim();
+      const tracking = window.prompt("Tracking number (optional):", "");
+      if (tracking === null) return;
+      payload.tracking_number = tracking.trim();
+    }
+    if (payload.delivery_method === "registered_park" || payload.delivery_method === "other") {
+      const park = window.prompt("Registered transport park name (optional):", "");
+      if (park === null) return;
+      payload.transport_park = park.trim();
+    }
+    if (payload.delivery_method !== "courier") {
+      const driver = window.prompt("Driver name (optional):", "");
+      if (driver === null) return;
+      payload.driver_name = driver.trim();
+      const phone = window.prompt("Driver contact number (optional):", "");
+      if (phone === null) return;
+      payload.driver_phone = phone.trim();
+    }
+  }
+
+  const question = action === "shipped"
+    ? "Mark order " + order.order_number + " as SHIPPED and send the customer a WhatsApp message?"
+    : "Mark order " + order.order_number + " as DELIVERED and send the customer a WhatsApp message?";
+  if (!window.confirm(question)) return;
+
+  const original = button.textContent;
+  button.disabled = true;
+  button.textContent = "Saving...";
+  try {
+    const response = await fetch("/api/admin/order-notify", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Unable to update the order.");
+    }
+    const wa = data.whatsapp || {};
+    let note = "Order " + order.order_number + " marked " + action + ". ";
+    if (data.tracking_url) note += "Private tracking link (copy and send to customer): " + data.tracking_url + " ";
+    if (wa.sent) note += "WhatsApp message sent.";
+    else if (wa.reason === "disabled") note += "WhatsApp messages are switched off, so no message was sent.";
+    else if (wa.reason === "already_sent") note += "The customer had already received this message.";
+    else if (wa.reason === "invalid_phone") note += "No WhatsApp message sent: the phone number is not valid.";
+    else if (wa.reason === "not_configured") note += "No WhatsApp message sent: WhatsApp is not configured.";
+    else note += "WhatsApp message NOT sent" + (wa.error ? ": " + wa.error : ".");
+    await loadOrders(currentSearch);
+    dashboardMessage.textContent = note;
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = original;
+    window.alert(error.message || "Unable to update the order.");
+  }
+}
+
 async function loadOrders(search = "") {
   dashboardMessage.textContent = "Loading orders...";
   ordersTable.innerHTML =
-    '<tr><td colspan="11" class="empty">Loading orders...</td></tr>';
+    '<tr><td colspan="12" class="empty">Loading orders...</td></tr>';
 
   try {
     const params = new URLSearchParams({limit:"100"});
@@ -518,7 +655,7 @@ async function loadOrders(search = "") {
 
     if (!orders.length) {
       ordersTable.innerHTML =
-        '<tr><td colspan="11" class="empty">No orders found.</td></tr>';
+        '<tr><td colspan="12" class="empty">No orders found.</td></tr>';
     } else {
       orders.forEach(order => {
         const tr = document.createElement("tr");
@@ -563,6 +700,20 @@ async function loadOrders(search = "") {
         cell(tr, address);
         cell(tr, order.tracking_number);
 
+        const actions = document.createElement("td");
+        actions.appendChild(makeWhatsAppLogButton(order));
+        const fulfilment = String(order.fulfillment_status || "").toLowerCase();
+        if (order.payment_status === "paid") {
+          if (fulfilment !== "shipped" && fulfilment !== "delivered") {
+            actions.appendChild(makeActionButton(order, "shipped", "Mark shipped"));
+          }
+          if (fulfilment !== "delivered") {
+            actions.appendChild(makeActionButton(order, "delivered", "Mark delivered"));
+          }
+        }
+        if (!actions.childNodes.length) actions.textContent = "—";
+        tr.appendChild(actions);
+
         ordersTable.appendChild(tr);
       });
     }
@@ -580,7 +731,7 @@ async function loadOrders(search = "") {
     dashboardMessage.textContent =
       error.message || "Unable to load dashboard.";
     ordersTable.innerHTML =
-      '<tr><td colspan="11" class="empty">Unable to retrieve orders.</td></tr>';
+      '<tr><td colspan="12" class="empty">Unable to retrieve orders.</td></tr>';
   }
 }
 

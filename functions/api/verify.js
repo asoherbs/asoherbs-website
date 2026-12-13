@@ -1,4 +1,4 @@
-
+import { notificationsEnabled, notifyPaymentReceived } from "../_lib/whatsapp.js";
 const ALLOWED_ORIGINS = [
   "https://asoherbs.com",
   "https://www.asoherbs.com"
@@ -37,7 +37,7 @@ export async function onRequestOptions({ request }) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin") || "";
 
   if (!ALLOWED_ORIGINS.includes(origin)) {
@@ -150,6 +150,23 @@ export async function onRequestPost({ request, env }) {
       transaction.amount,
       reference
     ).run();
+
+    if (order.payment_status !== "paid") {
+      await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, 'payment_confirmed', 'Paystack payment verified successfully.')`).bind(order.order_number).run();
+    }
+
+    // Optional WhatsApp "payment received" message. It runs in the background,
+    // is switched on by WHATSAPP_NOTIFICATIONS_ENABLED, is sent only once per
+    // order, and can never change or delay the payment result below.
+    if (notificationsEnabled(env)) {
+      const notice = notifyPaymentReceived(env, {
+        order_number: order.order_number,
+        customer_name: order.customer_name,
+        customer_phone: order.customer_phone,
+        amount_paid: transaction.amount
+      }).catch(() => {});
+      if (typeof waitUntil === "function") waitUntil(notice);
+    }
 
     return json({
       verified: true,
