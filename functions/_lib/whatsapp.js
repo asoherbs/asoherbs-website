@@ -35,7 +35,7 @@ export function formatNaira(kobo) {
 
 function cleanParam(value, fallback = "-") {
   const text = String(value == null ? "" : value).replace(/[\r\n\t]+/g, " ").replace(/ {2,}/g, " ").trim();
-  return (text || fallback).slice(0, 200);
+  return (text || fallback).slice(0, 1024);
 }
 
 async function ensureColumn(db, table, column, definition) {
@@ -246,17 +246,16 @@ function deliverySummary(details, deliveryTime) {
   return [eta, ...parts].filter(Boolean).join(". ");
 }
 
-export function notifyShipped(env, order, deliveryTime, deliveryDetails, resend, trackingToken) {
-  // Optional: name of an approved template whose button opens /track-order/?token={{1}}
-  const linkTemplate = env.WHATSAPP_SHIPPED_LINK_TEMPLATE || "";
-  const useLink = Boolean(linkTemplate && trackingToken);
+export function notifyShipped(env, order, deliveryTime, deliveryDetails, resend, trackingUrl) {
+  // Keep the existing approved four-variable order_shipped template. Its fourth
+  // body variable carries ETA, delivery details and the customer's private URL.
+  // The URL is placed last so the delivery summary cannot truncate the link.
+  const summary = deliverySummary(deliveryDetails, deliveryTime).slice(0, 500);
+  const trackingLine = trackingUrl ? ` Track your order: ${trackingUrl}` : "";
   return sendTemplateOnce(env, {
     ref: order.order_number, kind: "order_shipped", to: order.customer_phone,
-    template: useLink ? linkTemplate : "order_shipped",
-    urlButtonSuffix: useLink ? trackingToken : null,
-    // Keep the existing four approved body parameters. The fourth parameter
-    // contains ETA plus the delivery method/details entered by the admin.
-    params: [order.customer_name, order.order_number, order.delivery_city, deliverySummary(deliveryDetails, deliveryTime)],
+    template: "order_shipped",
+    params: [order.customer_name, order.order_number, order.delivery_city, `${summary}${trackingLine}`],
     resend
   });
 }

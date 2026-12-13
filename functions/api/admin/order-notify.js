@@ -61,11 +61,12 @@ export async function onRequestPost({ request, env, data }) {
   const siteOrigin = new URL(request.url).origin;   // staging link on staging, live link on live
 
   if (action === "tracking_link") {
-    // Issue a fresh private link without changing the order or messaging the customer.
-    const rawToken = randomToken();
-    await env.ORDERS_DB.prepare(`CREATE TABLE IF NOT EXISTS order_tracking_tokens (order_number TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, revoked_at TEXT)`).run();
-    await env.ORDERS_DB.prepare(`INSERT INTO order_tracking_tokens(order_number,token_hash,revoked_at) VALUES(?,?,NULL) ON CONFLICT(order_number) DO UPDATE SET token_hash=excluded.token_hash,created_at=CURRENT_TIMESTAMP,revoked_at=NULL`).bind(orderNumber, await sha256(rawToken)).run();
-    return json({ success: true, order_number: orderNumber, tracking_url: `${siteOrigin}/track-order/?token=${rawToken}`, note: "Any earlier link for this order no longer works." });
+    // Return the same order-specific private link on every request. The token is
+    // deterministically derived with a server-side secret; only its hash is stored.
+    const rawToken = await stableTrackingToken(env, orderNumber);
+    if (!rawToken) return json({ error: "Tracking links are not configured. Add the TRACKING_TOKEN_SECRET production secret (at least 32 characters)." }, 503);
+    await saveTrackingToken(env, orderNumber, rawToken);
+    return json({ success: true, order_number: orderNumber, tracking_url: `${siteOrigin}/track-order/?token=${rawToken}`, note: "This is the stable private tracking link for this order." });
   }
   if (action === "shipped" && order.fulfillment_status === "delivered") return json({ error: "This order is already marked delivered." }, 400);
 
@@ -90,11 +91,12 @@ export async function onRequestPost({ request, env, data }) {
       return json({ error: "Enter a valid driver contact number or leave it blank." }, 400);
     }
     await ensureTable(env);
-    // Issue a cryptographically random customer tracking link; only its SHA-256 hash is stored.
-    const rawToken = randomToken();
-    const tokenHash = await sha256(rawToken);
-    await env.ORDERS_DB.prepare(`CREATE TABLE IF NOT EXISTS order_tracking_tokens (order_number TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, revoked_at TEXT)`).run();
-    await env.ORDERS_DB.prepare(`INSERT INTO order_tracking_tokens(order_number,token_hash,revoked_at) VALUES(?,?,NULL) ON CONFLICT(order_number) DO UPDATE SET token_hash=excluded.token_hash,created_at=CURRENT_TIMESTAMP,revoked_at=NULL`).bind(orderNumber, tokenHash).run();
+    // Derive the same high-entropy bearer token for this order on every dispatch
+    // attempt. This prevents retries or delivery-detail edits from invalidating
+    // a tracking URL already sent to the customer. Only the token hash is stored.
+    const rawToken = await stableTrackingToken(env, orderNumber);
+    if (!rawToken) return json({ error: "Tracking links are not configured. Add the TRACKING_TOKEN_SECRET production secret (at least 32 characters)." }, 503);
+    await saveTrackingToken(env, orderNumber, rawToken);
     trackingUrl = `${siteOrigin}/track-order/?token=${rawToken}`;
     await env.ORDERS_DB.prepare(`
       INSERT INTO order_delivery_details
@@ -133,7 +135,7 @@ export async function onRequestPost({ request, env, data }) {
     else {
       const resend = body?.resend === true;
       whatsapp = action === "shipped"
-        ? await notifyShipped(env, order, deliveryTime, delivery, resend, trackingUrl ? trackingUrl.split("token=")[1] : null)
+        ? await notifyShipped(env, order, deliveryTime, delivery, resend, trackingUrl)
         : await notifyDelivered(env, order, resend);
     }
   }
@@ -144,9 +146,19 @@ export async function onRequestPost({ request, env, data }) {
   });
 }
 
+async function saveTrackingToken(env, orderNumber, rawToken) {
+  await env.ORDERS_DB.prepare(`CREATE TABLE IF NOT EXISTS order_tracking_tokens (order_number TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, revoked_at TEXT)`).run();
+  await env.ORDERS_DB.prepare(`INSERT INTO order_tracking_tokens(order_number,token_hash,revoked_at) VALUES(?,?,NULL) ON CONFLICT(order_number) DO UPDATE SET token_hash=excluded.token_hash,created_at=CURRENT_TIMESTAMP,revoked_at=NULL`).bind(orderNumber, await sha256(rawToken)).run();
+}
+async function stableTrackingToken(env, orderNumber) {
+  const secret = String(env.TRACKING_TOKEN_SECRET || "");
+  if (secret.length < 32) return null;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`asoherbs-order-tracking:v1:${orderNumber}`));
+  return [...new Uint8Array(signature)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
 async function addHistory(env, orderNumber, status, note) {
   try { await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, ?, ?)`).bind(orderNumber, status, note).run(); }
   catch (error) { console.error("Status history not recorded:", error?.message || "unknown"); }
 }
-function randomToken() { const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); return [...bytes].map(x => x.toString(16).padStart(2, "0")).join(""); }
 async function sha256(value) { const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)); return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join(""); }

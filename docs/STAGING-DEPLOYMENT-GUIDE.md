@@ -54,6 +54,7 @@ Configure these only in the **Preview** environment. Never paste secret values i
 - `ADMIN_PASSWORD_HASH`: the existing Preview admin authentication secret/hash, if the current cookie login is being used.
 - `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD`: configure both together only after the Cloudflare Access application and its single-admin policy have been verified. If one is set without the other, admin requests intentionally fail closed.
 - `WHATSAPP_NOTIFICATIONS_ENABLED`: leave unset or `false` during initial testing.
+- `TRACKING_TOKEN_SECRET`: add a Preview secret containing at least 32 random characters. Keep it unchanged across deployments; changing it invalidates existing private tracking links.
 - WhatsApp credentials (`WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, and any verify token used by the webhook): leave unset until the test recipient, Meta app, callback URL, signature validation and approved templates are ready.
 
 Do not reuse production secrets in Preview. Do not put any credentials in the repository.
@@ -73,7 +74,8 @@ Use test customer details and Paystack test payment methods only. Do not copy pr
 - [ ] Repeating verification does not duplicate the order or corrupt payment status.
 - [ ] A non-existent or malformed tracking token returns no order information.
 - [ ] Dispatching a paid test order issues a private tracking URL; only that URL can retrieve the limited tracking response.
-- [ ] A newly issued tracking URL invalidates the previous token for that order.
+- [ ] Retrieving the tracking link again or repeating dispatch does not change the active URL for that order.
+- [ ] The full private tracking URL is included in the fourth body variable of the order_shipped WhatsApp template.
 - [ ] Test courier, registered park, and direct delivery fields save and display as expected.
 - [ ] Marking delivered updates fulfillment status.
 - [ ] Customer review submission accepts valid 1–5 ratings and stores them as `pending`.
@@ -100,7 +102,7 @@ Meta Quick Reply buttons are not website URL buttons. A tracking/review URL must
 ## 7. Known limitations / cautions
 - Review photo upload is not implemented. `photo_url` is a database field only; no R2 upload/storage workflow is included. Do not enable a photo-upload UI without implementing and securing storage.
 - The review moderation page is separate at `/admin/reviews.html` and relies on the same admin authentication boundary.
-- Tracking links are bearer secrets. Share them only with the matching customer. Reissuing a token invalidates the previous token for that order.
+- Tracking links are bearer secrets. Share them only with the matching customer. The same order retains the same HMAC-derived token across retries; changing `TRACKING_TOKEN_SECRET` invalidates all existing links.
 - Tracking displays limited order and delivery information; it is not a substitute for courier-provider live tracking.
 - WhatsApp sending is intentionally gated and should remain disabled in initial Preview tests.
 - This guide does not authorize production deployment or production database migration.

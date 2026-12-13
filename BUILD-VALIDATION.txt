@@ -1,22 +1,27 @@
-ASOHERBS INTEGRATED PACKAGE - LOCAL VALIDATION
+ASOHERBS STAGING PACKAGE - LOCAL VALIDATION
 
-Checks completed:
-- JavaScript syntax check: PASS for all Cloudflare Pages Functions.
-- Inline JavaScript syntax check: PASS for all HTML pages.
-- SQLite migration simulation: PASS against the existing orders and whatsapp_webhook_events table definitions.
-- Migration idempotency: statements use CREATE TABLE/INDEX IF NOT EXISTS.
-- ZIP archive integrity: checked after packaging.
+Changes in this revision:
+- Dispatch creates/retrieves a stable order-specific private tracking URL.
+- Tracking token is HMAC-SHA-256-derived using TRACKING_TOKEN_SECRET; only its SHA-256 hash is stored in D1.
+- Repeated dispatch or tracking-link retrieval preserves the same customer URL.
+- The full tracking URL is appended to the existing order_shipped template's fourth body variable, preserving the four-variable template structure.
+- Admin copy now describes retrieving the stable link rather than creating a replacement.
+
+Validation performed for this revision:
+- Source-level review of dispatch, tracking endpoint, tracking page, WhatsApp helper and admin controls.
+- JavaScript syntax checks are run during package preparation.
+- ZIP integrity is checked after packaging.
 
 Not performed / cannot be claimed:
-- No Cloudflare Pages preview deployment was performed.
+- No Cloudflare Pages Preview deployment was performed.
 - No live D1 migration was applied by this build process.
 - No Paystack test transaction was executed.
 - No Meta WhatsApp API call or real webhook round-trip was executed.
-- No R2-backed review photo upload is implemented.
-- Existing Meta quick-reply buttons are not converted to URL buttons; private tracking URL can be copied and sent manually until a URL-button template is approved and integrated.
+- The Meta-approved order_shipped template wording/approval has not been independently verified.
 
 Deployment safety:
 - Preview must bind ORDERS_DB to asoherbs-staging.
-- Do not bind preview to asoherbs-order-records or asoherbs-orders.
+- Do not bind Preview to asoherbs-order-records or asoherbs-orders.
 - Keep WhatsApp notifications disabled until controlled tests are ready.
-- Do not deploy to production until the preview checklist passes.
+- Add TRACKING_TOKEN_SECRET as a Cloudflare secret (minimum 32 random characters) in each environment before dispatch testing. Keep the value stable; rotating it invalidates all active tracking links.
+- Do not deploy to production until the Preview checklist passes.

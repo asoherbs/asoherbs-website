@@ -479,7 +479,7 @@ function makeTrackingLinkButton(order) {
   button.style.cssText = "display:block;margin:2px 0;white-space:nowrap";
   button.textContent = "Tracking link";
   button.addEventListener("click", async () => {
-    if (!window.confirm("Create a NEW private tracking link for " + order.order_number + "? Any earlier link for this order will stop working.")) return;
+    if (!window.confirm("Retrieve the private tracking link for " + order.order_number + "? This will not invalidate a link already sent to the customer.")) return;
     try {
       const response = await fetch("/api/admin/order-notify", {
         method: "POST", credentials: "same-origin", cache: "no-store",
@@ -488,7 +488,7 @@ function makeTrackingLinkButton(order) {
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Unable to create the link.");
-      window.prompt("Private tracking link (copy it and send it to this customer only):", data.tracking_url);
+      window.prompt("Stable private tracking link (share only with this customer):", data.tracking_url);
     } catch (error) { window.alert(error.message || "Unable to create the link."); }
   });
   return button;
@@ -604,7 +604,7 @@ async function updateFulfilment(order, action, button) {
     }
     const wa = data.whatsapp || {};
     let note = "Order " + order.order_number + " marked " + action + ". ";
-    if (data.tracking_url) note += "Private tracking link (copy and send to customer): " + data.tracking_url + " ";
+    if (data.tracking_url) note += "Private tracking link generated and included in the dispatch WhatsApp template (if WhatsApp is configured): " + data.tracking_url + " ";
     if (wa.sent) note += "WhatsApp message sent.";
     else if (wa.reason === "disabled") note += "WhatsApp messages are switched off, so no message was sent.";
     else if (wa.reason === "already_sent") note += "The customer had already received this message.";
