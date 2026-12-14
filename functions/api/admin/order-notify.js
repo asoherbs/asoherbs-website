@@ -32,11 +32,12 @@ export async function onRequestGet({ request, env, data }) {
   if (!validOrderNumber(orderNumber)) return json({ error: "A valid order number is required." }, 400);
   await ensureTable(env);
   const delivery = await env.ORDERS_DB.prepare(`SELECT * FROM order_delivery_details WHERE order_number = ?`).bind(orderNumber).first();
-  const notifications = await env.ORDERS_DB.prepare(`
-    SELECT ref, kind, phone, status, message_id, error, error_code,
-           status_timestamp, sent_at, delivered_at, read_at, failed_at, created_at, updated_at
-    FROM whatsapp_notifications WHERE ref = ? ORDER BY created_at DESC
-  `).bind(orderNumber).all();
+const notifications = await env.ORDERS_DB.prepare(`
+  SELECT ref, kind, phone, status, message_id,
+         error_code AS error, error_code,
+         status_timestamp, sent_at, delivered_at, read_at, failed_at, created_at, updated_at
+  FROM whatsapp_notifications WHERE ref = ? ORDER BY created_at DESC
+`).bind(orderNumber).all();
   return json({ success: true, order_number: orderNumber, delivery: delivery || null, notifications: notifications?.results || [] });
 }
 
