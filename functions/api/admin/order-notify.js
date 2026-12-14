@@ -34,7 +34,7 @@ export async function onRequestGet({ request, env, data }) {
   const delivery = await env.ORDERS_DB.prepare(`SELECT * FROM order_delivery_details WHERE order_number = ?`).bind(orderNumber).first();
 const notifications = await env.ORDERS_DB.prepare(`
   SELECT ref, kind, phone, status, message_id,
-         error_code AS error, error_code,
+                  error_code,
          status_timestamp, sent_at, delivered_at, read_at, failed_at, created_at, updated_at
   FROM whatsapp_notifications WHERE ref = ? ORDER BY created_at DESC
 `).bind(orderNumber).all();
