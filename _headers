@@ -1,0 +1,9 @@
+/track-order/*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/api/*
+  X-Content-Type-Options: nosniff
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

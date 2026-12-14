@@ -1,0 +1,75 @@
+ASOHERBS - WHATSAPP ORDER MESSAGES (UPDATED PACKAGE)
+
+WHAT THIS ADDS
+1. Successful Paystack verification can trigger payment_received once per order.
+2. Admin dispatch form collects the delivery method and only the relevant details:
+   - Courier: delivery company and optional tracking number.
+   - Registered park: park name and optional driver name/contact.
+   - Direct delivery: optional driver name/contact.
+   - Other: optional company, park, tracking and driver details.
+3. Admin can mark an order shipped or delivered and send the matching template.
+4. Each outbound WhatsApp message is recorded against its order and Meta message ID.
+5. The signed Meta webhook processes every message/status event in the payload, not just the first one.
+6. sent, delivered, read and failed status updates, timestamps and failure details are stored.
+7. Admin can open WhatsApp log for an order to inspect delivery details and notification history.
+8. Track Shipment button replies are tied to the original order_shipped WhatsApp message ID.
+   The system no longer guesses by selecting the customer's latest paid order.
+
+FILES IN THIS PACKAGE
+  functions/_lib/whatsapp.js              updated shared WhatsApp engine + D1 schema helpers
+  functions/api/admin/order-notify.js     updated admin dispatch/delivery endpoint + history GET endpoint
+  functions/api/verify.js                 unchanged from original ZIP; Paystack payment notification remains
+  functions/api/webhooks/whatsapp.js      updated webhook: per-event dedupe + status processing
+  admin/index.html                       updated admin dispatch prompts + per-order WhatsApp log action
+
+DATABASE
+The code uses the existing ORDERS_DB D1 binding. It creates/extends:
+  whatsapp_notifications
+  order_delivery_details
+  whatsapp_webhook_events
+It does not add columns to or replace the existing orders table. Existing orders.tracking_number is still updated when a courier tracking number is entered, for compatibility with the current dashboard.
+
+IMPORTANT TEMPLATE REQUIREMENT
+The order_shipped template currently uses four body variables. This package keeps that same four-variable count:
+  {{1}} customer name
+  {{2}} order number
+  {{3}} delivery city
+  {{4}} estimated delivery text PLUS the applicable courier/park/driver details
+
+The fourth variable will contain a compact string such as:
+  3-7 working days. Courier: Speedaf. Tracking number: SF12345. Track your order: https://<site>/track-order/?token=<private-token>
+or:
+  3-7 working days. Transport park: ABC Motor Park. Driver: Musa. Driver contact: 08012345678. Track your order: https://<site>/track-order/?token=<private-token>
+
+The complete private tracking URL is appended to the fourth body variable of the existing order_shipped template. This keeps the existing four-variable template structure; it does not require a URL-button template. The approved template wording must allow {{4}} to contain both delivery details and the tracking URL. Meta approval of the existing template must be checked before enabling production sends.
+
+Make sure the approved order_shipped template's fourth variable is in a sentence where this combined text reads naturally (for example, "Delivery is expected within {{4}}."). If you change the approved template body, Meta must review the edited template before it can be sent.
+
+CLOUDFLARE CONFIGURATION
+Keep the existing secrets/bindings:
+  WHATSAPP_ACCESS_TOKEN
+  WHATSAPP_PHONE_NUMBER_ID
+  WHATSAPP_VERIFY_TOKEN
+  WHATSAPP_APP_SECRET
+  ORDERS_DB
+  TRACKING_TOKEN_SECRET (new; minimum 32 characters, keep stable)
+
+Keep WHATSAPP_NOTIFICATIONS_ENABLED=false (or unset) until all three templates are approved and a controlled test is ready. Set it to true only when ready to enable automatic sends. Keep WHATSAPP_TEMPLATE_LANGUAGE=en unless the approved templates use another language code.
+
+DEPLOYMENT
+1. Back up the current GitHub repository and production D1 database before deployment.
+2. Copy the files in this package into the matching paths in the existing repository. Do not replace the whole repository with this ZIP.
+3. Review the order_shipped template wording and confirm its fourth variable can contain the ETA and delivery details as described above.
+4. Add TRACKING_TOKEN_SECRET to the Preview environment as a secret (at least 32 random characters). Keep the same value across deployments; changing it invalidates existing private tracking links.
+5. Deploy to a staging/preview environment first, if available.
+6. Test admin access, dispatch details for each delivery method, tracking-link stability, template sending, button reply order matching, and webhook status updates.
+7. Check WhatsApp log on the order. Confirm sent_at, delivered_at, read_at or failed_at is populated as Meta sends status callbacks.
+8. Only then enable WHATSAPP_NOTIFICATIONS_ENABLED=true in Production and deploy.
+
+SAFETY NOTES
+- The webhook continues to verify X-Hub-Signature-256 using WHATSAPP_APP_SECRET.
+- Admin actions and log reads require the existing Cloudflare Access middleware identity bukola@asoherbs.com.
+- Payment verification remains separate: WhatsApp failure does not reverse or block a verified Paystack payment.
+- Track Shipment requires the original message context ID. If Meta does not include that context, the customer is asked for the order number rather than being shown a guessed order.
+- Meta webhook status callbacks can arrive out of order; older callbacks do not downgrade a later delivered/read status.
+- Tracking tokens are deterministically derived with HMAC-SHA-256 using TRACKING_TOKEN_SECRET and the order number; only the SHA-256 token hash is stored in D1. The same order keeps the same link across dispatch retries and link retrieval. Do not change this secret unless intentionally invalidating all active tracking links.
