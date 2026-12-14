@@ -75,7 +75,8 @@ Use test customer details and Paystack test payment methods only. Do not copy pr
 - [ ] A non-existent or malformed tracking token returns no order information.
 - [ ] Dispatching a paid test order issues a private tracking URL; only that URL can retrieve the limited tracking response.
 - [ ] Retrieving the tracking link again or repeating dispatch does not change the active URL for that order.
-- [ ] The full private tracking URL is included in the fourth body variable of the order_shipped WhatsApp template.
+- [ ] The `order_shipped_tracking` WhatsApp template receives six body parameters in this order: customer name, order number, delivery method, destination, estimated delivery, and delivery/contact details.
+- [ ] The dynamic `Track Shipment` URL button receives only the private tracking token as its URL suffix; Meta supplies the static `https://asoherbs.com/track-order/?token=` prefix.
 - [ ] Test courier, registered park, and direct delivery fields save and display as expected.
 - [ ] Marking delivered updates fulfillment status.
 - [ ] Customer review submission accepts valid 1–5 ratings and stores them as `pending`.
@@ -94,7 +95,7 @@ Do not set `WHATSAPP_NOTIFICATIONS_ENABLED=true` until all of the following are 
 - Preview webhook callback and verification are configured;
 - Meta signature verification has been tested;
 - message status callbacks are received and de-duplicated;
-- the required message templates are approved;
+- the required message templates are approved, including `order_shipped_tracking` with six body variables and a dynamic URL button;
 - a controlled send has been explicitly authorized.
 
 Meta Quick Reply buttons are not website URL buttons. A tracking/review URL must be sent as a plain message URL or through an approved URL-button template; do not assume an existing quick reply opens a web page.

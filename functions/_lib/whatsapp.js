@@ -246,17 +246,66 @@ function deliverySummary(details, deliveryTime) {
   return [eta, ...parts].filter(Boolean).join(". ");
 }
 
+function deliveryMethodLabel(details) {
+  const method = String(details?.delivery_method || "").toLowerCase();
+  return ({
+    courier: "Courier",
+    registered_park: "Registered motor park",
+    direct_delivery: "Direct delivery",
+    other: "Other delivery arrangement"
+  })[method] || "Delivery service";
+}
+
+function dispatchContactDetails(details) {
+  const method = String(details?.delivery_method || "").toLowerCase();
+  const parts = [];
+  if (method === "courier") {
+    if (details?.delivery_company) parts.push(`Courier: ${details.delivery_company}`);
+    if (details?.tracking_number) parts.push(`Courier tracking number: ${details.tracking_number}`);
+  } else if (method === "registered_park") {
+    if (details?.transport_park) parts.push(`Transport park: ${details.transport_park}`);
+    if (details?.driver_name) parts.push(`Driver: ${details.driver_name}`);
+    if (details?.driver_phone) parts.push(`Driver contact: ${details.driver_phone}`);
+  } else if (method === "direct_delivery") {
+    if (details?.driver_name) parts.push(`Delivery contact: ${details.driver_name}`);
+    if (details?.driver_phone) parts.push(`Contact: ${details.driver_phone}`);
+  } else {
+    if (details?.delivery_company) parts.push(`Delivery partner: ${details.delivery_company}`);
+    if (details?.transport_park) parts.push(`Transport park: ${details.transport_park}`);
+    if (details?.tracking_number) parts.push(`Tracking number: ${details.tracking_number}`);
+    if (details?.driver_name) parts.push(`Driver: ${details.driver_name}`);
+    if (details?.driver_phone) parts.push(`Contact: ${details.driver_phone}`);
+  }
+  return parts.join(". ") || "Please contact Asoherbs for delivery assistance.";
+}
+
+function trackingButtonToken(trackingUrl) {
+  try {
+    const url = new URL(trackingUrl);
+    return url.searchParams.get("token") || null;
+  } catch {
+    return null;
+  }
+}
+
 export function notifyShipped(env, order, deliveryTime, deliveryDetails, resend, trackingUrl) {
-  // Keep the existing approved four-variable order_shipped template. Its fourth
-  // body variable carries ETA, delivery details and the customer's private URL.
-  // The URL is placed last so the delivery summary cannot truncate the link.
-  const summary = deliverySummary(deliveryDetails, deliveryTime).slice(0, 500);
-  const trackingLine = trackingUrl ? ` Track your order: ${trackingUrl}` : "";
+  // Meta's approved URL-button format expects only the dynamic suffix/token;
+  // the static https://asoherbs.com/track-order/?token= prefix is in the template.
+  const token = trackingButtonToken(trackingUrl);
+  if (!token) return Promise.resolve({ sent: false, skipped: true, reason: "tracking_token_missing" });
   return sendTemplateOnce(env, {
     ref: order.order_number, kind: "order_shipped", to: order.customer_phone,
-    template: "order_shipped",
-    params: [order.customer_name, order.order_number, order.delivery_city, `${summary}${trackingLine}`],
-    resend
+    template: "order_shipped_tracking",
+    params: [
+      order.customer_name,
+      order.order_number,
+      deliveryMethodLabel(deliveryDetails),
+      order.delivery_city || "-",
+      deliveryTime || deliveryDetails?.delivery_time || "3-7 working days",
+      dispatchContactDetails(deliveryDetails)
+    ],
+    resend,
+    urlButtonSuffix: token
   });
 }
 
