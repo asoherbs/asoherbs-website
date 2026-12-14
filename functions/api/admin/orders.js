@@ -192,3 +192,60 @@ export async function onRequestGet({ request, env, data }) {
     return json({ error: "Unable to retrieve orders right now." }, 500);
   }
 }
+
+
+const FULFILMENT_STATUSES = [
+  "pending",
+  "processing",
+  "ready_for_dispatch",
+  "shipped",
+  "delivered",
+  "cancelled"
+];
+
+export async function onRequestPost({ request, env, data }) {
+  const accessVerified = Boolean(data && data.adminEmail);
+  if (!accessVerified && !(await authenticate(request, env))) {
+    return json({ error: "Please sign in to update orders." }, 401);
+  }
+  if (!env.ORDERS_DB) return json({ error: "Order database is not configured." }, 503);
+
+  try {
+    const body = await request.json();
+    const orderNumber = String(body.order_number || "").trim().slice(0, 80);
+    const status = String(body.fulfillment_status || "").trim().toLowerCase();
+    const note = String(body.note || "").trim().slice(0, 500);
+    if (!orderNumber || !FULFILMENT_STATUSES.includes(status)) {
+      return json({ error: "A valid order number and fulfilment status are required." }, 400);
+    }
+
+    const order = await env.ORDERS_DB.prepare(
+      "SELECT order_number, payment_status, fulfillment_status FROM orders WHERE order_number = ?"
+    ).bind(orderNumber).first();
+    if (!order) return json({ error: "Order not found." }, 404);
+
+    const current = String(order.fulfillment_status || "pending").toLowerCase();
+    if ((status === "shipped" || status === "delivered") && order.payment_status !== "paid") {
+      return json({ error: "Only paid orders can be marked shipped or delivered." }, 409);
+    }
+    if (status === "delivered" && !["shipped", "delivered"].includes(current)) {
+      return json({ error: "An order must be shipped before it can be marked delivered." }, 409);
+    }
+    if (current === status) {
+      return json({ success: true, unchanged: true, fulfillment_status: status, message: "The order already has this status." });
+    }
+
+    await env.ORDERS_DB.batch([
+      env.ORDERS_DB.prepare(
+        "UPDATE orders SET fulfillment_status = ?, updated_at = CURRENT_TIMESTAMP WHERE order_number = ?"
+      ).bind(status, orderNumber),
+      env.ORDERS_DB.prepare(
+        "INSERT INTO order_status_history (order_number, status, note) VALUES (?, ?, ?)"
+      ).bind(orderNumber, status, note || ("Fulfilment status changed from " + current + " to " + status + " by administrator."))
+    ]);
+
+    return json({ success: true, order_number: orderNumber, previous_status: current, fulfillment_status: status });
+  } catch (error) {
+    return json({ error: "Unable to update fulfilment status." }, 500);
+  }
+}

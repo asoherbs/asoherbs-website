@@ -620,6 +620,39 @@ async function updateFulfilment(order, action, button) {
   }
 }
 
+async function saveFulfilmentStatus(order, select, button) {
+  const status = select.value;
+  if (status === "shipped" || status === "delivered") {
+    if (status === "delivered" && String(order.fulfillment_status || "").toLowerCase() !== "shipped") {
+      window.alert("Mark the order as shipped before marking it delivered.");
+      return;
+    }
+    // These transitions use the dedicated workflow so dispatch details,
+    // private tracking links and notification idempotency are preserved.
+    await updateFulfilment(order, status, button);
+    return;
+  }
+  if (!window.confirm("Update " + order.order_number + " to " + status.replaceAll("_", " ") + "?")) return;
+  button.disabled = true;
+  const original = button.textContent;
+  button.textContent = "Saving...";
+  try {
+    const response = await fetch("/api/admin/orders", {
+      method: "POST", credentials: "same-origin", cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_number: order.order_number, fulfillment_status: status })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || "Unable to update fulfilment status.");
+    await loadOrders(currentSearch);
+    dashboardMessage.textContent = "Fulfilment status updated to " + status.replaceAll("_", " ") + ".";
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = original;
+    window.alert(error.message || "Unable to update fulfilment status.");
+  }
+}
+
 async function loadOrders(search = "") {
   dashboardMessage.textContent = "Loading orders...";
   ordersTable.innerHTML =
@@ -710,7 +743,32 @@ async function loadOrders(search = "") {
         payment.appendChild(paymentBadge);
         tr.appendChild(payment);
 
-        cell(tr, order.fulfillment_status);
+        const fulfilmentCell = document.createElement("td");
+        const fulfilmentSelect = document.createElement("select");
+        fulfilmentSelect.style.cssText = "min-width:155px;padding:8px;border:1px solid var(--border);border-radius:6px;background:white";
+        const fulfilmentStatuses = [
+          ["pending", "Pending"],
+          ["processing", "Processing"],
+          ["ready_for_dispatch", "Ready for dispatch"],
+          ["shipped", "Shipped"],
+          ["delivered", "Delivered"],
+          ["cancelled", "Cancelled"]
+        ];
+        const currentFulfilment = String(order.fulfillment_status || "pending").toLowerCase();
+        fulfilmentStatuses.forEach(([value, label]) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          fulfilmentSelect.appendChild(option);
+        });
+        fulfilmentSelect.value = fulfilmentStatuses.some(([value]) => value === currentFulfilment) ? currentFulfilment : "pending";
+        const saveStatusButton = document.createElement("button");
+        saveStatusButton.type = "button";
+        saveStatusButton.textContent = "Save status";
+        saveStatusButton.style.cssText = "display:block;margin-top:6px;white-space:nowrap";
+        saveStatusButton.addEventListener("click", () => saveFulfilmentStatus(order, fulfilmentSelect, saveStatusButton));
+        fulfilmentCell.append(fulfilmentSelect, saveStatusButton);
+        tr.appendChild(fulfilmentCell);
 
         const address = [
           order.delivery_address,
@@ -727,12 +785,6 @@ async function loadOrders(search = "") {
         const fulfilment = String(order.fulfillment_status || "").toLowerCase();
         if (order.payment_status === "paid") {
           actions.appendChild(makeTrackingLinkButton(order));
-          if (fulfilment !== "shipped" && fulfilment !== "delivered") {
-            actions.appendChild(makeActionButton(order, "shipped", "Mark shipped"));
-          }
-          if (fulfilment !== "delivered") {
-            actions.appendChild(makeActionButton(order, "delivered", "Mark delivered"));
-          }
         }
         if (!actions.childNodes.length) actions.textContent = "—";
         tr.appendChild(actions);
