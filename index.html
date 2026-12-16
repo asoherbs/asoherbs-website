@@ -57,40 +57,29 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
 .founder-heading h3{color:var(--green);font-size:clamp(22px,3vw,28px);margin:0 0 8px}
 .founder-heading p{color:var(--muted);margin:0}
 .founder-profile .infocard{margin:0}
-
+.cup-photo{background:#f4f7ee;min-height:320px}
+.cup-photo img{max-height:420px}
+.cup-inclusion{background:#f5f8f1;border-left:4px solid var(--gold);padding:12px 14px;border-radius:6px}
 @media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}nav a{font-size:13px}.product{grid-template-columns:1fr}.productphoto{min-height:250px}.perkgrid{grid-template-columns:1fr}.hero{padding:55px 6%}.contentgrid{grid-template-columns:1fr}.gallery{min-height:0!important}.gallery-secondary img{max-height:260px}}
 @media(max-width:700px){.founder-profile{grid-template-columns:1fr}}
-
-.nav-dropdown{position:relative}.nav-dropbtn{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:8px 0;cursor:pointer}.nav-dropdown-content{display:none;position:absolute;top:100%;left:0;min-width:220px;background:#fff;border:1px solid #e5ebdf;border-radius:10px;box-shadow:0 12px 28px #18332318;padding:8px;z-index:15}.nav-dropdown:hover .nav-dropdown-content,.nav-dropdown:focus-within .nav-dropdown-content{display:block}.nav-dropdown-content a{display:block;padding:10px 12px;border-radius:7px}.nav-dropdown-content a:hover{background:#edf6e9}.nav-coming{display:block;padding:9px 12px;color:var(--muted);font-size:12px;line-height:1.4}
-.home-products{background:#fff}.home-product-carousel{max-width:980px;margin:0 auto;position:relative}.home-slide{display:none;text-align:center}.home-slide.active{display:block}.home-slide a{display:block;text-decoration:none}.home-slide img{display:block;width:100%;max-height:620px;object-fit:contain;border-radius:16px;background:#f7faf4}.home-slide-caption{padding:15px 8px 4px}.home-slide-caption strong{display:block;color:var(--green);font-size:clamp(21px,3vw,28px)}.home-slide-caption span{color:var(--muted);font-size:14px}.home-carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}.home-carousel-controls button{border:1px solid #cbd8c8;background:#fff;color:var(--green);border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}.home-carousel-dots{display:flex;gap:8px}.home-carousel-dots button{width:10px;height:10px;border:0;border-radius:50%;background:#cbd8c8;padding:0}.home-carousel-dots button[aria-current="true"]{background:var(--green);transform:scale(1.2)}
-@media(max-width:760px){.nav-dropdown-content{left:50%;transform:translateX(-50%)}.home-slide img{max-height:520px}}
-
 </style>
 </head>
 <body>
+<div class="topline">FREE DELIVERY NATIONWIDE</div>
 <header>
   <a class="logo" href="#home" aria-label="Asoherbs Nutraceuticals Ltd. home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
-  <nav><a href="#home">Home</a><a href="#about">About</a><div class="nav-dropdown"><button class="nav-dropbtn" type="button" aria-haspopup="true" aria-expanded="false">Products <span aria-hidden="true">▾</span></button><div class="nav-dropdown-content"><a href="fallosure-kit.html">Fallosure Kit</a><a href="fibrocare-tea.html">Fibrocare Tea</a><a href="dang-shen-tea.html">Dang Shen Tea</a></div></div><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#shop">Products</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
   <button class="cartbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 <main>
-<section class="wrap home-products" id="homepage-products">
- <div class="sectionhead"><h2>Explore Asoherbs Products</h2><p>Discover selected products from our growing wellness range.</p></div>
- <div class="home-product-carousel" aria-label="Featured Asoherbs products">
-  <article class="home-slide active"><a href="fallosure-kit.html" aria-label="View Fallosure Kit product details"><img src="homepage-fallosure-slide.png" alt="Asoherbs Fallosure Kit — comprehensive herbal programme for tubal and pelvic wellness"><div class="home-slide-caption"><strong>Fallosure Kit</strong><span>Explore the structured reproductive and pelvic wellness programme · View Product</span></div></a></article>
-  <article class="home-slide"><a href="fibrocare-tea.html" aria-label="View Fibrocare Tea product information"><img src="homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea — herbal support for uterine wellness"><div class="home-slide-caption"><strong>Fibrocare Tea</strong><span>Herbal support for uterine wellness · View Product</span></div></a></article>
-  <article class="home-slide"><a href="dang-shen-tea.html" aria-label="View Dang Shen Tea product information"><img src="homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea — Middle Jiao Restore"><div class="home-slide-caption"><strong>Dang Shen Tea</strong><span>Middle Jiao Restore · View Product</span></div></a></article>
-  <div class="home-carousel-controls"><button type="button" id="homeSlidePrev" aria-label="Previous product">‹</button><div class="home-carousel-dots"><button type="button" data-slide="0" aria-label="Show Fallosure Kit" aria-current="true"></button><button type="button" data-slide="1" aria-label="Show Fibrocare Tea" aria-current="false"></button><button type="button" data-slide="2" aria-label="Show Dang Shen Tea" aria-current="false"></button></div><button type="button" id="homeSlideNext" aria-label="Next product">›</button></div>
- </div>
-</section>
 <section class="hero" id="home"><div class="hero-inner">
   <div class="eyebrow"><strong>Bridging Traditional Wisdom and Modern Wellness</strong></div>
-  <h1>Thoughtful Herbal Wellness for Everyday Life</h1>
-  <p>Explore Asoherbs herbal wellness products, developed with care and inspired by traditional knowledge.</p>
+  <h1>Diagnosed of hydrosalpinx? Discover the Asoherbs Fallosure Kit</h1>
+  <p>A structured 90-day, five-component herbal wellness programme, thoughtfully presented in three 30-day kits. Explore the programme, choose your bundle and order directly from Asoherbs Nutraceuticals Ltd.</p>
+  <div class="hero-cta"><a class="btn" href="#shop">Explore Fallosure Kit</a><a class="btn outline" href="#about">Discover Asoherbs</a></div>
+  <p class="hero-note"><strong>FREE DELIVERY NATIONWIDE</strong></p>
 </div></section>
-
-
-
+<div class="brand-promise"><strong>Bridging Traditional Wisdom and Modern Wellness</strong><p>Thoughtfully developed herbal wellness products from Asoherbs Nutraceuticals Ltd.</p></div>
 
 <section class="wrap" id="about">
  <div class="sectionhead"><h2>About Asoherbs Nutraceuticals Ltd.</h2><p>Bridging traditional wisdom and modern wellness.</p></div>
@@ -105,7 +94,6 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
    <p><strong>Founder &amp; Chief Executive Officer, Asoherbs Nutraceuticals Ltd.</strong></p>
    <p>Oluwabukola Davies is a natural health practitioner with a strong interest in herbal medicine, nutraceutical development and holistic wellness. She has undertaken professional training in natural health and brings a multidisciplinary perspective to her work in herbal wellness and product development.</p>
    <p>She is a Professional Member of the National Institute of Food Science and Technology (NIFST) and a Licensed Food Professional under the Nigerian Council of Food Science and Technology (NiCFoST).</p>
-   <p>She is also a Member of the Association of Integrative Medicine Practitioners, Abuja, Nigeria.</p>
    <p>She also heads Asoherbs Fertility &amp; Wellness Home, the wellness service centre operated by Asoherbs Nutraceuticals Ltd.</p>
   </article>
  </div>
@@ -116,7 +104,59 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
   <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
  </div></div></section>
 
-<section class="wrap" id="shop"><div class="sectionhead"><h2>Our Products</h2><p>Choose a product to explore its dedicated product page.</p></div><div class="contentgrid"><article class="infocard"><a href="fallosure-kit.html"><img src="homepage-fallosure-slide.png" alt="Fallosure Kit" style="width:100%;max-height:280px;object-fit:contain"><h3>Fallosure Kit</h3></a><a class="btn" href="fallosure-kit.html">View Product</a></article><article class="infocard"><a href="fibrocare-tea.html"><img src="homepage-fibrocare-slide.png" alt="Fibrocare Tea" style="width:100%;max-height:280px;object-fit:contain"><h3>Fibrocare Tea</h3></a><a class="btn" href="fibrocare-tea.html">View Product</a></article><article class="infocard"><a href="dang-shen-tea.html"><img src="homepage-dang-shen-slide.png" alt="Dang Shen Tea" style="width:100%;max-height:280px;object-fit:contain"><h3>Dang Shen Tea</h3></a><a class="btn" href="dang-shen-tea.html">View Product</a></article></div></section><div class="fallosure-details">
+<section class="wrap" id="shop">
+  <div class="sectionhead"><h2>ASOHERBS PRODUCTS</h2><p>Explore our featured wellness products.</p></div>
+  <article class="product">
+    <div class="productphoto gallery">
+      <figure class="gallery-main"><img src="fallosure-kit-main.jpg" alt="Asoherbs Fallosure Kit — 90-day herbal tubal wellness programme"></figure>
+      <figure class="gallery-secondary"><img src="fallosure-kit.png" alt="Asoherbs Fallosure Kit product pack, secondary product photograph"><figcaption>Fallosure Kit product pack</figcaption></figure>
+    </div>
+    <div class="details">
+      <span class="tag">ASOHERBS SIGNATURE KIT</span>
+      <h3>Fallosure Kit</h3>
+      <p><strong>Take a structured approach to your reproductive health with Asoherbs Fallosure Kit.</strong></p>
+      <p>Hydrosalpinx. Recurring ovarian cysts. Hemorrhagic ovarian cysts.</p>
+      <p>These reproductive health concerns can be frustrating, especially when you are trying to understand your fertility and plan your next steps.</p>
+      <p>Asoherbs Fallosure Kit is a specially developed multi-component herbal programme designed to support reproductive and pelvic wellness through a coordinated 30-day cycle-based protocol.</p>
+      <p>It brings together carefully selected herbal preparations, oral herbal support and a rectal herbal enema component in one structured programme.</p>
+      <p><strong>One kit covers 30 days. Three kits complete the recommended 90-day programme.</strong></p>
+      <label for="bundle">Choose your bundle</label>
+      <select id="bundle" onchange="updatePrice()">
+        <option value="1">1 Kit — ₦167,000</option>
+        <option value="2">2 Kits — ₦327,000</option>
+        <option value="3">3 Kits — ₦467,000</option>
+      </select>
+      <div class="price" id="price">₦167,000</div>
+      <p class="delivery">✓ FREE DELIVERY NATIONWIDE</p>
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </article>
+
+  <div style="height:28px"></div>
+  <article class="product" id="menstrual-cup">
+    <div class="productphoto cup-photo">
+      <img src="menstrual-cup.jpg" alt="Asoherbs reusable menstrual cup">
+    </div>
+    <div class="details">
+      <span class="tag">MENSTRUAL WELLNESS</span>
+      <h3>Asoherbs Reusable Menstrual Cup</h3>
+      <p>A reusable menstrual cup designed as an alternative to disposable menstrual products.</p>
+      <p class="cup-inclusion"><strong>Package contents:</strong> One reusable menstrual cup only. A storage pouch is not included.</p>
+      <label for="cupQuantity">Quantity</label>
+      <select id="cupQuantity">
+        <option value="1">1 cup</option>
+        <option value="2">2 cups</option>
+        <option value="3">3 cups</option>
+        <option value="4">4 cups</option>
+        <option value="5">5 cups</option>
+      </select>
+      <div class="price">₦5,000</div>
+      <p class="delivery">✓ FREE DELIVERY NATIONWIDE</p>
+      <button class="btn" onclick="addCupToCart()">Add to Cart</button>
+    </div>
+  </article>
+
+  <div class="fallosure-details">
     <section class="detail-block">
       <h2>WHAT MAKES FALLOSURE DIFFERENT?</h2>
       <p>Fallosure is not built around just one herbal preparation. It combines complementary components into a coordinated programme.</p>
@@ -235,15 +275,6 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
   <p class="checkout-note">You will continue to secure checkout to complete your order.</p>
 </div></div>
 <script>
-(function(){
- const slides=[...document.querySelectorAll('.home-slide')];
- const dots=[...document.querySelectorAll('.home-carousel-dots button')];
- let current=0;
- function showSlide(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.setAttribute('aria-current',i===current?'true':'false'));}
- document.getElementById('homeSlidePrev')?.addEventListener('click',()=>showSlide(current-1));
- document.getElementById('homeSlideNext')?.addEventListener('click',()=>showSlide(current+1));
- dots.forEach((d,i)=>d.addEventListener('click',()=>showSlide(i)));
-})();
 const prices={1:167000,2:327000,3:467000};
 const CUP_PRICE=5000;
 let cart=[];
@@ -265,7 +296,12 @@ function addToCart(){
   openCart();
 }
 
-
+function addCupToCart(){
+  const q=Number(document.getElementById("cupQuantity").value);
+  if(cart.length && cart[0].product_id!=="menstrual_cup"){
+    alert("Please complete or remove the other product before adding the Menstrual Cup.");
+    return;
+  }
   const found=cart.find(x=>x.product_id==="menstrual_cup");
   const current=found?found.count:0;
   if(current+q>10){
