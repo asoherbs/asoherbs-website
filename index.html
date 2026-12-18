@@ -60,7 +60,131 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
 .cup-photo{background:#f4f7ee;min-height:320px}
 .cup-photo img{max-height:420px}
 .cup-inclusion{background:#f5f8f1;border-left:4px solid var(--gold);padding:12px 14px;border-radius:6px}
-@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}nav a{font-size:13px}.product{grid-template-columns:1fr}.productphoto{min-height:250px}.perkgrid{grid-template-columns:1fr}.hero{padding:55px 6%}.contentgrid{grid-template-columns:1fr}.gallery{min-height:0!important}.gallery-secondary img{max-height:260px}}
+/* HOMEPAGE PRODUCT IMAGE CAROUSEL */
+.product-showcase {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.product-carousel-wrap {
+  position: relative;
+  margin-top: 25px;
+}
+
+.product-carousel {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 2px 18px;
+}
+
+.product-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.product-slide {
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 260px;
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #edf6e9;
+  scroll-snap-align: start;
+  text-decoration: none;
+  box-shadow: 0 5px 18px #18332318;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.product-slide:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #18332325;
+}
+
+.product-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+ object-fit: contain;
+  transition: transform .4s ease;
+}
+
+.product-slide:hover img {
+  transform: scale(1.035);
+}
+
+.product-slide::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, #092b18c9);
+  pointer-events: none;
+}
+
+.product-slide-title {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  color: #fff;
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 900;
+  line-height: 1.2;
+  text-shadow: 0 2px 5px #0008;
+}
+
+.carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 58px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--green);
+  box-shadow: 0 3px 14px #0002;
+  font-size: 30px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.carousel-arrow:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+.carousel-arrow.prev {
+  left: 10px;
+}
+
+.carousel-arrow.next {
+  right: 10px;
+}
+
+@media(max-width:760px) {
+  .product-slide {
+    flex: 0 0 82%;
+    min-width: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .carousel-arrow {
+    width: 38px;
+    height: 48px;
+  }
+
+  .product-slide-title {
+    font-size: 22px;
+  }
+}
+  @media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}nav a{font-size:13px}.product{grid-template-columns:1fr}.productphoto{min-height:250px}.perkgrid{grid-template-columns:1fr}.hero{padding:55px 6%}.contentgrid{grid-template-columns:1fr}.gallery{min-height:0!important}.gallery-secondary img{max-height:260px}}
 @media(max-width:700px){.founder-profile{grid-template-columns:1fr}}
 </style>
 </head>
@@ -104,145 +228,69 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
   <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
  </div></div></section>
 
-<section class="wrap" id="shop">
-  <div class="sectionhead"><h2>ASOHERBS PRODUCTS</h2><p>Explore our featured wellness products.</p></div>
-  <article class="product">
-    <div class="productphoto gallery">
-      <figure class="gallery-main"><img src="fallosure-kit-main.jpg" alt="Asoherbs Fallosure Kit — 90-day herbal tubal wellness programme"></figure>
-      <figure class="gallery-secondary"><img src="fallosure-kit.png" alt="Asoherbs Fallosure Kit product pack, secondary product photograph"><figcaption>Fallosure Kit product pack</figcaption></figure>
-    </div>
-    <div class="details">
-      <span class="tag">ASOHERBS SIGNATURE KIT</span>
-      <h3>Fallosure Kit</h3>
-      <p><strong>Take a structured approach to your reproductive health with Asoherbs Fallosure Kit.</strong></p>
-      <p>Hydrosalpinx. Recurring ovarian cysts. Hemorrhagic ovarian cysts.</p>
-      <p>These reproductive health concerns can be frustrating, especially when you are trying to understand your fertility and plan your next steps.</p>
-      <p>Asoherbs Fallosure Kit is a specially developed multi-component herbal programme designed to support reproductive and pelvic wellness through a coordinated 30-day cycle-based protocol.</p>
-      <p>It brings together carefully selected herbal preparations, oral herbal support and a rectal herbal enema component in one structured programme.</p>
-      <p><strong>One kit covers 30 days. Three kits complete the recommended 90-day programme.</strong></p>
-      <label for="bundle">Choose your bundle</label>
-      <select id="bundle" onchange="updatePrice()">
-        <option value="1">1 Kit — ₦167,000</option>
-        <option value="2">2 Kits — ₦327,000</option>
-        <option value="3">3 Kits — ₦467,000</option>
-      </select>
-      <div class="price" id="price">₦167,000</div>
-      <p class="delivery">✓ FREE DELIVERY NATIONWIDE</p>
-      <button class="btn" onclick="addToCart()">Add to Cart</button>
-    </div>
-  </article>
 
-  <div style="height:28px"></div>
-  <article class="product" id="menstrual-cup">
-    <div class="productphoto cup-photo">
-      <img src="menstrual-cup.jpg" alt="Asoherbs reusable menstrual cup">
-    </div>
-    <div class="details">
-      <span class="tag">MENSTRUAL WELLNESS</span>
-      <h3>Asoherbs Reusable Menstrual Cup</h3>
-      <p>A reusable menstrual cup designed as an alternative to disposable menstrual products.</p>
-      <p class="cup-inclusion"><strong>Package contents:</strong> One reusable menstrual cup only. A storage pouch is not included.</p>
-      <label for="cupQuantity">Quantity</label>
-      <select id="cupQuantity">
-        <option value="1">1 cup</option>
-        <option value="2">2 cups</option>
-        <option value="3">3 cups</option>
-        <option value="4">4 cups</option>
-        <option value="5">5 cups</option>
-      </select>
-      <div class="price">₦5,000</div>
-      <p class="delivery">✓ FREE DELIVERY NATIONWIDE</p>
-      <button class="btn" onclick="addCupToCart()">Add to Cart</button>
-    </div>
-  </article>
+<section class="wrap product-showcase" id="shop">
 
-  <div class="fallosure-details">
-    <section class="detail-block">
-      <h2>WHAT MAKES FALLOSURE DIFFERENT?</h2>
-      <p>Fallosure is not built around just one herbal preparation. It combines complementary components into a coordinated programme.</p>
-      <p>Each component has a defined place in the overall protocol.</p>
-      <h3>WHAT IS INSIDE YOUR FALLOSURE KIT?</h3>
-      <h4>1. Herbal Pack 1 – First Phase Support</h4>
-      <p>The first phase begins on Cycle Day 1 and introduces the programme's initial herbal preparation. Its role within the programme is to provide the first stage of oral herbal support and establish the foundation for the subsequent phases.</p>
-      <h4>2. Herbal Pack 2 – Second Phase Support</h4>
-      <p>The second phase continues the programme with a complementary herbal preparation. It forms part of the coordinated approach to reproductive and pelvic wellness throughout the menstrual cycle.</p>
-      <h4>3. Herbal Pack 3 – Third Phase Support</h4>
-      <p>The third phase completes the 30-day herbal cycle. It provides the final stage of the monthly programme before the next menstrual cycle and the beginning of another kit.</p>
-      <h4>4. Herbal Enema Pack – Rectal Herbal Support</h4>
-      <p>The Fallosure herbal enema is an important component of the programme. It is administered rectally as directed in the treatment guide and complements the oral herbal preparations.</p>
-      <h4>5. Notoginseng Powder – Additional Herbal Component</h4>
-      <p>The kit includes Notoginseng powder as part of its multi-component formulation. It is supplied as a concentrated herbal preparation with its own prescribed daily dosage.</p>
-    </section>
-    <section class="detail-block">
-      <h2>HOW TO USE YOUR FALLOSURE KIT</h2>
-      <p>One Fallosure Kit is designed to cover 30 days, beginning from the first day of menstruation.</p>
-      <p>The programme follows a cycle-based schedule:</p>
-      <ul>
-        <li><strong>Cycle Days 1–10:</strong> Pack 1.</li>
-        <li><strong>Cycle Days 11–20:</strong> Pack 2.</li>
-        <li><strong>Cycle Days 21–30:</strong> Pack 3.</li>
-        <li><strong>Cycle Days 5–14:</strong> Rectal herbal enema, according to the supplied instructions.</li>
-        <li><strong>Notoginseng powder:</strong> One flat scoop daily, as directed.</li>
-      </ul>
-      <p>Follow the supplied dosage instructions for each preparation.</p>
-      <h3>HOW TO ADMINISTER THE HERBAL ENEMA</h3>
-      <p>The Fallosure enema is administered rectally.</p>
-      <ol>
-        <li>Prepare the herbal enema according to the instructions supplied with your kit.</li>
-        <li>Allow the preparation to reach the instructed temperature.</li>
-        <li>Use the designated clean enema equipment.</li>
-        <li>Administer rectally, following the prescribed quantity and technique.</li>
-        <li>Clean and store the equipment appropriately after use.</li>
-      </ol>
-      <p>Follow the supplied enema guide for the exact preparation quantity, administration volume and schedule.</p>
-    </section>
-    <section class="detail-block">
-      <h2>WHY THREE KITS ARE RECOMMENDED</h2>
-      <div class="contentgrid">
-        <article class="infocard"><h3>ONE KIT = 30 DAYS</h3><p>The first month introduces you to the complete cycle-based programme.</p></article>
-        <article class="infocard"><h3>THREE KITS = 90 DAYS</h3><p>For women undertaking the full Fallosure programme, we recommend three consecutive kits for 90 days of consistent use.</p></article>
-      </div>
-      <p>Consistency is an important part of following a structured herbal programme. Completing the recommended duration allows you to follow the protocol across three menstrual cycles and assess your progress over time.</p>
-      <p><strong>Our recommendation: Choose the three-kit option for the complete 90-day programme.</strong></p>
-    </section>
-    <section class="detail-block">
-      <h2>WHAT SOME WOMEN HAVE REPORTED DURING USE</h2>
-      <p>Every woman's experience is individual, but some observations have been shared during Fallosure use.</p>
-      <h3>Watery vaginal discharge</h3><p>Some users have reported episodes of watery vaginal discharge once or twice during the programme.</p>
-      <h3>Earlier menstruation</h3><p>Some users have reported that their menstruation arrived earlier than expected during the first month.</p>
-      <p>These are experiences reported by users during their programme.</p>
-    </section>
-    <section class="detail-block">
-      <h2>OUR CUSTOMER FOLLOW-UP EXPERIENCE</h2>
-      <p>At Asoherbs, we encourage customers to monitor their progress and carry out appropriate follow-up assessments.</p>
-      <p>In our reported customer follow-ups, approximately <strong>7 out of every 10 users who underwent repeat HSG assessment reported no hydrosalpinx on their subsequent assessment.</strong></p>
-      <p>We have also received encouraging reports of improved hemorrhagic ovarian cyst findings on follow-up imaging.</p>
-      <p>These customer experiences are an important part of our ongoing follow-up programme.</p>
-    </section>
-    <section class="detail-block">
-      <h2>WHO IS FALLOSURE FOR?</h2>
-      <p>Fallosure is designed for women seeking structured herbal reproductive wellness support, particularly those concerned about:</p>
-      <ul><li>Hydrosalpinx.</li><li>Recurring ovarian cysts.</li><li>Hemorrhagic ovarian cysts.</li><li>Pelvic and reproductive wellness.</li><li>Preparing for the next stage of their fertility journey.</li></ul>
-    </section>
-    <section class="detail-block order-block">
-      <h2>CHOOSE YOUR FALLOSURE PROGRAMME</h2>
-      <div class="contentgrid">
-        <article class="infocard"><h3>OPTION 1: ONE-MONTH STARTER</h3><p><strong>1 Fallosure Kit</strong><br>30 days of use.</p><p class="price">₦167,000</p></article>
-        <article class="infocard recommended"><span class="tag">RECOMMENDED OPTION</span><h3>OPTION 2: COMPLETE 90-DAY PROGRAMME</h3><p><strong>3 Fallosure Kits</strong><br>90 days of consistent use.</p><p class="price">₦467,000</p><p><strong>Recommended option: Three kits.</strong></p></article>
-      </div>
-      <button class="btn" onclick="document.getElementById('bundle').value='3';updatePrice();document.getElementById('shop').scrollIntoView({behavior:'smooth'});">Choose the 90-Day Programme</button>
-    </section>
-    <section class="detail-block order-block">
-      <h2>START YOUR FALLOSURE JOURNEY TODAY</h2>
-      <p>Your reproductive health deserves attention, consistency and a structured approach.</p>
-      <p>Let Asoherbs guide you through a coordinated herbal wellness programme.</p>
-      <p><strong>Order your Asoherbs Fallosure Kit today.</strong></p>
-      <p><strong>ASOHERBS FERTILITY &amp; WELLNESS HOME</strong><br>Asoherbs Nutraceuticals Ltd.</p>
-      <p>Website: <a href="https://asoherbs.com">https://asoherbs.com</a><br>Email: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a><br>WhatsApp: 09067894339</p>
-      <p class="closing-line">One kit. Thirty days. Three kits. Ninety days. A structured approach to reproductive wellness.</p>
-      <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Order via WhatsApp</a>
-    </section>
+  <div class="sectionhead">
+    <div class="eyebrow">Explore Asoherbs</div>
+    <h2>Our Featured Products</h2>
+    <p>Discover our carefully developed herbal wellness products.</p>
   </div>
+
+  <div class="product-carousel-wrap">
+
+    <button
+      class="carousel-arrow prev"
+      type="button"
+      aria-label="Previous products"
+      onclick="document.getElementById('productCarousel').scrollBy({left:-380,behavior:'smooth'})">
+      &#8249;
+    </button>
+
+    <div class="product-carousel" id="productCarousel">
+
+      <a class="product-slide"
+         href="dang-shen-tea.html"
+         aria-label="Explore Dang Shen Tea">
+        <img
+          src="homepage-dang-shen-slide.png"
+          alt="Asoherbs Dang Shen Tea – Middle Jiao Restore"
+          loading="lazy">
+        <span class="product-slide-title">Dang Shen Tea</span>
+      </a>
+
+      <a class="product-slide"
+         href="fibrocare-tea.html"
+         aria-label="Explore Fibrocare Tea">
+        <img
+          src="homepage-fibrocare-slide.png"
+          alt="Asoherbs Fibrocare Tea"
+          loading="lazy">
+        <span class="product-slide-title">Fibrocare Tea</span>
+      </a>
+
+      <a class="product-slide"
+         href="fallosure-kit.html"
+         aria-label="Explore Fallosure Kit">
+        <img
+          src="homepage-fallosure-slide.png"
+          alt="Asoherbs Fallosure Kit"
+          loading="lazy">
+        <span class="product-slide-title">Fallosure Kit</span>
+      </a>
+
+    </div>
+
+    <button
+      class="carousel-arrow next"
+      type="button"
+      aria-label="Next products"
+      onclick="document.getElementById('productCarousel').scrollBy({left:380,behavior:'smooth'})">
+      &#8250;
+    </button>
+
+  </div>
+
 </section>
 <section class="perks"><div class="wrap">
   <div class="sectionhead"><h2>Shopping with Asoherbs</h2><p>A straightforward way to explore and order our products.</p></div>
@@ -276,7 +324,6 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
 </div></div>
 <script>
 const prices={1:167000,2:327000,3:467000};
-const CUP_PRICE=5000;
 let cart=[];
 const naira=n=>"₦"+n.toLocaleString("en-NG");
 
@@ -295,27 +342,8 @@ function addToCart(){
   renderCart();
   openCart();
 }
-
-function addCupToCart(){
-  const q=Number(document.getElementById("cupQuantity").value);
-  if(cart.length && cart[0].product_id!=="menstrual_cup"){
-    alert("Please complete or remove the other product before adding the Menstrual Cup.");
-    return;
-  }
-  const found=cart.find(x=>x.product_id==="menstrual_cup");
-  const current=found?found.count:0;
-  if(current+q>10){
-    alert("You can order a maximum of 10 cups in one transaction.");
-    return;
-  }
-  if(found) found.count+=q;
-  else cart.push({product_id:"menstrual_cup",name:"Asoherbs Reusable Menstrual Cup",quantity:1,price:CUP_PRICE,count:q});
-  renderCart();
-  openCart();
-}
-
 function renderCart(){
-  const count=cart.reduce((sum,x)=>sum+(x.product_id==="menstrual_cup"?x.count:x.quantity*x.count),0);
+ const count=cart.reduce((sum,x)=>sum+(x.quantity*x.count),0);
   const total=cart.reduce((sum,x)=>sum+x.price*x.count,0);
   document.getElementById("cartCount").textContent=count;
   const el=document.getElementById("cartItems");
@@ -325,7 +353,7 @@ function renderCart(){
   }else{
     el.className="";
     el.innerHTML=cart.map((x,i)=>{
-      const qty=x.product_id==="menstrual_cup"?`${x.count} cup${x.count>1?"s":""}`:`${x.quantity} kit${x.quantity>1?"s":""} bundle`;
+     const qty=`${x.quantity} kit${x.quantity>1?"s":""} bundle`;
       const delivery="Free nationwide delivery";
       return `<div class="cartrow"><span>${x.name}<br><small>${qty} · ${delivery}</small></span><strong>${naira(x.price*x.count)}</strong><button class="xbtn" onclick="removeItem(${i})">Remove</button></div>`;
     }).join("");
@@ -372,7 +400,7 @@ async function beginCheckout(){
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
         product_id:item.product_id,
-        quantity:item.product_id==="menstrual_cup"?item.count:item.quantity,
+       quantity:item.quantity,
         name:name.trim(),
         email:email.trim(),
         phone:phone.trim(),
