@@ -133,13 +133,17 @@ export async function onRequestPost({ request, env, waitUntil }) {
     // Confirm the payment matches the recorded order.
     const metadataOrderNumber = metadata.order_number;
 
-    const isValid =
-      Number(transaction.amount) === Number(order.amount_expected) &&
-      Number(transaction.amount) > 0 &&
-      Number(metadata.quantity) === Number(order.quantity) &&
-      String(metadata.product || "") === String(order.product_name) &&
-      (!metadataOrderNumber ||
-        metadataOrderNumber === order.order_number);
+   const isValid =
+  Number(transaction.amount) === Number(order.amount_expected) &&
+  Number(transaction.amount) > 0 &&
+  Number(metadata.quantity) === Number(order.quantity) &&
+  String(metadata.product || "") === String(order.product_name) &&
+  (
+    metadata.product_id !== "fibrocare_tea" ||
+    [1, 2, 3, 6, 9].includes(Number(metadata.package_size))
+  ) &&
+  (!metadataOrderNumber ||
+    metadataOrderNumber === order.order_number);
 
     if (!isValid) {
       return json({
