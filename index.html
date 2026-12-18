@@ -186,6 +186,371 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
 }
   @media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}nav a{font-size:13px}.product{grid-template-columns:1fr}.productphoto{min-height:250px}.perkgrid{grid-template-columns:1fr}.hero{padding:55px 6%}.contentgrid{grid-template-columns:1fr}.gallery{min-height:0!important}.gallery-secondary img{max-height:260px}}
 @media(max-width:700px){.founder-profile{grid-template-columns:1fr}}
+
+/* =========================================
+   ASOHERBS HOMEPAGE VISUAL ENHANCEMENTS
+   CSS ONLY — preserves all existing functions
+========================================= */
+
+/* Header and navigation */
+header {
+  box-shadow: 0 3px 14px rgba(24, 51, 35, 0.06);
+}
+
+nav a {
+  position: relative;
+  transition: color .2s ease;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .2s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Buttons */
+.btn,
+.cartbtn {
+  transition: transform .2s ease, box-shadow .2s ease,
+              background .2s ease;
+}
+
+.btn:hover,
+.cartbtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 128, 55, .18);
+}
+
+.btn.outline:hover {
+  background: #edf6e9;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  padding-top: 88px;
+  padding-bottom: 82px;
+  background:
+    radial-gradient(circle at 10% 15%, #ffffff 0, transparent 35%),
+    linear-gradient(120deg, #eaf5e7 0%, #fbfff7 55%, #fff7df 100%);
+}
+
+.hero-inner {
+  max-width: 900px;
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  padding: 9px 17px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid #dcebd7;
+  border-radius: 30px;
+}
+
+.hero h1 {
+  letter-spacing: -1.4px;
+  margin-top: 22px;
+}
+
+.hero p {
+  line-height: 1.8;
+}
+
+.hero-note strong {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: #fff3c8;
+  color: #725400;
+}
+
+/* Section headings */
+.sectionhead {
+  margin-bottom: 40px;
+}
+
+.sectionhead h2 {
+  letter-spacing: -.7px;
+}
+
+.sectionhead p {
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+/* Featured product section */
+.product-showcase {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.product-showcase .sectionhead {
+  margin-bottom: 38px;
+}
+
+.product-slide {
+  border: 1px solid #e2ebdc;
+  box-shadow: 0 8px 24px rgba(24, 51, 35, .10);
+}
+
+.product-slide-title {
+  bottom: 24px;
+  left: 23px;
+  right: 23px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.65);
+}
+
+/* About Asoherbs */
+#about {
+  max-width: none;
+  padding-left: max(5%, calc((100% - 1160px)/2));
+  padding-right: max(5%, calc((100% - 1160px)/2));
+  background: #ffffff;
+}
+
+#about .contentgrid {
+  gap: 24px;
+}
+
+#about .infocard {
+  border-radius: 18px;
+  padding: 30px;
+  border: 1px solid #e4ecdf;
+  box-shadow: 0 7px 22px rgba(24, 51, 35, .055);
+}
+
+#about .infocard p {
+  line-height: 1.85;
+  color: #536257;
+}
+
+#about .infocard h3 {
+  font-size: 21px;
+}
+
+.founder-profile {
+  gap: 24px;
+  align-items: stretch;
+  margin-top: 26px;
+}
+
+.founder-heading {
+  background: #edf6e9;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.founder-profile .infocard {
+  border-left: 4px solid var(--gold);
+}
+
+/* Services section */
+#services {
+  background: linear-gradient(135deg, #edf6e9, #f8fbf4);
+}
+
+#services .infocard {
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 7px 22px rgba(24, 51, 35, .06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#services .infocard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(24, 51, 35, .10);
+}
+
+#services .infocard h3 {
+  font-size: 21px;
+}
+
+/* Shopping with Asoherbs */
+.perks:not(#services) {
+  background: #ffffff;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.perks:not(#services) .wrap {
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.perkgrid {
+  gap: 22px;
+}
+
+.perk {
+  border: 1px solid #e4ecdf;
+  border-radius: 16px;
+  padding: 30px 23px;
+  box-shadow: 0 7px 22px rgba(24, 51, 35, .055);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.perk:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(24, 51, 35, .10);
+}
+
+.perk h3 {
+  font-size: 19px;
+}
+
+.perk p {
+  line-height: 1.8;
+}
+
+/* Customer reviews */
+#reviews {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.reviews {
+  border-radius: 20px;
+  box-shadow: 0 10px 32px rgba(24, 51, 35, .07);
+}
+
+.reviewitem {
+  line-height: 1.8;
+}
+
+.reviewform {
+  padding-top: 24px;
+  border-top: 1px solid #e8eee5;
+}
+
+.reviewform label {
+  color: var(--ink);
+}
+
+.reviewform input,
+.reviewform select,
+.reviewform textarea {
+  border-radius: 10px;
+}
+
+.reviewform input:focus,
+.reviewform select:focus,
+.reviewform textarea:focus {
+  outline: 2px solid rgba(0, 128, 55, .16);
+  border-color: var(--green);
+}
+
+/* Need Assistance */
+#contact {
+  max-width: none;
+  padding: 65px 5%;
+  background: linear-gradient(120deg, #edf6e9, #fff8e6);
+}
+
+#contact .sectionhead {
+  margin-bottom: 22px;
+}
+
+#contact > .btn {
+  min-width: 230px;
+  margin-top: 8px;
+}
+
+#contact p {
+  line-height: 1.9;
+}
+
+/* Footer */
+footer {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  background: linear-gradient(135deg, #123b25, #0b2b1a);
+}
+
+footer h2 {
+  letter-spacing: 1px;
+}
+
+footer a:hover {
+  color: var(--gold) !important;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Mobile refinements */
+@media (max-width: 760px) {
+  .hero {
+    padding: 58px 6% 55px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 43px);
+    letter-spacing: -.7px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .product-showcase {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  #about {
+    padding: 48px 6%;
+  }
+
+  #about .infocard,
+  #services .infocard {
+    padding: 23px;
+  }
+
+  .founder-profile {
+    gap: 15px;
+  }
+
+  .founder-heading {
+    padding: 22px;
+  }
+
+  .perks:not(#services) .wrap {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  #reviews {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  #contact {
+    padding: 48px 6%;
+  }
+
+  footer {
+    padding: 38px 6%;
+  }
+}
 </style>
 </head>
 <body>
@@ -196,39 +561,6 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
   <button class="cartbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 <main>
-<section class="hero" id="home"><div class="hero-inner">
-  <div class="eyebrow"><strong>Bridging Traditional Wisdom and Modern Wellness</strong></div>
-  <h1>Diagnosed of hydrosalpinx? Discover the Asoherbs Fallosure Kit</h1>
-  <p>A structured 90-day, five-component herbal wellness programme, thoughtfully presented in three 30-day kits. Explore the programme, choose your bundle and order directly from Asoherbs Nutraceuticals Ltd.</p>
-  <div class="hero-cta"><a class="btn" href="#shop">Explore Fallosure Kit</a><a class="btn outline" href="#about">Discover Asoherbs</a></div>
-  <p class="hero-note"><strong>FREE DELIVERY NATIONWIDE</strong></p>
-</div></section>
-<div class="brand-promise"><strong>Bridging Traditional Wisdom and Modern Wellness</strong><p>Thoughtfully developed herbal wellness products from Asoherbs Nutraceuticals Ltd.</p></div>
-
-<section class="wrap" id="about">
- <div class="sectionhead"><h2>About Asoherbs Nutraceuticals Ltd.</h2><p>Bridging traditional wisdom and modern wellness.</p></div>
- <div class="contentgrid">
-  <article class="infocard"><h3>Who We Are</h3><p>Asoherbs Nutraceuticals Ltd. is a Nigerian nutraceutical company focused on the development and production of herbal wellness products and food-based solutions. We draw inspiration from traditional herbal knowledge and combine it with a commitment to quality, innovation and responsible product development.</p><p>Our work centres on harnessing the potential of natural ingredients to develop thoughtfully formulated products that support different aspects of health and wellbeing.</p></article>
-  <article class="infocard"><h3>Our Mission &amp; Vision</h3><p><strong>Our Mission:</strong> To make quality herbal and food products accessible to all through innovation, responsible formulation and a commitment to natural wellness.</p><p><strong>Our Vision:</strong> To become a trusted name in the nutraceutical industry, advancing natural health solutions and contributing to a healthier society.</p></article>
- </div>
- <div class="founder-profile">
-  <div class="founder-heading"><h3>Founder &amp; Chief Executive Officer</h3><p>Leadership guided by natural health, nutraceutical development and a commitment to wellness.</p></div>
-  <article class="infocard">
-   <h3>Oluwabukola Davies</h3>
-   <p><strong>Founder &amp; Chief Executive Officer, Asoherbs Nutraceuticals Ltd.</strong></p>
-   <p>Oluwabukola Davies is a natural health practitioner with a strong interest in herbal medicine, nutraceutical development and holistic wellness. She has undertaken professional training in natural health and brings a multidisciplinary perspective to her work in herbal wellness and product development.</p>
-   <p>She is a Professional Member of the National Institute of Food Science and Technology (NIFST) and a Licensed Food Professional under the Nigerian Council of Food Science and Technology (NiCFoST).</p>
-   <p>She also heads Asoherbs Fertility &amp; Wellness Home, the wellness service centre operated by Asoherbs Nutraceuticals Ltd.</p>
-  </article>
- </div>
-</section>
-<section class="perks" id="services"><div class="wrap"><div class="sectionhead"><h2>Our Services</h2><p>Product development and complementary wellness services.</p></div>
- <div class="contentgrid">
-  <article class="infocard"><h3>Nutraceuticals &amp; Product Development</h3><p>We develop herbal wellness products and food-based solutions with an emphasis on thoughtful formulation, quality and consumer wellbeing.</p></article>
-  <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
- </div></div></section>
-
-
 <section class="wrap product-showcase" id="shop">
 
   <div class="sectionhead">
@@ -292,6 +624,35 @@ footer{background:#123b25;color:white;text-align:center;padding:35px 5%}footer p
   </div>
 
 </section>
+<section class="wrap" id="about">
+ <div class="sectionhead"><h2>About Asoherbs Nutraceuticals Ltd.</h2><p>Bridging traditional wisdom and modern wellness.</p></div>
+ <div class="contentgrid">
+  <article class="infocard"><h3>Who We Are</h3><p>Asoherbs Nutraceuticals Ltd. is a Nigerian nutraceutical company focused on the development and production of herbal wellness products and food-based solutions. We draw inspiration from traditional herbal knowledge and combine it with a commitment to quality, innovation and responsible product development.</p><p>Our work centres on harnessing the potential of natural ingredients to develop thoughtfully formulated products that support different aspects of health and wellbeing.</p></article>
+  <article class="infocard"><h3>Our Mission &amp; Vision</h3><p><strong>Our Mission:</strong> To make quality herbal and food products accessible to all through innovation, responsible formulation and a commitment to natural wellness.</p><p><strong>Our Vision:</strong> To become a trusted name in the nutraceutical industry, advancing natural health solutions and contributing to a healthier society.</p></article>
+ </div>
+ <div class="founder-profile">
+  <div class="founder-heading"><h3>Founder &amp; Chief Executive Officer</h3><p>Leadership guided by natural health, nutraceutical development and a commitment to wellness.</p></div>
+  <article class="infocard">
+   <h3>Oluwabukola Davies</h3>
+   <p><strong>Founder &amp; Chief Executive Officer, Asoherbs Nutraceuticals Ltd.</strong></p>
+   <p>Oluwabukola Davies is a natural health practitioner with a strong interest in herbal medicine, nutraceutical development and holistic wellness. She has undertaken professional training in natural health and brings a multidisciplinary perspective to her work in herbal wellness and product development.</p>
+   <p>She is a Professional Member of the National Institute of Food Science and Technology (NIFST) and a Licensed Food Professional under the Nigerian Council of Food Science and Technology (NiCFoST).</p>
+   <p>She also heads Asoherbs Fertility &amp; Wellness Home, the wellness service centre operated by Asoherbs Nutraceuticals Ltd.</p>
+  </article>
+ </div>
+</section>
+<section class="perks" id="services"><div class="wrap"><div class="sectionhead"><h2>Our Services</h2><p>Product development and complementary wellness services.</p></div>
+ <div class="contentgrid">
+  <article class="infocard"><h3>Nutraceuticals &amp; Product Development</h3><p>We develop herbal wellness products and food-based solutions with an emphasis on thoughtful formulation, quality and consumer wellbeing.</p></article>
+  <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
+ </div></div></section>
+  <section class="hero" id="home"><div class="hero-inner">
+  <div class="eyebrow"><strong>Bridging Traditional Wisdom and Modern Wellness</strong></div>
+  <h1>Diagnosed of hydrosalpinx? Discover the Asoherbs Fallosure Kit</h1>
+  <p>A structured 90-day, five-component herbal wellness programme, thoughtfully presented in three 30-day kits. Explore the programme, choose your bundle and order directly from Asoherbs Nutraceuticals Ltd.</p>
+  <div class="hero-cta"><a class="btn" href="#shop">Explore Fallosure Kit</a><a class="btn outline" href="#about">Discover Asoherbs</a></div>
+  <p class="hero-note"><strong>FREE DELIVERY NATIONWIDE</strong></p>
+</div></section>
 <section class="perks"><div class="wrap">
   <div class="sectionhead"><h2>Shopping with Asoherbs</h2><p>A straightforward way to explore and order our products.</p></div>
   <div class="perkgrid"><div class="perk"><h3>Convenient Ordering</h3><p>Select your product and add it to your shopping cart.</p></div><div class="perk"><h3>Free Nationwide Delivery</h3><p>Free delivery nationwide.</p></div><div class="perk"><h3>Customer Support</h3><p><a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br><a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p></div></div>
