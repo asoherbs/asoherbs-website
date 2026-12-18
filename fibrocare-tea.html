@@ -168,7 +168,38 @@ a{
   color:var(--g);
   font-weight:800;
 }
+.purchase-box{
+  background:#fafff7;
+  border:1px solid #dce9d9;
+  border-radius:12px;
+  padding:20px;
+  margin-top:18px;
+}
 
+.purchase-box label{
+  display:block;
+  font-weight:700;
+  margin:14px 0 6px;
+}
+
+.purchase-box select,
+.purchase-box input{
+  display:block;
+  width:100%;
+  max-width:420px;
+  padding:13px;
+  border:1px solid #cbd8c8;
+  border-radius:8px;
+  background:#fff;
+  font-size:16px;
+}
+
+.purchase-box button{
+  border:0;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:700;
+}
 @media(max-width:650px){
   header{flex-direction:column}
   .gallery-slide img{height:350px}
@@ -287,23 +318,32 @@ a{
 
   <p>150 g pouch · 30 tea bags · 5 g per tea bag.</p>
 
-  <h2>Price and package options</h2>
+ <h2>Choose your package</h2>
 
-  <p class="price">₦27,000</p>
+<div class="purchase-box">
+  <label for="packageSize">Package size</label>
+  <select id="packageSize">
+    <option value="1">1 pouch — ₦27,000</option>
+    <option value="2">2 pouches — ₦48,999</option>
+    <option value="3">3 pouches — ₦66,999</option>
+    <option value="6">6 pouches — ₦122,999</option>
+    <option value="9">9 pouches — ₦174,999</option>
+  </select>
 
-  <ul>
-    <li>1 pouch: ₦27,000</li>
-    <li>2 pouches: ₦48,999</li>
-    <li>3 pouches: ₦66,999</li>
-    <li>6 pouches: ₦122,999</li>
-    <li>9 pouches: ₦174,999</li>
-  </ul>
+  <label for="packageQuantity">Number of packages</label>
+  <input id="packageQuantity" type="number" min="1" max="20" value="1">
 
-  <p>For availability and ordering, contact Asoherbs.</p>
+  <p>Total amount:</p>
+  <p class="price" id="packageTotal">₦27,000</p>
 
-  <a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%20would%20like%20to%20order%20Fibrocare%20Tea">
-    Enquire about Fibrocare Tea
-  </a>
+  <button class="btn" type="button" onclick="addFibrocareToCart()">
+    Add to Cart
+  </button>
+
+  <button class="btn" type="button" onclick="buyFibrocareNow()">
+    Buy Now
+  </button>
+</div>
 
 </section>
 
@@ -352,6 +392,44 @@ galleryTrack.addEventListener("touchend", e => {
     moveGallery(difference < 0 ? 1 : -1);
   }
 }, {passive:true});
+</script>
+<script>
+  const fibrocarePrices = {
+  1: 27000,
+  2: 48999,
+  3: 66999,
+  6: 122999,
+  9: 174999
+};
+
+const packageSizeInput = document.getElementById("packageSize");
+const packageQuantityInput = document.getElementById("packageQuantity");
+const packageTotalDisplay = document.getElementById("packageTotal");
+
+function updateFibrocareTotal() {
+  const packageSize = Number(packageSizeInput.value);
+  let quantity = Number(packageQuantityInput.value);
+
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    quantity = 1;
+    packageQuantityInput.value = 1;
+  }
+
+  if (quantity > 20) {
+    quantity = 20;
+    packageQuantityInput.value = 20;
+  }
+
+  const total = fibrocarePrices[packageSize] * quantity;
+
+  packageTotalDisplay.textContent =
+    "₦" + total.toLocaleString("en-NG");
+}
+
+packageSizeInput.addEventListener("change", updateFibrocareTotal);
+packageQuantityInput.addEventListener("input", updateFibrocareTotal);
+
+updateFibrocareTotal();
 </script>
 
 </body>
