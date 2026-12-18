@@ -1,8 +1,15 @@
-
 const FALLOSURE_PRICES = {
   1: 16700000,
   2: 32700000,
   3: 46700000
+};
+
+const FIBROCARE_PRICES = {
+  1: 2700000,
+  2: 4899900,
+  3: 6699900,
+  6: 12299900,
+  9: 17499900
 };
 
 const MENSTRUAL_CUP_PRICE = 500000; // ₦5,000 in kobo
@@ -91,7 +98,21 @@ export async function onRequestPost({ request, env }) {
 
     amountKobo = MENSTRUAL_CUP_PRICE * quantity;
 
-  } else if (productId === "fallosure_kit") {
+ } else if (productId === "fibrocare_tea") {
+  const packageSize = Number(body.package_size);
+
+  productName = `Asoherbs Fibrocare Tea (${packageSize}-pouch package)`;
+
+  if (
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    quantity > 20 ||
+    !FIBROCARE_PRICES[packageSize]
+  ) {
+    return json({ error: "Please select a valid Fibrocare package and quantity." }, 400, origin);
+  }
+
+  amountKobo = FIBROCARE_PRICES[packageSize] * quantity; } else if (productId === "fallosure_kit") {
     productName = "Asoherbs Fallosure Kit";
 
     if (!Number.isInteger(quantity) || !FALLOSURE_PRICES[quantity]) {
@@ -209,6 +230,7 @@ export async function onRequestPost({ request, env }) {
             product_id: productId,
             product: productName,
             quantity,
+           package_size: productId === "fibrocare_tea" ? Number(body.package_size) : null,
             customer_name: name,
             customer_phone: phone,
             delivery_address: address,
