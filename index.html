@@ -796,47 +796,122 @@ footer {
   <p class="checkout-note">You will continue to secure checkout to complete your order.</p>
 </div></div>
 <script>
-const prices={1:167000,2:327000,3:467000};
-let cart=[];
-const naira=n=>"₦"+n.toLocaleString("en-NG");
+const prices = {1: 167000, 2: 327000, 3: 467000};
+const CART_KEY = "asoherbs_cart_v1";
 
-function updatePrice(){
-  const q=Number(document.getElementById("bundle").value);
-  document.getElementById("price").textContent=naira(prices[q]);
+let cart = [];
+
+const naira = n => "₦" + Number(n).toLocaleString("en-NG");
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    cart = Array.isArray(saved) ? saved : [];
+  } catch {
+    cart = [];
+  }
 }
 
-function addToCart(){
-  const q=Number(document.getElementById("bundle").value);
-  if(cart.length){
-    alert("Please complete or remove the other product before adding Fallosure.");
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function updatePrice() {
+  const bundle = Number(document.getElementById("bundle").value);
+  document.getElementById("price").textContent = naira(prices[bundle]);
+}
+
+function addToCart() {
+  const bundle = Number(document.getElementById("bundle").value);
+
+  if (!prices[bundle]) {
+    alert("Please select a valid Fallosure package.");
     return;
   }
-  cart.push({product_id:"fallosure_kit",name:"Asoherbs Fallosure Kit",quantity:q,price:prices[q],count:1});
+
+  const existing = cart.find(item =>
+    item.product_id === "fallosure_kit" &&
+    item.package_size === bundle
+  );
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      product_id: "fallosure_kit",
+      name: "Asoherbs Fallosure Kit",
+      package_size: bundle,
+      quantity: 1,
+      price: prices[bundle]
+    });
+  }
+
+  saveCart();
   renderCart();
   openCart();
 }
-function renderCart(){
- const count=cart.reduce((sum,x)=>sum+(x.quantity*x.count),0);
-  const total=cart.reduce((sum,x)=>sum+x.price*x.count,0);
-  document.getElementById("cartCount").textContent=count;
-  const el=document.getElementById("cartItems");
-  if(!cart.length){
-    el.className="empty";
-    el.textContent="Your cart is empty.";
-  }else{
-    el.className="";
-    el.innerHTML=cart.map((x,i)=>{
-     const qty=`${x.quantity} kit${x.quantity>1?"s":""} bundle`;
-      const delivery="Free nationwide delivery";
-      return `<div class="cartrow"><span>${x.name}<br><small>${qty} · ${delivery}</small></span><strong>${naira(x.price*x.count)}</strong><button class="xbtn" onclick="removeItem(${i})">Remove</button></div>`;
+
+function renderCart() {
+  const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  const total = cart.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
+
+  document.getElementById("cartCount").textContent = count;
+
+  const el = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    el.className = "empty";
+    el.textContent = "Your cart is empty.";
+  } else {
+    el.className = "";
+
+    el.innerHTML = cart.map((item, index) => {
+      let description = "";
+
+      if (item.product_id === "fallosure_kit") {
+        description = `${item.package_size} kit bundle`;
+      } else if (item.product_id === "fibrocare_tea") {
+        description = `${item.package_size} pouches per package`;
+      } else if (item.product_id === "dang_shen_tea") {
+        description = `${item.package_size} pouches per package`;
+      } else {
+        description = "Package";
+      }
+
+      return `
+        <div class="cartrow">
+          <span>
+            <strong>${item.name}</strong><br>
+            <small>${description} · Quantity: ${item.quantity}</small><br>
+            <small>Free nationwide delivery</small>
+          </span>
+          <strong>${naira(item.price * item.quantity)}</strong>
+          <button class="xbtn" onclick="removeItem(${index})">Remove</button>
+        </div>
+      `;
     }).join("");
   }
-  document.getElementById("cartTotal").textContent="Total: "+naira(total);
+
+  document.getElementById("cartTotal").textContent = "Total: " + naira(total);
 }
 
-function removeItem(i){cart.splice(i,1);renderCart();}
-function openCart(){document.getElementById("cartOverlay").style.display="flex";}
-function closeCart(){document.getElementById("cartOverlay").style.display="none";}
+function removeItem(index) {
+  cart.splice(index, 1);
+  saveCart();
+  renderCart();
+}
+
+function openCart() {
+  document.getElementById("cartOverlay").style.display = "flex";
+}
+
+function closeCart() {
+  document.getElementById("cartOverlay").style.display = "none";
+}
+
+loadCart();
+renderCart();
+
 
 async function beginCheckout(){
   if(cart.length!==1){
