@@ -67,12 +67,65 @@ function changeFallosureSlide(direction){showFallosureSlide(slideIndex+direction
 const carousel=document.querySelector('.fallosure-carousel');if(carousel){let touchStartX=0;carousel.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;},{passive:true});carousel.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45)changeFallosureSlide(delta<0?1:-1);},{passive:true});}
 function selectedBundle(){return Number(document.getElementById('bundle').value);}
 function updatePrice(){const q=selectedBundle();document.getElementById('price').textContent=naira(prices[q]);document.getElementById('heroPrice').textContent=naira(prices[q]);}
-function addToCart(){const q=selectedBundle();cart={product_id:'fallosure_kit',name:'Asoherbs Fallosure Kit',quantity:q,price:prices[q]};renderCart();openCart();}
-function addToCartFrom(){updatePrice();addToCart();}
-function addToCartAndCheckout(){const q=selectedBundle();cart={product_id:'fallosure_kit',name:'Asoherbs Fallosure Kit',quantity:q,price:prices[q]};renderCart();showCheckout();}
-function renderCart(){const count=cart?cart.quantity:0;document.getElementById('cartCount').textContent=count;const items=document.getElementById('cartItems');if(!cart){items.className='empty';items.textContent='Your cart is empty.';document.getElementById('cartTotal').textContent='Total: ₦0';return;}items.className='';items.innerHTML=`<div class="cartrow"><span><strong>${cart.name}</strong><br><small>${cart.quantity} kit${cart.quantity>1?'s':''} · Free nationwide delivery</small></span><strong>${naira(cart.price)}</strong><button class="xbtn" type="button" onclick="removeCartItem()">Remove</button></div>`;document.getElementById('cartTotal').textContent='Total: '+naira(cart.price);}
-function removeCartItem(){cart=null;renderCart();}
-function openCart(){document.getElementById('cartOverlay').style.display='flex';document.body.style.overflow='hidden';}
+
+function addToCart() {
+  const bundle = selectedBundle();
+
+  if (!prices[bundle]) {
+    alert("Please select a valid Fallosure package.");
+    return;
+  }
+
+  const CART_KEY = "asoherbs_cart_v1";
+  let sharedCart = [];
+
+  try {
+    sharedCart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    if (!Array.isArray(sharedCart)) sharedCart = [];
+  } catch {
+    sharedCart = [];
+  }
+
+  sharedCart.push({
+    product_id: "fallosure_kit",
+    name: "Asoherbs Fallosure Kit",
+    package_size: bundle,
+    quantity: 1,
+    price: prices[bundle]
+  });
+
+  localStorage.setItem(CART_KEY, JSON.stringify(sharedCart));
+
+  window.location.href = "index.html?cart=open";
+}
+
+function addToCartFrom() {
+  updatePrice();
+  addToCart();
+}
+
+function addToCartAndCheckout() {
+  addToCart();
+}
+
+function renderCart() {
+  const sharedCart = JSON.parse(
+    localStorage.getItem("asoherbs_cart_v1") || "[]"
+  );
+
+  document.getElementById("cartCount").textContent =
+    sharedCart.reduce(
+      (sum, item) => sum + Number(item.quantity || 0), 0
+    );
+}
+  function removeCartItem() {
+  const CART_KEY = "asoherbs_cart_v1";
+  localStorage.setItem(CART_KEY, JSON.stringify([]));
+  renderCart();
+}
+function openCart() {
+  window.location.href = "index.html?cart=open";
+}
 function closeCart(){document.getElementById('cartOverlay').style.display='none';document.body.style.overflow='';}
 function showCheckout(){if(!cart){alert('Your cart is empty. Please add a Fallosure Kit first.');return;}closeCart();document.getElementById('checkoutOverlay').style.display='flex';document.body.style.overflow='hidden';}
 function closeCheckout(){document.getElementById('checkoutOverlay').style.display='none';document.body.style.overflow='';}
