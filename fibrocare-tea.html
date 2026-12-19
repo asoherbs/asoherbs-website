@@ -430,6 +430,61 @@ packageSizeInput.addEventListener("change", updateFibrocareTotal);
 packageQuantityInput.addEventListener("input", updateFibrocareTotal);
 
 updateFibrocareTotal();
+
+// Shared Asoherbs shopping cart
+const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
+
+function addFibrocareToCart() {
+  const packageSize = Number(packageSizeInput.value);
+  const quantity = Number(packageQuantityInput.value);
+  const price = fibrocarePrices[packageSize];
+
+  if (!price || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    alert("Please select a valid package and quantity.");
+    return;
+  }
+
+  let cart = [];
+
+  try {
+    cart = JSON.parse(localStorage.getItem(ASOHERBS_CART_KEY)) || [];
+    if (!Array.isArray(cart)) cart = [];
+  } catch (error) {
+    cart = [];
+  }
+
+  const existing = cart.find(item =>
+    item.product_id === "fibrocare_tea" &&
+    Number(item.package_size) === packageSize &&
+    Number(item.price) === price
+  );
+
+  if (existing) {
+    existing.quantity = Number(existing.quantity || 0) + quantity;
+  } else {
+    cart.push({
+      product_id: "fibrocare_tea",
+      name: "Fibrocare Tea",
+      package_size: packageSize,
+      quantity: quantity,
+      price: price
+    });
+  }
+
+  localStorage.setItem(ASOHERBS_CART_KEY, JSON.stringify(cart));
+
+  alert("Fibrocare Tea added to your shopping cart.");
+}
+
+function buyFibrocareNow() {
+  addFibrocareToCart();
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
+
 </script>
 
 </body>
