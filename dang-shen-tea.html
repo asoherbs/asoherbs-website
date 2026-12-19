@@ -533,19 +533,17 @@ function addDangshenToCart() {
 
   if (existingItem) {
     existingItem.quantity += selection.quantity;
-    existingItem.unit_price = selection.unitPrice;
-    existingItem.line_total =
-      existingItem.quantity * selection.unitPrice;
+existingItem.price = selection.unitPrice;
   } else {
     cart.push({
-      product_id: "dangshen_tea",
-      name: "Asoherbs Dang Shen Tea",
-      package_label: selection.packageSize + "-pouch package",
-      package_size: selection.packageSize,
-      quantity: selection.quantity,
-      unit_price: selection.unitPrice,
-      line_total: selection.total
-    });
+  product_id: "dang_shen_tea",
+  name: "Asoherbs Dang Shen Tea",
+  package_label: selection.packageSize + "-pouch package",
+  package_size: selection.packageSize,
+  quantity: selection.quantity,
+  price: selection.unitPrice
+});
+
   }
 
   localStorage.setItem(
