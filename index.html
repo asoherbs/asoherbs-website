@@ -911,7 +911,9 @@ function closeCart() {
 
 loadCart();
 renderCart();
-
+if (new URLSearchParams(window.location.search).get("cart") === "open") {
+  openCart();
+}
 
 async function beginCheckout() {
   if (!cart.length) {
