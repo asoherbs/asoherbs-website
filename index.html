@@ -913,60 +913,98 @@ loadCart();
 renderCart();
 
 
-async function beginCheckout(){
-  if(cart.length!==1){
-    alert("Please check out one product at a time.");
-    return;
-  }
-  const item=cart[0];
-  if(item.product_id==="fallosure_kit" && item.count!==1){
-    alert("Please check out one Fallosure bundle at a time.");
+async function beginCheckout() {
+  if (!cart.length) {
+    alert("Your shopping cart is empty.");
     return;
   }
 
-  const name=prompt("Enter your full name:");
-  if(!name || !name.trim()) return;
-  const email=prompt("Enter your email address:");
-  if(!email || !email.trim()) return;
-  const phone=prompt("Enter your phone number:");
-  if(!phone || !phone.trim()) return;
-  const address=prompt("Enter your full delivery address (house number, street and area):");
-  if(!address || !address.trim()) return;
-  const landmark=prompt("Enter a nearby landmark (optional):") || "";
-  const city=prompt("Enter your city or town:");
-  if(!city || !city.trim()) return;
-  const state=prompt("Enter your state:");
-  if(!state || !state.trim()) return;
+  // Validate the cart before sending it to the server.
+  for (const item of cart) {
+    if (
+      !item.product_id ||
+      !Number.isInteger(Number(item.quantity)) ||
+      Number(item.quantity) < 1 ||
+      !Number.isInteger(Number(item.package_size))
+    ) {
+      alert("One or more cart items are invalid. Please review your cart.");
+      return;
+    }
 
-  const button=document.querySelector("#cartOverlay .btn");
-  button.disabled=true;
-  button.textContent="Connecting to Paystack...";
+    if (
+      item.product_id === "fallosure_kit" &&
+      Number(item.quantity) !== 1
+    ) {
+      alert("Please select one Fallosure bundle per cart line.");
+      return;
+    }
+  }
 
-  try{
-    const response=await fetch("/api/initialize",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        product_id:item.product_id,
-       quantity:item.quantity,
-        name:name.trim(),
-        email:email.trim(),
-        phone:phone.trim(),
-        address:address.trim(),
-        landmark:landmark.trim(),
-        city:city.trim(),
-        state:state.trim()
+  const name = prompt("Enter your full name:");
+  if (!name || !name.trim()) return;
+
+  const email = prompt("Enter your email address:");
+  if (!email || !email.trim()) return;
+
+  const phone = prompt("Enter your phone number:");
+  if (!phone || !phone.trim()) return;
+
+  const address = prompt(
+    "Enter your full delivery address (house number, street and area):"
+  );
+  if (!address || !address.trim()) return;
+
+  const landmark = prompt("Enter a nearby landmark (optional):") || "";
+
+  const city = prompt("Enter your city or town:");
+  if (!city || !city.trim()) return;
+
+  const state = prompt("Enter your state:");
+  if (!state || !state.trim()) return;
+
+  const button = document.querySelector("#cartOverlay .btn");
+  button.disabled = true;
+  button.textContent = "Connecting to Paystack...";
+
+  // Send every cart line. The backend calculates all prices.
+  const orderItems = cart.map(item => ({
+    product_id: item.product_id,
+    package_size: Number(item.package_size),
+    quantity: Number(item.quantity)
+  }));
+
+  try {
+    const response = await fetch("/api/initialize", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        items: orderItems,
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        address: address.trim(),
+        landmark: landmark.trim(),
+        city: city.trim(),
+        state: state.trim()
       })
     });
-    const result=await response.json();
-    if(!response.ok || !result.authorization_url){
-      throw new Error(result.error || "Unable to initialize payment.");
+
+    const result = await response.json();
+
+    if (!response.ok || !result.authorization_url) {
+      throw new Error(
+        result.error || "Unable to initialize payment."
+      );
     }
-    window.location.href=result.authorization_url;
-  }catch(error){
+
+    window.location.href = result.authorization_url;
+
+  } catch (error) {
     alert(error.message);
-    button.disabled=false;
-    button.textContent="Proceed to checkout";
+    button.disabled = false;
+    button.textContent = "Proceed to checkout";
   }
 }
 
