@@ -215,7 +215,7 @@ a{
 <body>
 
 <header>
-  <a href="index.html">
+  <a href="index.html" aria-label="Asoherbs Home">
     <img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd.">
   </a>
 
@@ -226,7 +226,12 @@ a{
     <a href="fibrocare-tea.html">Fibrocare Tea</a>
     <a href="dang-shen-tea.html">Dang Shen Tea</a>
   </nav>
+
+  <a class="btn" href="index.html?cart=open">
+    Cart (<span id="cartCount">0</span>)
+  </a>
 </header>
+
 
 <main class="wrap">
 
@@ -472,7 +477,7 @@ function addFibrocareToCart() {
   }
 
   localStorage.setItem(ASOHERBS_CART_KEY, JSON.stringify(cart));
-
+updateCartCount();
   alert("Fibrocare Tea added to your shopping cart.");
 }
 
@@ -482,10 +487,35 @@ function buyFibrocareNow() {
 }
 </script>
 
-</body>
-</html>
+<script>
+function updateCartCount() {
+  let cart = [];
 
+  try {
+    cart = JSON.parse(
+      localStorage.getItem("asoherbs_cart_v1") || "[]"
+    );
+
+    if (!Array.isArray(cart)) cart = [];
+  } catch {
+    cart = [];
+  }
+
+  const count = cart.reduce(
+    (sum, item) => sum + Number(item.quantity || 0), 0
+  );
+
+  const element = document.getElementById("cartCount");
+
+  if (element) {
+    element.textContent = count;
+  }
+}
+
+updateCartCount();
+window.addEventListener("storage", updateCartCount);
 </script>
 
 </body>
 </html>
+
