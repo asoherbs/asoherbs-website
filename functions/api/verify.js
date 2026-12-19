@@ -1,16 +1,48 @@
-import { notificationsEnabled, notifyPaymentReceived } from "../_lib/whatsapp.js";
+
+import {
+  notificationsEnabled,
+  notifyPaymentReceived
+} from "../_lib/whatsapp.js";
+
 const ALLOWED_ORIGINS = [
   "https://asoherbs.com",
   "https://www.asoherbs.com"
 ];
 
-// Staging only: the Preview environment sets PREVIEW_ALLOWED_ORIGIN to its own
-// https://<name>.pages.dev address so test checkout can run there. It is never set
-// in Production, so Production behaviour is unchanged.
+const FALLOSURE_PRICES = {
+  1: 16700000,
+  2: 32700000,
+  3: 46700000
+};
+
+const FIBROCARE_PRICES = {
+  1: 2700000,
+  2: 4899900,
+  3: 6699900,
+  6: 12299900,
+  9: 17499900
+};
+
+const DANGSHEN_PRICES = {
+  1: 2700000,
+  2: 4899900,
+  3: 6699900,
+  6: 12299900,
+  9: 17499900
+};
+
+const MENSTRUAL_CUP_PRICE = 500000;
+
 function originAllowed(origin, env) {
   if (ALLOWED_ORIGINS.includes(origin)) return true;
-  const extra = String((env && env.PREVIEW_ALLOWED_ORIGIN) || "").trim();
-  return Boolean(extra) && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.pages\.dev$/.test(extra) && origin === extra;
+
+  const extra = String(
+    (env && env.PREVIEW_ALLOWED_ORIGIN) || ""
+  ).trim();
+
+  return Boolean(extra) &&
+    /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.pages\.dev$/.test(extra) &&
+    origin === extra;
 }
 
 function json(data, status = 200, origin = "") {
@@ -24,7 +56,10 @@ function json(data, status = 200, origin = "") {
     headers["Access-Control-Allow-Origin"] = origin;
   }
 
-  return new Response(JSON.stringify(data), { status, headers });
+  return new Response(JSON.stringify(data), {
+    status,
+    headers
+  });
 }
 
 export async function onRequestOptions({ request, env }) {
@@ -44,6 +79,59 @@ export async function onRequestOptions({ request, env }) {
       "Vary": "Origin"
     }
   });
+}
+
+// Confirm that every stored order item has a valid
+// product, package, quantity and server-approved price.
+function validateStoredItem(item) {
+  const productId = String(item.product_id || "");
+  const packageSize =
+    item.package_size === null
+      ? null
+      : Number(item.package_size);
+
+  const quantity = Number(item.quantity);
+  const unitPrice = Number(item.unit_price);
+  const lineTotal = Number(item.line_total);
+
+  if (
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    !Number.isSafeInteger(unitPrice) ||
+    unitPrice <= 0 ||
+    !Number.isSafeInteger(lineTotal) ||
+    lineTotal <= 0 ||
+    lineTotal !== unitPrice * quantity
+  ) {
+    return false;
+  }
+
+  let expectedPrice;
+
+  if (productId === "fallosure_kit") {
+    expectedPrice = FALLOSURE_PRICES[packageSize];
+
+    if (quantity !== 1) return false;
+
+  } else if (productId === "fibrocare_tea") {
+    expectedPrice = FIBROCARE_PRICES[packageSize];
+
+  } else if (productId === "dang_shen_tea") {
+    expectedPrice = DANGSHEN_PRICES[packageSize];
+
+  } else if (productId === "menstrual_cup") {
+    expectedPrice = MENSTRUAL_CUP_PRICE;
+
+    if (packageSize !== null) return false;
+
+  } else {
+    return false;
+  }
+
+  return Number.isInteger(expectedPrice) &&
+    unitPrice === expectedPrice &&
+    typeof item.product_name === "string" &&
+    item.product_name.trim().length > 0;
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -70,7 +158,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const reference = String(body.reference || "").trim();
 
   if (!/^ASO-[0-9a-f-]{36}$/i.test(reference)) {
-    return json({ error: "Invalid transaction reference." }, 400, origin);
+    return json({
+      error: "Invalid transaction reference."
+    }, 400, origin);
   }
 
   try {
@@ -106,9 +196,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
       }, 400, origin);
     }
 
-    // Find the original order in D1.
+    // Find the parent order in D1.
     const order = await env.ORDERS_DB.prepare(`
       SELECT
+        id,
         order_number,
         paystack_reference,
         customer_name,
@@ -130,61 +221,203 @@ export async function onRequestPost({ request, env, waitUntil }) {
       }, 404, origin);
     }
 
-    // Confirm the payment matches the recorded order.
+    // Confirm the order number and parent order details.
     const metadataOrderNumber = metadata.order_number;
 
-   const isValid =
-  Number(transaction.amount) === Number(order.amount_expected) &&
-  Number(transaction.amount) > 0 &&
-  Number(metadata.quantity) === Number(order.quantity) &&
-  String(metadata.product || "") === String(order.product_name) &&
-  (
-    metadata.product_id !== "fibrocare_tea" ||
-    [1, 2, 3, 6, 9].includes(Number(metadata.package_size))
-  ) &&
-  (!metadataOrderNumber ||
-    metadataOrderNumber === order.order_number);
+    const metadataMatches =
+      String(metadata.product || "") === String(order.product_name) &&
+      Number(metadata.quantity) === Number(order.quantity) &&
+      (
+        !metadataOrderNumber ||
+        metadataOrderNumber === order.order_number
+      );
 
-    if (!isValid) {
+    if (!metadataMatches) {
       return json({
         verified: false,
         message: "Payment details do not match the recorded order."
       }, 400, origin);
     }
 
-    // Update the existing order. Repeated verification is safe.
-    await env.ORDERS_DB.prepare(`
+    // Retrieve the actual products saved for this order.
+    const itemResult = await env.ORDERS_DB.prepare(`
+      SELECT
+        product_id,
+        product_name,
+        package_label,
+        package_size,
+        quantity,
+        unit_price,
+        line_total
+      FROM order_items
+      WHERE order_number = ?
+      ORDER BY id ASC
+    `).bind(order.order_number).all();
+
+    const items = itemResult.results || [];
+
+    const isMultiProduct =
+      metadata.product_id === "multi_product";
+
+    let verifiedItems = [];
+
+    if (items.length > 0) {
+      // Every new order containing item records must
+      // pass validation against the stored item records.
+      const allItemsValid = items.every(validateStoredItem);
+
+      if (!allItemsValid) {
+        return json({
+          verified: false,
+          message: "One or more recorded order items are invalid."
+        }, 400, origin);
+      }
+
+      const calculatedTotal = items.reduce(
+        (sum, item) => sum + Number(item.line_total),
+        0
+      );
+
+      if (
+        !Number.isSafeInteger(calculatedTotal) ||
+        calculatedTotal !== Number(order.amount_expected)
+      ) {
+        return json({
+          verified: false,
+          message: "Order item totals do not match the recorded order amount."
+        }, 400, origin);
+      }
+
+      // Multi-product orders must have an exact order-number
+      // match and the item quantities must match the parent.
+      if (
+        isMultiProduct &&
+        (
+          metadataOrderNumber !== order.order_number ||
+          items.reduce(
+            (sum, item) => sum + Number(item.quantity), 0
+          ) !== Number(order.quantity)
+        )
+      ) {
+        return json({
+          verified: false,
+          message: "Combined order details do not match."
+        }, 400, origin);
+      }
+
+      verifiedItems = items.map(item => ({
+        product_id: item.product_id,
+        product_name: item.product_name,
+        package_label: item.package_label,
+        package_size: item.package_size,
+        quantity: Number(item.quantity),
+        unit_price: Number(item.unit_price),
+        line_total: Number(item.line_total)
+      }));
+
+    } else {
+      // A multi-product payment must never be accepted
+      // without its recorded order_items.
+      if (isMultiProduct) {
+        return json({
+          verified: false,
+          message: "The products for this combined order could not be found."
+        }, 400, origin);
+      }
+
+      // Backward compatibility for historical orders
+      // created before order_items was populated.
+      if (
+        Number(transaction.amount) !== Number(order.amount_expected) ||
+        Number(transaction.amount) <= 0
+      ) {
+        return json({
+          verified: false,
+          message: "Payment amount does not match the recorded order."
+        }, 400, origin);
+      }
+
+      if (
+        metadata.product_id === "fibrocare_tea" &&
+        ![1, 2, 3, 6, 9].includes(Number(metadata.package_size))
+      ) {
+        return json({
+          verified: false,
+          message: "Invalid Fibrocare package details."
+        }, 400, origin);
+      }
+    }
+
+    // Verify the actual Paystack amount against the parent order.
+    if (
+      !Number.isSafeInteger(Number(order.amount_expected)) ||
+      Number(order.amount_expected) <= 0 ||
+      Number(transaction.amount) !== Number(order.amount_expected)
+    ) {
+      return json({
+        verified: false,
+        message: "Paystack payment amount does not match the recorded order."
+      }, 400, origin);
+    }
+
+    // Mark the order paid only once.
+    // The conditional update protects against repeated callbacks.
+    const updateResult = await env.ORDERS_DB.prepare(`
       UPDATE orders
       SET payment_status = 'paid',
           amount_paid = ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE paystack_reference = ?
+        AND payment_status != 'paid'
     `).bind(
       transaction.amount,
       reference
     ).run();
 
-    // Status history is a convenience record. If its table is missing or D1 hiccups,
-    // the verified payment above must still be reported as successful.
-    if (order.payment_status !== "paid") {
+    const newlyPaid = Number(updateResult.meta?.changes || 0) > 0;
+
+    // Record status history only on the first successful payment update.
+    if (newlyPaid) {
       try {
-        await env.ORDERS_DB.prepare(`INSERT INTO order_status_history (order_number, status, note) VALUES (?, 'payment_confirmed', 'Paystack payment verified successfully.')`).bind(order.order_number).run();
+        await env.ORDERS_DB.prepare(`
+          INSERT INTO order_status_history (
+            order_number,
+            status,
+            note
+          )
+          VALUES (
+            ?,
+            'payment_confirmed',
+            'Paystack payment verified successfully.'
+          )
+        `).bind(order.order_number).run();
+
       } catch (historyError) {
-        console.error("Status history not recorded:", historyError?.message || "unknown");
+        console.error(
+          "Status history not recorded:",
+          historyError?.message || "unknown"
+        );
       }
     }
 
-    // Optional WhatsApp "payment received" message. It runs in the background,
-    // is switched on by WHATSAPP_NOTIFICATIONS_ENABLED, is sent only once per
-    // order, and can never change or delay the payment result below.
-    if (notificationsEnabled(env)) {
+    // Send the payment notification only on the first
+    // successful transition to paid.
+    if (newlyPaid && notificationsEnabled(env)) {
       const notice = notifyPaymentReceived(env, {
         order_number: order.order_number,
         customer_name: order.customer_name,
         customer_phone: order.customer_phone,
         amount_paid: transaction.amount
-      }).catch(() => {});
-      if (typeof waitUntil === "function") waitUntil(notice);
+      }).catch(error => {
+        console.error(
+          "Payment notification failed:",
+          error?.message || "unknown"
+        );
+      });
+
+      if (typeof waitUntil === "function") {
+        waitUntil(notice);
+      }
     }
 
     return json({
@@ -193,6 +426,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       order_number: order.order_number,
       product: order.product_name,
       quantity: order.quantity,
+      items: verifiedItems,
       amount: transaction.amount / 100,
       currency: "NGN",
       payment_status: "paid",
@@ -205,6 +439,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
     }, 200, origin);
 
   } catch (error) {
+    console.error(
+      "Payment verification error:",
+      error?.message || "unknown"
+    );
+
     return json({
       error: "Verification service temporarily unavailable."
     }, 502, origin);
