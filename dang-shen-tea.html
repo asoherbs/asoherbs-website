@@ -1,3 +1,576 @@
-<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><style>
-:root{--g:#008037;--g2:#689f38;--ink:#183323;--muted:#637267;--bg:#fafff7}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}header{padding:14px 5%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e5ebdf;gap:20px}header img{width:155px;max-height:65px;object-fit:contain}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:var(--g);text-decoration:none;font-weight:700}.wrap{max-width:1100px;margin:0 auto;padding:38px 5%}.intro{text-align:center;padding:25px 0}.intro h1{font-size:clamp(30px,5vw,48px);line-height:1.15;color:var(--g)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px auto;max-width:900px}.gallery img{width:100%;height:350px;object-fit:contain;background:#fff;border:1px solid #e5ebdf;border-radius:14px;padding:10px}.panel{background:#fff;border:1px solid #e5ebdf;border-radius:14px;padding:24px;margin:20px 0}.panel h2,.panel h3{color:var(--g)}.btn{display:inline-block;background:var(--g);color:#fff;padding:13px 22px;border-radius:8px;margin:8px 8px 8px 0}.price{font-size:28px;color:var(--g);font-weight:800}@media(max-width:650px){header{flex-direction:column}.gallery{grid-template-columns:1fr}.gallery img{height:280px}}
-</style><title>Dang Shen Tea | Digestive Wellness | Asoherbs</title><meta name="description" content="Discover Asoherbs Dang Shen Tea, Middle Jiao Restore, a traditional herbal tea for digestive wellness."></head><body><header><a href="index.html"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a><nav><a href="index.html">Home</a><a href="index.html#about">About</a><a href="fallosure-kit.html">Fallosure Kit</a><a href="fibrocare-tea.html">Fibrocare Tea</a><a href="dang-shen-tea.html">Dang Shen Tea</a></nav></header><main class="wrap"><section class="intro"><h1>Dang Shen Tea</h1><p><strong>Middle Jiao Restore</strong></p><p>Traditional herbal wellness for digestion and everyday nourishment.</p></section><section class="gallery" aria-label="Dang Shen Tea product image carousel"><img src="homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea front and back packaging"><img src="homepage-dang-shen-slide.png" alt="Dang Shen Tea pouch"></section><section class="panel"><h2>About Dang Shen Tea</h2><p>Dang Shen Tea is a traditional herbal blend inspired by approaches that support the Spleen and Stomach systems in traditional Chinese medicine. It is designed as a daily digestive wellness beverage to support digestive comfort, nourishment and everyday energy.</p><p>Some people use the word “ulcer” to describe upper-stomach discomfort. Persistent or severe stomach pain should be assessed by a qualified healthcare professional; this tea is not an ulcer treatment.</p><h2>Product benefits</h2><ul><li>Supports everyday digestive wellness.</li><li>Supports digestive comfort and a balanced digestive routine.</li><li>Provides a traditional herbal beverage for daily nourishment.</li></ul></section><section class="panel"><h2>Ingredients</h2><ul><li>Dang Shen (Codonopsis root)</li><li>Bai Zhu (Atractylodes macrocephala)</li><li>Shan Yao (Chinese yam)</li><li>Fu Ling (Poria)</li><li>Chen Pi (aged tangerine peel)</li><li>Ji Nei Jin (chicken gizzard lining)</li><li>Bai Shao (white peony root)</li><li>Mai Men Dong (Ophiopogon root)</li><li>Mai Ya (malted barley)</li><li>Gan Cao (licorice root)</li><li>Sha Ren (Amomum fruit)</li><li>Fa Ban Xia (processed Pinellia)</li><li>Mu Xiang (Aucklandia root)</li></ul><h2>How to prepare</h2><p>Add 2–3 tea bags (10–15 g) to 500–750 mL of water. Soak for 5–10 minutes, then simmer gently for 15 minutes. Drink warm.</p><h2>Package details</h2><p>150 g pouch · 30 tea bags · 5 g per tea bag.</p><h2>Price and package options</h2><p class="price">₦27,000</p><ul><li>1 pouch: ₦27,000</li><li>2 pouches: ₦48,999</li><li>3 pouches: ₦66,999</li><li>6 pouches: ₦122,999</li><li>9 pouches: ₦174,999</li></ul><a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%20would%20like%20to%20order%20Dang%20Shen%20Tea">Enquire about Dang Shen Tea</a></section></main></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Dang Shen Tea | Middle Jiao Restore | Asoherbs</title>
+<meta name="description" content="Discover Asoherbs Dang Shen Tea, Middle Jiao Restore, a traditional herbal beverage for digestive wellness and everyday nourishment.">
+
+<style>
+:root {
+  --g: #008037;
+  --g2: #689F38;
+  --gold: #F6BC00;
+  --ink: #183323;
+  --muted: #637267;
+  --bg: #FAFFF7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+}
+
+header {
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #e5ebdf;
+  gap: 20px;
+}
+
+header img {
+  width: 155px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+a {
+  color: var(--g);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 38px 5%;
+}
+
+.intro {
+  text-align: center;
+  padding: 25px 0;
+}
+
+.intro h1 {
+  font-size: clamp(30px,5vw,48px);
+  line-height: 1.15;
+  color: var(--g);
+  margin-bottom: 12px;
+}
+
+/* PRODUCT GALLERY */
+
+.gallery {
+  max-width: 760px;
+  margin: 25px auto;
+}
+
+.gallery-main {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5ebdf;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.gallery-main img {
+  display: block;
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  padding: 12px;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,128,55,.9);
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.gallery-prev { left: 12px; }
+.gallery-next { right: 12px; }
+
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gallery-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #c5d5c3;
+  cursor: pointer;
+}
+
+.gallery-dot.active {
+  background: var(--g);
+  transform: scale(1.2);
+}
+
+/* CONTENT PANELS */
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5ebdf;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 20px 0;
+}
+
+.panel h2,
+.panel h3 {
+  color: var(--g);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+/* PURCHASE SECTION */
+
+.purchase-box {
+  background: #fafff7;
+  border: 1px solid #dce9d8;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.purchase-box label {
+  display: block;
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+
+.purchase-box select,
+.purchase-box input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  padding: 13px;
+  border: 1px solid #ccd9ca;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.price {
+  font-size: 30px;
+  color: var(--g);
+  font-weight: 800;
+  margin: 8px 0 18px;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  background: var(--g);
+  color: #fff;
+  padding: 13px 22px;
+  border-radius: 8px;
+  margin: 8px 8px 8px 0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #00652c;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--g);
+  border: 2px solid var(--g);
+}
+
+.btn-secondary:hover {
+  background: #edf6eb;
+}
+
+.purchase-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .gallery-main img {
+    height: 300px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd.">
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="fallosure-kit.html">Fallosure Kit</a>
+    <a href="fibrocare-tea.html">Fibrocare Tea</a>
+    <a href="dang-shen-tea.html">Dang Shen Tea</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="intro">
+  <h1>Dang Shen Tea</h1>
+  <p><strong>Middle Jiao Restore</strong></p>
+  <p>Traditional herbal wellness for digestion and everyday nourishment.</p>
+</section>
+
+<!-- PRODUCT IMAGE CAROUSEL -->
+
+<section class="gallery" aria-label="Dang Shen Tea product gallery">
+
+  <div class="gallery-main">
+
+    <img
+      id="dangshenMainImage"
+      src="dangshen-gallery-01.png"
+      alt="Asoherbs Dang Shen Tea packaging"
+    >
+
+    <button
+      class="gallery-arrow gallery-prev"
+      type="button"
+      onclick="changeDangshenImage(-1)"
+      aria-label="Previous image"
+    >&#8249;</button>
+
+    <button
+      class="gallery-arrow gallery-next"
+      type="button"
+      onclick="changeDangshenImage(1)"
+      aria-label="Next image"
+    >&#8250;</button>
+
+  </div>
+
+  <div class="gallery-dots" id="dangshenGalleryDots">
+    <button class="gallery-dot active" type="button" onclick="showDangshenImage(0)" aria-label="Image 1"></button>
+    <button class="gallery-dot" type="button" onclick="showDangshenImage(1)" aria-label="Image 2"></button>
+    <button class="gallery-dot" type="button" onclick="showDangshenImage(2)" aria-label="Image 3"></button>
+    <button class="gallery-dot" type="button" onclick="showDangshenImage(3)" aria-label="Image 4"></button>
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>About Dang Shen Tea</h2>
+
+  <p>
+    Dang Shen Tea is a traditional herbal blend inspired by approaches
+    that support the Spleen and Stomach systems in traditional Chinese
+    medicine. It is designed as a daily digestive wellness beverage to
+    support digestive comfort, nourishment and everyday energy.
+  </p>
+
+  <p>
+    Some people use the word “ulcer” to describe upper-stomach discomfort.
+    Persistent or severe stomach pain should be assessed by a qualified
+    healthcare professional; this tea is not an ulcer treatment.
+  </p>
+
+  <h2>Product benefits</h2>
+
+  <ul>
+    <li>Supports everyday digestive wellness.</li>
+    <li>Supports digestive comfort and a balanced digestive routine.</li>
+    <li>Provides a traditional herbal beverage for daily nourishment.</li>
+  </ul>
+
+</section>
+
+<section class="panel">
+
+  <h2>Ingredients</h2>
+
+  <ul>
+    <li>Dang Shen (Codonopsis root)</li>
+    <li>Bai Zhu (Atractylodes macrocephala)</li>
+    <li>Shan Yao (Chinese yam)</li>
+    <li>Fu Ling (Poria)</li>
+    <li>Chen Pi (aged tangerine peel)</li>
+    <li>Ji Nei Jin (chicken gizzard lining)</li>
+    <li>Bai Shao (white peony root)</li>
+    <li>Mai Men Dong (Ophiopogon root)</li>
+    <li>Mai Ya (malted barley)</li>
+    <li>Gan Cao (licorice root)</li>
+    <li>Sha Ren (Amomum fruit)</li>
+    <li>Fa Ban Xia (processed Pinellia)</li>
+    <li>Mu Xiang (Aucklandia root)</li>
+  </ul>
+
+  <h2>How to prepare</h2>
+
+  <p>
+    Add 2–3 tea bags (10–15 g) to 500–750 mL of water.
+    Soak for 5–10 minutes, then simmer gently for 15 minutes.
+    Drink warm.
+  </p>
+
+  <h2>Package details</h2>
+
+  <p>150 g pouch · 30 tea bags · 5 g per tea bag.</p>
+
+  <h2>Choose your package</h2>
+
+  <div class="purchase-box">
+
+    <label for="dangshenPackage">Package size</label>
+
+    <select id="dangshenPackage">
+      <option value="1">1 pouch — ₦27,000</option>
+      <option value="2">2 pouches — ₦48,999</option>
+      <option value="3">3 pouches — ₦66,999</option>
+      <option value="6">6 pouches — ₦122,999</option>
+      <option value="9">9 pouches — ₦174,999</option>
+    </select>
+
+    <label for="dangshenQuantity">Number of packages</label>
+
+    <input
+      id="dangshenQuantity"
+      type="number"
+      min="1"
+      max="20"
+      step="1"
+      value="1"
+    >
+
+    <p>Total amount:</p>
+
+    <p class="price" id="dangshenTotal">₦27,000</p>
+
+    <button
+      class="btn"
+      type="button"
+      onclick="addDangshenToCart()"
+    >Add to Cart</button>
+
+    <button
+      class="btn btn-secondary"
+      type="button"
+      onclick="buyDangshenNow()"
+    >Buy Now</button>
+
+    <p class="purchase-note">
+      Select your preferred package and quantity to calculate your order total.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<script>
+/* DAN G SHEN IMAGE CAROUSEL */
+
+const dangshenImages = [
+  "dangshen-gallery-01.png",
+  "dangshen-gallery-02.png",
+  "dangshen-gallery-03.png",
+  "dangshen-gallery-04.png"
+];
+
+let dangshenImageIndex = 0;
+
+function showDangshenImage(index) {
+  dangshenImageIndex =
+    (index + dangshenImages.length) % dangshenImages.length;
+
+  document.getElementById("dangshenMainImage").src =
+    dangshenImages[dangshenImageIndex];
+
+  const dots = document.querySelectorAll(".gallery-dot");
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === dangshenImageIndex);
+  });
+}
+
+function changeDangshenImage(direction) {
+  showDangshenImage(dangshenImageIndex + direction);
+}
+
+/* PACKAGE PRICES IN NAIRA */
+
+const dangshenPrices = {
+  1: 27000,
+  2: 48999,
+  3: 66999,
+  6: 122999,
+  9: 174999
+};
+
+const dangshenPackageInput =
+  document.getElementById("dangshenPackage");
+
+const dangshenQuantityInput =
+  document.getElementById("dangshenQuantity");
+
+const dangshenTotalDisplay =
+  document.getElementById("dangshenTotal");
+
+function getDangshenSelection() {
+  const packageSize = Number(dangshenPackageInput.value);
+
+  let quantity = Number(dangshenQuantityInput.value);
+
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    quantity = 1;
+    dangshenQuantityInput.value = 1;
+  }
+
+  if (quantity > 20) {
+    quantity = 20;
+    dangshenQuantityInput.value = 20;
+  }
+
+  const unitPrice = dangshenPrices[packageSize];
+
+  return {
+    packageSize,
+    quantity,
+    unitPrice,
+    total: unitPrice * quantity
+  };
+}
+
+function updateDangshenTotal() {
+  const selection = getDangshenSelection();
+
+  dangshenTotalDisplay.textContent =
+    "₦" + selection.total.toLocaleString("en-NG");
+}
+
+dangshenPackageInput.addEventListener(
+  "change",
+  updateDangshenTotal
+);
+
+dangshenQuantityInput.addEventListener(
+  "input",
+  updateDangshenTotal
+);
+
+/* SHARED CART STORAGE */
+
+const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
+
+function addDangshenToCart() {
+  const selection = getDangshenSelection();
+
+  let cart = [];
+
+  try {
+    const savedCart = localStorage.getItem(ASOHERBS_CART_KEY);
+    cart = savedCart ? JSON.parse(savedCart) : [];
+
+    if (!Array.isArray(cart)) {
+      cart = [];
+    }
+  } catch {
+    cart = [];
+  }
+
+  const existingItem = cart.find(item =>
+    item.product_id === "dangshen_tea" &&
+    Number(item.package_size) === selection.packageSize
+  );
+
+  if (existingItem) {
+    existingItem.quantity += selection.quantity;
+    existingItem.unit_price = selection.unitPrice;
+    existingItem.line_total =
+      existingItem.quantity * selection.unitPrice;
+  } else {
+    cart.push({
+      product_id: "dangshen_tea",
+      name: "Asoherbs Dang Shen Tea",
+      package_label: selection.packageSize + "-pouch package",
+      package_size: selection.packageSize,
+      quantity: selection.quantity,
+      unit_price: selection.unitPrice,
+      line_total: selection.total
+    });
+  }
+
+  localStorage.setItem(
+    ASOHERBS_CART_KEY,
+    JSON.stringify(cart)
+  );
+
+  alert(
+    selection.quantity + " package(s) of Dang Shen Tea added to your cart."
+  );
+}
+
+function buyDangshenNow() {
+  addDangshenToCart();
+
+  /*
+    The shared homepage cart and checkout will be connected
+    in the next integration step.
+  */
+}
+
+/* INITIALIZE */
+
+updateDangshenTotal();
+</script>
+
+</body>
+</html>
