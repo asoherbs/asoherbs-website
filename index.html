@@ -792,8 +792,40 @@ footer {
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="panel">
   <div class="panelhead"><h2>Your Shopping Cart</h2><button class="xbtn" onclick="closeCart()">Close</button></div>
   <div id="cartItems" class="empty">Your cart is empty.</div><div class="total" id="cartTotal">Total: ₦0</div>
-  <button class="btn" style="width:100%" onclick="beginCheckout()">Proceed to checkout</button>
-  <p class="checkout-note">You will continue to secure checkout to complete your order.</p>
+<button class="btn" id="checkoutStartBtn" style="width:100%" onclick="beginCheckout()">Proceed to checkout</button>
+
+<div id="checkoutForm" style="display:none;margin-top:22px;border-top:1px solid #e5ebdf;padding-top:20px">
+  <h3 style="color:var(--green);margin:0 0 6px">Delivery Details</h3>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 15px">Please provide your details for order processing and delivery.</p>
+
+  <form id="deliveryDetailsForm">
+    <label for="customerName">Full Name *</label>
+    <input id="customerName" name="name" type="text" autocomplete="name" required placeholder="Enter your full name">
+
+    <label for="customerEmail">Email Address *</label>
+    <input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="Enter your email address">
+
+    <label for="customerPhone">Phone Number *</label>
+    <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="Enter your phone number">
+
+    <label for="deliveryAddress">Delivery Address *</label>
+    <textarea id="deliveryAddress" name="address" rows="3" autocomplete="street-address" required placeholder="House number, street and area"></textarea>
+
+    <label for="deliveryLandmark">Nearby Landmark (Optional)</label>
+    <input id="deliveryLandmark" name="landmark" type="text" placeholder="Enter a nearby landmark">
+
+    <label for="deliveryCity">City / Town *</label>
+    <input id="deliveryCity" name="city" type="text" autocomplete="address-level2" required placeholder="Enter your city or town">
+
+    <label for="deliveryState">State *</label>
+    <input id="deliveryState" name="state" type="text" autocomplete="address-level1" required placeholder="Enter your state">
+
+    <button class="btn" id="paymentSubmitBtn" type="submit" style="width:100%;margin-top:20px">
+      Proceed to Secure Payment
+    </button>
+  </form>
+</div>
+
 </div></div>
 <script>
 const prices = {1: 167000, 2: 327000, 3: 467000};
@@ -915,13 +947,12 @@ if (new URLSearchParams(window.location.search).get("cart") === "open") {
   openCart();
 }
 
-async function beginCheckout() {
+function beginCheckout() {
   if (!cart.length) {
     alert("Your shopping cart is empty.");
     return;
   }
 
-  // Validate the cart before sending it to the server.
   for (const item of cart) {
     if (
       !item.product_id ||
@@ -942,33 +973,30 @@ async function beginCheckout() {
     }
   }
 
-  const name = prompt("Enter your full name:");
-  if (!name || !name.trim()) return;
+  document.getElementById("checkoutStartBtn").style.display = "none";
+  document.getElementById("checkoutForm").style.display = "block";
+}
 
-  const email = prompt("Enter your email address:");
-  if (!email || !email.trim()) return;
+document.getElementById("deliveryDetailsForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-  const phone = prompt("Enter your phone number:");
-  if (!phone || !phone.trim()) return;
+  if (!cart.length) {
+    alert("Your shopping cart is empty.");
+    return;
+  }
 
-  const address = prompt(
-    "Enter your full delivery address (house number, street and area):"
-  );
-  if (!address || !address.trim()) return;
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("deliveryAddress").value.trim();
+  const landmark = document.getElementById("deliveryLandmark").value.trim();
+  const city = document.getElementById("deliveryCity").value.trim();
+  const state = document.getElementById("deliveryState").value.trim();
 
-  const landmark = prompt("Enter a nearby landmark (optional):") || "";
-
-  const city = prompt("Enter your city or town:");
-  if (!city || !city.trim()) return;
-
-  const state = prompt("Enter your state:");
-  if (!state || !state.trim()) return;
-
-  const button = document.querySelector("#cartOverlay .btn");
+  const button = document.getElementById("paymentSubmitBtn");
   button.disabled = true;
   button.textContent = "Connecting to Paystack...";
 
-  // Send every cart line. The backend calculates all prices.
   const orderItems = cart.map(item => ({
     product_id: item.product_id,
     package_size: Number(item.package_size),
@@ -983,22 +1011,20 @@ async function beginCheckout() {
       },
       body: JSON.stringify({
         items: orderItems,
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        address: address.trim(),
-        landmark: landmark.trim(),
-        city: city.trim(),
-        state: state.trim()
+        name,
+        email,
+        phone,
+        address,
+        landmark,
+        city,
+        state
       })
     });
 
     const result = await response.json();
 
     if (!response.ok || !result.authorization_url) {
-      throw new Error(
-        result.error || "Unable to initialize payment."
-      );
+      throw new Error(result.error || "Unable to initialize payment.");
     }
 
     window.location.href = result.authorization_url;
@@ -1006,9 +1032,10 @@ async function beginCheckout() {
   } catch (error) {
     alert(error.message);
     button.disabled = false;
-    button.textContent = "Proceed to checkout";
+    button.textContent = "Proceed to Secure Payment";
   }
-}
+});
+
 
 async function verifyPaymentCallback(){
   const params=new URLSearchParams(window.location.search);
