@@ -11,7 +11,21 @@
 .topline{background:var(--green);color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:700}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e4eadf;padding:14px max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;max-width:230px}.logo img{display:block;width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left center}
-nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;font-weight:700;color:var(--ink)}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav>a{position:relative;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink);transition:color .2s ease}
+nav>a:hover{color:var(--green)}
+nav>a::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--gold);transition:width .2s ease}
+nav>a:hover::after{width:100%}
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-products-trigger{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:10px 0;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.nav-products-trigger:hover,.nav-products-trigger:focus-visible{color:var(--green)}
+.dropdown-chevron{font-size:12px;transition:transform .2s ease}
+.nav-dropdown.open .dropdown-chevron{transform:rotate(180deg)}
+.products-menu{display:none;position:absolute;top:calc(100% + 10px);left:-18px;z-index:30;min-width:230px;max-height:min(70vh,440px);overflow-y:auto;padding:8px;background:#fff;border:1px solid #e2ebdc;border-radius:12px;box-shadow:0 12px 30px rgba(24,51,35,.16)}
+.nav-dropdown.open .products-menu{display:block}
+.products-menu a{display:block;padding:10px 13px;border-radius:7px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.products-menu a:hover,.products-menu a:focus-visible{background:#edf6e9;color:var(--green)}
+@media(hover:hover) and (min-width:761px){.nav-dropdown:hover .products-menu,.nav-dropdown:focus-within .products-menu{display:block}}
 .cartbtn,.btn{border:0;border-radius:8px;background:var(--green);color:#fff;padding:13px 19px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.cartbtn{white-space:nowrap}.btn.gold{background:var(--gold);color:var(--ink)}.btn:disabled{opacity:.6;cursor:wait}
 .hero{background:linear-gradient(120deg,#edf6e9,#fff8e6);padding:55px 5% 48px;text-align:center}.hero-inner{max-width:940px;margin:auto}.eyebrow{color:var(--leaf);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;color:var(--green);margin:13px 0 14px}.hero p{font-size:18px;max-width:700px;margin:0 auto 14px;color:#435448}.hero-price{font-size:clamp(30px,4vw,40px);font-weight:900;color:var(--green);margin:8px 0}.delivery{color:var(--green)!important;font-weight:900;font-size:15px!important;margin:0 auto 18px!important}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn.outline{background:#fff;color:var(--green);border:1px solid var(--green)}
 .wrap{max-width:1160px;margin:auto;padding:48px 5%}.sectionhead{text-align:center;margin-bottom:28px}.sectionhead h2{font-size:clamp(26px,4vw,36px);line-height:1.2;color:var(--green);margin:0 0 8px}.sectionhead p{margin:0;color:var(--muted)}
@@ -21,14 +35,35 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{text-decoratio
 .reviews{max-width:790px;margin:auto;background:#fff;border:1px solid #e5ebdf;border-radius:16px;padding:clamp(20px,4vw,34px)}.reviewintro{text-align:center;color:var(--muted);margin:-10px 0 22px}.reviewitem{padding:15px 0;border-bottom:1px solid #edf0e9}.stars{color:#d49b00;letter-spacing:2px}.reviewitem strong{display:block}.reviewform{margin-top:25px}.reviewform .btn{margin-top:10px}.reviewstatus{font-size:13px;color:var(--muted);margin-top:10px}.contact{text-align:center;background:#eef6eb}.contact p{color:var(--muted)}
 footer{background:#123b25;color:#fff;text-align:center;padding:35px 5%}footer p{margin:6px 0;color:#e5f0e5;font-size:14px}
 .overlay{display:none;position:fixed;inset:0;background:#07170dcc;z-index:20;align-items:center;justify-content:center;padding:16px}.modal{background:#fff;border-radius:14px;width:min(100%,560px);max-height:92vh;overflow:auto;padding:clamp(20px,4vw,28px);box-shadow:0 18px 55px #0003}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.panelhead h2{color:var(--green);margin:0;font-size:24px}.xbtn{border:0;border-radius:7px;padding:9px 12px;cursor:pointer;background:#edf2ea;color:var(--ink);font-weight:700}.cartrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e8eee5}.cartrow small{color:var(--muted)}.total{font-size:22px;font-weight:900;margin:18px 0}.empty{color:var(--muted);padding:20px 0}.checkout-note{font-size:12px;color:var(--muted)}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.form-actions .btn{flex:1}.form-error{color:#a32626;font-size:13px;min-height:20px}.required-note{font-size:12px;color:var(--muted)}
-@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:13px}nav a{font-size:13px}.pack-grid{grid-template-columns:1fr}.gallery-main img{max-height:none}.gallery-arrow{width:34px;height:34px}.cartrow{grid-template-columns:1fr auto}.cartrow .xbtn{grid-column:1/-1;justify-self:start}}
+@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px}nav>a,.nav-products-trigger{font-size:13px}.nav-dropdown{display:block}.products-menu{top:calc(100% + 5px);left:50%;transform:translateX(-50%);min-width:220px;max-height:55vh}.pack-grid{grid-template-columns:1fr}.gallery-main img{max-height:none}.gallery-arrow{width:34px;height:34px}.cartrow{grid-template-columns:1fr auto}.cartrow .xbtn{grid-column:1/-1;justify-self:start}}
 </style>
 </head>
 <body>
 <div class="topline">FREE DELIVERY NATIONWIDE</div>
 <header>
   <a class="logo" href="index.html" aria-label="Asoherbs home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
-  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="fallosure-kit.html">Fallosure Kit</a><a href="fibrocare-tea.html">Fibrocare Tea</a><a href="dang-shen-tea.html">Dang Shen Tea</a></nav>
+  <nav aria-label="Main navigation">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">About</a>
+    <div class="nav-dropdown" id="productsDropdown">
+      <button class="nav-products-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu" onclick="toggleProductsMenu()">Products <span class="dropdown-chevron" aria-hidden="true">▾</span></button>
+      <div class="products-menu" id="productsMenu" aria-label="Product pages">
+        <a href="fallosure-kit.html">Fallosure Kit</a>
+        <a href="fibrocare-tea.html">Fibrocare Tea</a>
+        <a href="dang-shen-tea.html">Dang Shen Tea</a>
+        <a href="cang-zhu-tea.html">Cang Zhu Tea</a>
+        <a href="liver-comfort-tea.html">Liver Comfort Tea</a>
+        <a href="dong-quai-tea.html">Dong Quai Tea</a>
+        <a href="kidney-care-tea.html">Kidney Care Tea</a>
+        <a href="an-ho-tea.html">AN HO Tea</a>
+        <a href="brain-cleansing-tea.html">Brain Cleansing Tea</a>
+        <a href="stress-relief-tea.html">Stress Relief Tea</a>
+      </div>
+    </div>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
   <button class="cartbtn" type="button" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 <main>
@@ -48,6 +83,29 @@ footer{background:#123b25;color:#fff;text-align:center;padding:35px 5%}footer p{
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="panelhead"><h2 id="cartTitle">Your Shopping Cart</h2><button class="xbtn" type="button" onclick="closeCart()">Close</button></div><div id="cartItems" class="empty">Your cart is empty.</div><div class="total" id="cartTotal">Total: ₦0</div><button class="btn" style="width:100%" type="button" onclick="showCheckout()">Proceed to Checkout</button><p class="checkout-note">Free nationwide delivery. Payment is completed securely through Paystack.</p></div></div>
 <div class="overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckout()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="panelhead"><h2 id="checkoutTitle">Delivery Details</h2><button class="xbtn" type="button" onclick="closeCheckout()">Close</button></div><p class="required-note">Please complete your details. Fields marked * are required.</p><form id="checkoutForm" class="checkout-form"><label for="customerName">Full name *</label><input id="customerName" name="name" autocomplete="name" maxlength="100" required><label for="customerEmail">Email address *</label><input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="254" required><label for="customerPhone">Phone number *</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required><label for="deliveryAddress">Full delivery address *</label><textarea id="deliveryAddress" name="address" rows="2" maxlength="300" autocomplete="street-address" required placeholder="House number, street and area"></textarea><label for="deliveryCity">City or town *</label><input id="deliveryCity" name="city" maxlength="100" autocomplete="address-level2" required><label for="deliveryState">State *</label><input id="deliveryState" name="state" maxlength="100" autocomplete="address-level1" required><label for="deliveryLandmark">Nearest landmark *</label><input id="deliveryLandmark" name="landmark" maxlength="200" required placeholder="A nearby landmark"><p class="form-error" id="checkoutError" role="alert"></p><div class="form-actions"><button class="btn" id="payButton" type="submit">Continue to Paystack</button><button class="btn outline" type="button" onclick="closeCheckout()">Back to Cart</button></div></form></div></div>
 <script>
+/* Products dropdown: hover on desktop, click/tap toggle, accessible dismissal */
+function toggleProductsMenu() {
+  const dropdown = document.getElementById("productsDropdown");
+  const trigger = dropdown.querySelector(".nav-products-trigger");
+  const isOpen = dropdown.classList.toggle("open");
+  trigger.setAttribute("aria-expanded", String(isOpen));
+}
+document.addEventListener("click", event => {
+  const dropdown = document.getElementById("productsDropdown");
+  if (!dropdown.contains(event.target)) {
+    dropdown.classList.remove("open");
+    dropdown.querySelector(".nav-products-trigger").setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const dropdown = document.getElementById("productsDropdown");
+    dropdown.classList.remove("open");
+    dropdown.querySelector(".nav-products-trigger").setAttribute("aria-expanded", "false");
+    dropdown.querySelector(".nav-products-trigger").focus();
+  }
+});
+
 'use strict';
 const prices={1:167000,2:327000,3:467000};
 const naira=n=>'₦'+Number(n).toLocaleString('en-NG');
