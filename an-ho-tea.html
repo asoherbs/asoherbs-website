@@ -659,7 +659,7 @@ anhoQuantityInput.addEventListener(
 const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
 
 
-function addAnhoToCart() {
+function addAnhoToCart(silent = false) {
 
   const selection = getAnhoSelection();
 
@@ -676,57 +676,64 @@ function addAnhoToCart() {
       cart = [];
     }
 
-  } catch {
-    cart = [];
+    const existingItem = cart.find(item =>
+      item.product_id === "an_ho_tea" &&
+      Number(item.package_size) === selection.packageSize
+    );
+
+    if (existingItem) {
+
+      existingItem.quantity =
+        Number(existingItem.quantity || 0) + selection.quantity;
+
+      existingItem.price = selection.unitPrice;
+
+    } else {
+
+      cart.push({
+
+        product_id: "an_ho_tea",
+
+        name: "Asoherbs AN HO Tea",
+
+        package_label:
+          selection.packageSize + "-pouch package",
+
+        package_size: selection.packageSize,
+
+        quantity: selection.quantity,
+
+        price: selection.unitPrice
+
+      });
+
+    }
+
+    localStorage.setItem(
+      ASOHERBS_CART_KEY,
+      JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    if (!silent) {
+      alert(
+        selection.quantity +
+        " package(s) of AN HO Tea added to your cart."
+      );
+    }
+
+    return true;
+
+  } catch (error) {
+
+    if (!silent) {
+      alert("Your item could not be added to the cart. Please try again.");
+    }
+
+    return false;
+
   }
-
-
-  const existingItem = cart.find(item =>
-    item.product_id === "an_ho_tea" &&
-    Number(item.package_size) === selection.packageSize
-  );
-
-
-  if (existingItem) {
-
-    existingItem.quantity =
-      Number(existingItem.quantity || 0) + selection.quantity;
-
-    existingItem.price = selection.unitPrice;
-
-  } else {
-
-    cart.push({
-
-      product_id: "an_ho_tea",
-
-      name: "Asoherbs AN HO Tea",
-
-      package_label:
-        selection.packageSize + "-pouch package",
-
-      package_size: selection.packageSize,
-
-      quantity: selection.quantity,
-
-      price: selection.unitPrice
-
-    });
-
-  }
-
-
-  localStorage.setItem(
-    ASOHERBS_CART_KEY,
-    JSON.stringify(cart)
-  );
-
-  updateCartCount();
-
-  alert(
-    selection.quantity +
-    " package(s) of AN HO Tea added to your cart."
-  );
 
 }
 
@@ -735,9 +742,9 @@ function addAnhoToCart() {
 
 function buyAnhoNow() {
 
-  addAnhoToCart();
-
-  window.location.href = "index.html?cart=open";
+  if (addAnhoToCart(true)) {
+    window.location.href = "index.html?cart=open";
+  }
 
 }
 
