@@ -561,6 +561,72 @@ function changeCangzhuImage(direction) {
   showCangzhuImage(cangzhuImageIndex + direction);
 }
 
+/* AUTOMATIC IMAGE CAROUSEL */
+(function () {
+  const gallery = document.querySelector(".gallery");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!gallery || reduceMotion) return;
+
+  let autoSlideTimer = null;
+  let resumeTimer = null;
+  let paused = false;
+  let touchStartX = 0;
+
+  function stopAutoSlide() {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    if (paused) return;
+
+    autoSlideTimer = setInterval(function () {
+      showCangzhuImage(cangzhuImageIndex + 1);
+    }, 4000);
+  }
+
+  function pauseAutoSlide() {
+    paused = true;
+    stopAutoSlide();
+    if (resumeTimer) {
+      clearTimeout(resumeTimer);
+      resumeTimer = null;
+    }
+  }
+
+  function resumeAutoSlide() {
+    paused = false;
+    startAutoSlide();
+  }
+
+  gallery.addEventListener("mouseenter", pauseAutoSlide);
+  gallery.addEventListener("mouseleave", resumeAutoSlide);
+  gallery.addEventListener("focusin", pauseAutoSlide);
+  gallery.addEventListener("focusout", resumeAutoSlide);
+
+  gallery.addEventListener("touchstart", function (event) {
+    pauseAutoSlide();
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  gallery.addEventListener("touchend", function (event) {
+    const delta = event.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(delta) > 45) {
+      changeCangzhuImage(delta < 0 ? 1 : -1);
+    }
+
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(resumeAutoSlide, 2500);
+  }, { passive: true });
+
+  startAutoSlide();
+})();
+
 
 /* PACKAGE PRICES IN NAIRA */
 
@@ -636,7 +702,7 @@ cangzhuQuantityInput.addEventListener(
 const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
 
 
-function addCangzhuToCart() {
+function addCangzhuToCart(silent = false) {
 
   const selection = getCangzhuSelection();
 
@@ -653,57 +719,64 @@ function addCangzhuToCart() {
       cart = [];
     }
 
-  } catch {
-    cart = [];
+    const existingItem = cart.find(item =>
+      item.product_id === "cang_zhu_tea" &&
+      Number(item.package_size) === selection.packageSize
+    );
+
+    if (existingItem) {
+
+      existingItem.quantity =
+        Number(existingItem.quantity || 0) + selection.quantity;
+
+      existingItem.price = selection.unitPrice;
+
+    } else {
+
+      cart.push({
+
+        product_id: "cang_zhu_tea",
+
+        name: "Asoherbs Cang Zhu Tea",
+
+        package_label:
+          selection.packageSize + "-pouch package",
+
+        package_size: selection.packageSize,
+
+        quantity: selection.quantity,
+
+        price: selection.unitPrice
+
+      });
+
+    }
+
+    localStorage.setItem(
+      ASOHERBS_CART_KEY,
+      JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    if (!silent) {
+      alert(
+        selection.quantity +
+        " package(s) of Cang Zhu Tea added to your cart."
+      );
+    }
+
+    return true;
+
+  } catch (error) {
+
+    if (!silent) {
+      alert("Your item could not be added to the cart. Please try again.");
+    }
+
+    return false;
+
   }
-
-
-  const existingItem = cart.find(item =>
-    item.product_id === "cang_zhu_tea" &&
-    Number(item.package_size) === selection.packageSize
-  );
-
-
-  if (existingItem) {
-
-    existingItem.quantity =
-      Number(existingItem.quantity || 0) + selection.quantity;
-
-    existingItem.price = selection.unitPrice;
-
-  } else {
-
-    cart.push({
-
-      product_id: "cang_zhu_tea",
-
-      name: "Asoherbs Cang Zhu Tea",
-
-      package_label:
-        selection.packageSize + "-pouch package",
-
-      package_size: selection.packageSize,
-
-      quantity: selection.quantity,
-
-      price: selection.unitPrice
-
-    });
-
-  }
-
-
-  localStorage.setItem(
-    ASOHERBS_CART_KEY,
-    JSON.stringify(cart)
-  );
-
-  updateCartCount();
-
-  alert(
-    selection.quantity +
-    " package(s) of Cang Zhu Tea added to your cart."
-  );
 
 }
 
@@ -712,9 +785,9 @@ function addCangzhuToCart() {
 
 function buyCangzhuNow() {
 
-  addCangzhuToCart();
-
-  window.location.href = "index.html?cart=open";
+  if (addCangzhuToCart(true)) {
+    window.location.href = "index.html?cart=open";
+  }
 
 }
 
