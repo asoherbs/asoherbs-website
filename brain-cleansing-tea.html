@@ -637,7 +637,7 @@ brainQuantityInput.addEventListener(
 const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
 
 
-function addBrainToCart() {
+function addBrainToCart(silent = false) {
 
   const selection = getBrainSelection();
 
@@ -654,57 +654,64 @@ function addBrainToCart() {
       cart = [];
     }
 
-  } catch {
-    cart = [];
+    const existingItem = cart.find(item =>
+      item.product_id === "brain_cleansing" &&
+      Number(item.package_size) === selection.packageSize
+    );
+
+    if (existingItem) {
+
+      existingItem.quantity =
+        Number(existingItem.quantity || 0) + selection.quantity;
+
+      existingItem.price = selection.unitPrice;
+
+    } else {
+
+      cart.push({
+
+        product_id: "brain_cleansing",
+
+        name: "Asoherbs Brain Cleansing",
+
+        package_label:
+          selection.packageSize + "-pouch package",
+
+        package_size: selection.packageSize,
+
+        quantity: selection.quantity,
+
+        price: selection.unitPrice
+
+      });
+
+    }
+
+    localStorage.setItem(
+      ASOHERBS_CART_KEY,
+      JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    if (!silent) {
+      alert(
+        selection.quantity +
+        " package(s) of Brain Cleansing added to your cart."
+      );
+    }
+
+    return true;
+
+  } catch (error) {
+
+    if (!silent) {
+      alert("Your item could not be added to the cart. Please try again.");
+    }
+
+    return false;
+
   }
-
-
-  const existingItem = cart.find(item =>
-    item.product_id === "brain_cleansing" &&
-    Number(item.package_size) === selection.packageSize
-  );
-
-
-  if (existingItem) {
-
-    existingItem.quantity =
-      Number(existingItem.quantity || 0) + selection.quantity;
-
-    existingItem.price = selection.unitPrice;
-
-  } else {
-
-    cart.push({
-
-      product_id: "brain_cleansing",
-
-      name: "Asoherbs Brain Cleansing",
-
-      package_label:
-        selection.packageSize + "-pouch package",
-
-      package_size: selection.packageSize,
-
-      quantity: selection.quantity,
-
-      price: selection.unitPrice
-
-    });
-
-  }
-
-
-  localStorage.setItem(
-    ASOHERBS_CART_KEY,
-    JSON.stringify(cart)
-  );
-
-  updateCartCount();
-
-  alert(
-    selection.quantity +
-    " package(s) of Brain Cleansing added to your cart."
-  );
 
 }
 
@@ -713,9 +720,9 @@ function addBrainToCart() {
 
 function buyBrainNow() {
 
-  addBrainToCart();
-
-  window.location.href = "index.html?cart=open";
+  if (addBrainToCart(true)) {
+    window.location.href = "index.html?cart=open";
+  }
 
 }
 
