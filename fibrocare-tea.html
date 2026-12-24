@@ -367,6 +367,8 @@ let galleryIndex = 0;
 
 const galleryTrack = document.getElementById("galleryTrack");
 const galleryDots = document.querySelectorAll(".gallery-dot");
+const galleryElement = document.querySelector(".gallery");
+const galleryReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function showGallery(index) {
   const total = galleryTrack.children.length;
@@ -384,9 +386,33 @@ function moveGallery(direction) {
   showGallery(galleryIndex + direction);
 }
 
+/* Automatic slide: pause while a visitor interacts with the gallery. */
+let galleryTimer = null;
+
+function startGalleryAutoplay() {
+  if (galleryReducedMotion || galleryTimer || galleryTrack.children.length < 2) return;
+
+  galleryTimer = window.setInterval(() => {
+    moveGallery(1);
+  }, 3500);
+}
+
+function stopGalleryAutoplay() {
+  if (galleryTimer) {
+    window.clearInterval(galleryTimer);
+    galleryTimer = null;
+  }
+}
+
+galleryElement.addEventListener("mouseenter", stopGalleryAutoplay);
+galleryElement.addEventListener("mouseleave", startGalleryAutoplay);
+galleryElement.addEventListener("focusin", stopGalleryAutoplay);
+galleryElement.addEventListener("focusout", startGalleryAutoplay);
+
 let touchStartX = 0;
 
 galleryTrack.addEventListener("touchstart", e => {
+  stopGalleryAutoplay();
   touchStartX = e.changedTouches[0].screenX;
 }, {passive:true});
 
@@ -396,7 +422,10 @@ galleryTrack.addEventListener("touchend", e => {
   if (Math.abs(difference) > 45) {
     moveGallery(difference < 0 ? 1 : -1);
   }
+  startGalleryAutoplay();
 }, {passive:true});
+
+startGalleryAutoplay();
 </script>
 <script>
   const fibrocarePrices = {
@@ -439,14 +468,14 @@ updateFibrocareTotal();
 // Shared Asoherbs shopping cart
 const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
 
-function addFibrocareToCart() {
+function addFibrocareToCart(silent = false) {
   const packageSize = Number(packageSizeInput.value);
   const quantity = Number(packageQuantityInput.value);
   const price = fibrocarePrices[packageSize];
 
   if (!price || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
     alert("Please select a valid package and quantity.");
-    return;
+    return false;
   }
 
   let cart = [];
@@ -477,13 +506,20 @@ function addFibrocareToCart() {
   }
 
   localStorage.setItem(ASOHERBS_CART_KEY, JSON.stringify(cart));
-updateCartCount();
-  alert("Fibrocare Tea added to your shopping cart.");
+  updateCartCount();
+
+  if (!silent) {
+    alert("Fibrocare Tea added to your shopping cart.");
+  }
+
+  return true;
 }
 
 function buyFibrocareNow() {
-  addFibrocareToCart();
-  window.location.href = "index.html";
+  /* Save the selected package first, then open the homepage cart. */
+  if (addFibrocareToCart(true)) {
+    window.location.href = "index.html?cart=open";
+  }
 }
 </script>
 
@@ -518,4 +554,3 @@ window.addEventListener("storage", updateCartCount);
 
 </body>
 </html>
-
