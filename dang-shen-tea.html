@@ -449,6 +449,56 @@ function changeDangshenImage(direction) {
   showDangshenImage(dangshenImageIndex + direction);
 }
 
+/* AUTOMATIC GALLERY SLIDING */
+(function () {
+  const gallery = document.querySelector(".gallery");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!gallery || reducedMotion) return;
+
+  let galleryTimer = null;
+  let resumeTimer = null;
+  let isPaused = false;
+
+  function stopGalleryTimer() {
+    if (galleryTimer) {
+      clearInterval(galleryTimer);
+      galleryTimer = null;
+    }
+  }
+
+  function startGalleryTimer() {
+    stopGalleryTimer();
+    if (isPaused) return;
+    galleryTimer = setInterval(() => {
+      showDangshenImage(dangshenImageIndex + 1);
+    }, 4000);
+  }
+
+  function pauseGallery() {
+    isPaused = true;
+    stopGalleryTimer();
+    if (resumeTimer) clearTimeout(resumeTimer);
+  }
+
+  function resumeGallery() {
+    isPaused = false;
+    startGalleryTimer();
+  }
+
+  gallery.addEventListener("mouseenter", pauseGallery);
+  gallery.addEventListener("mouseleave", resumeGallery);
+  gallery.addEventListener("focusin", pauseGallery);
+  gallery.addEventListener("focusout", resumeGallery);
+  gallery.addEventListener("touchstart", pauseGallery, { passive: true });
+  gallery.addEventListener("touchend", () => {
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(resumeGallery, 2500);
+  }, { passive: true });
+
+  startGalleryTimer();
+})();
+
 /* PACKAGE PRICES IN NAIRA */
 
 const dangshenPrices = {
@@ -514,7 +564,7 @@ dangshenQuantityInput.addEventListener(
 
 const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
 
-function addDangshenToCart() {
+function addDangshenToCart(silent = false) {
   const selection = getDangshenSelection();
 
   let cart = [];
@@ -523,50 +573,46 @@ function addDangshenToCart() {
     const savedCart = localStorage.getItem(ASOHERBS_CART_KEY);
     cart = savedCart ? JSON.parse(savedCart) : [];
 
-    if (!Array.isArray(cart)) {
-      cart = [];
+    if (!Array.isArray(cart)) cart = [];
+
+    const existingItem = cart.find(item =>
+      item.product_id === "dang_shen_tea" &&
+      Number(item.package_size) === selection.packageSize
+    );
+
+    if (existingItem) {
+      existingItem.quantity = Number(existingItem.quantity || 0) + selection.quantity;
+      existingItem.price = selection.unitPrice;
+    } else {
+      cart.push({
+        product_id: "dang_shen_tea",
+        name: "Asoherbs Dang Shen Tea",
+        package_label: selection.packageSize + "-pouch package",
+        package_size: selection.packageSize,
+        quantity: selection.quantity,
+        price: selection.unitPrice
+      });
     }
-  } catch {
-    cart = [];
+
+    localStorage.setItem(ASOHERBS_CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+
+    if (!silent) {
+      alert(selection.quantity + " package(s) of Dang Shen Tea added to your cart.");
+    }
+    return true;
+  } catch (error) {
+    if (!silent) {
+      alert("Your item could not be added to the cart. Please try again.");
+    }
+    return false;
   }
-
-  const existingItem = cart.find(item =>
-    item.product_id === "dangshen_tea" &&
-    Number(item.package_size) === selection.packageSize
-  );
-
-  if (existingItem) {
-    existingItem.quantity += selection.quantity;
-existingItem.price = selection.unitPrice;
-  } else {
-    cart.push({
-  product_id: "dang_shen_tea",
-  name: "Asoherbs Dang Shen Tea",
-  package_label: selection.packageSize + "-pouch package",
-  package_size: selection.packageSize,
-  quantity: selection.quantity,
-  price: selection.unitPrice
-});
-
-  }
-
-  localStorage.setItem(
-    ASOHERBS_CART_KEY,
-    JSON.stringify(cart)
-  );
-updateCartCount();
-  alert(
-    selection.quantity + " package(s) of Dang Shen Tea added to your cart."
-  );
 }
 
 function buyDangshenNow() {
-  addDangshenToCart();
-
-  /*
-    The shared homepage cart and checkout will be connected
-    in the next integration step.
-  */
+  if (addDangshenToCart(true)) {
+    window.location.href = "index.html?cart=open";
+  }
 }
 
 /* INITIALIZE */
