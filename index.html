@@ -687,40 +687,60 @@ footer {
       class="carousel-arrow prev"
       type="button"
       aria-label="Previous products"
-      onclick="document.getElementById('productCarousel').scrollBy({left:-380,behavior:'smooth'})">
+      onclick="moveProductCarousel(-1)">
       &#8249;
     </button>
 
     <div class="product-carousel" id="productCarousel">
 
-      <a class="product-slide"
-         href="dang-shen-tea.html"
-         aria-label="Explore Dang Shen Tea">
-        <img
-          src="homepage-dang-shen-slide.png"
-          alt="Asoherbs Dang Shen Tea – Middle Jiao Restore"
-          loading="lazy">
+      <a class="product-slide" href="dang-shen-tea.html" aria-label="Explore Dang Shen Tea">
+        <img src="homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea – Middle Jiao Restore" loading="lazy">
         <span class="product-slide-title">Dang Shen Tea</span>
       </a>
 
-      <a class="product-slide"
-         href="fibrocare-tea.html"
-         aria-label="Explore Fibrocare Tea">
-        <img
-          src="homepage-fibrocare-slide.png"
-          alt="Asoherbs Fibrocare Tea"
-          loading="lazy">
+      <a class="product-slide" href="fibrocare-tea.html" aria-label="Explore Fibrocare Tea">
+        <img src="homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea" loading="lazy">
         <span class="product-slide-title">Fibrocare Tea</span>
       </a>
 
-      <a class="product-slide"
-         href="fallosure-kit.html"
-         aria-label="Explore Fallosure Kit">
-        <img
-          src="homepage-fallosure-slide.png"
-          alt="Asoherbs Fallosure Kit"
-          loading="lazy">
+      <a class="product-slide" href="fallosure-kit.html" aria-label="Explore Fallosure Kit">
+        <img src="homepage-fallosure-slide.png" alt="Asoherbs Fallosure Kit" loading="lazy">
         <span class="product-slide-title">Fallosure Kit</span>
+      </a>
+
+      <a class="product-slide" href="an-ho-tea.html" aria-label="Explore AN HO Tea">
+        <img src="homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea" loading="lazy">
+        <span class="product-slide-title">AN HO Tea</span>
+      </a>
+
+      <a class="product-slide" href="brain-cleansing-tea.html" aria-label="Explore Brain Cleansing Tea">
+        <img src="homepage-Brain-cleansing-slide.png" alt="Asoherbs Brain Cleansing Tea" loading="lazy">
+        <span class="product-slide-title">Brain Cleansing Tea</span>
+      </a>
+
+      <a class="product-slide" href="cang-zhu-tea.html" aria-label="Explore Cang Zhu Tea">
+        <img src="homepage-cang-zhu-slide.png" alt="Asoherbs Cang Zhu Tea" loading="lazy">
+        <span class="product-slide-title">Cang Zhu Tea</span>
+      </a>
+
+      <a class="product-slide" href="dong-quai-tea.html" aria-label="Explore Dong Quai Tea">
+        <img src="homepage-dong-quai-slide.png" alt="Asoherbs Dong Quai Tea" loading="lazy">
+        <span class="product-slide-title">Dong Quai Tea</span>
+      </a>
+
+      <a class="product-slide" href="kidney-care-tea.html" aria-label="Explore Kidney Care Tea">
+        <img src="homepage-kidney-care-slide.png" alt="Asoherbs Kidney Care Tea" loading="lazy">
+        <span class="product-slide-title">Kidney Care Tea</span>
+      </a>
+
+      <a class="product-slide" href="liver-comfort-tea.html" aria-label="Explore Liver Comfort Tea">
+        <img src="homepage-liver-comfort-slide.png" alt="Asoherbs Liver Comfort Tea" loading="lazy">
+        <span class="product-slide-title">Liver Comfort Tea</span>
+      </a>
+
+      <a class="product-slide" href="stress-relief-tea.html" aria-label="Explore Stress Relief Tea">
+        <img src="homepage-stress-relief-slide.png" alt="Asoherbs Stress Relief Tea" loading="lazy">
+        <span class="product-slide-title">Stress Relief Tea</span>
       </a>
 
     </div>
@@ -729,7 +749,7 @@ footer {
       class="carousel-arrow next"
       type="button"
       aria-label="Next products"
-      onclick="document.getElementById('productCarousel').scrollBy({left:380,behavior:'smooth'})">
+      onclick="moveProductCarousel(1)">
       &#8250;
     </button>
 
@@ -1074,6 +1094,94 @@ function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":
 document.getElementById("reviewForm").addEventListener("submit",async e=>{e.preventDefault();const status=document.getElementById("reviewStatus");status.textContent="Submitting…";try{const response=await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("reviewName").value,product:document.getElementById("reviewProduct").value,rating:document.getElementById("reviewRating").value,review:document.getElementById("reviewText").value,website:document.getElementById("reviewWebsite").value})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit review.");status.textContent=data.message;e.target.reset();}catch(error){status.textContent=error.message;}});
 loadPublishedReviews();
 verifyPaymentCallback();
+
+/* HOMEPAGE FEATURED PRODUCT CAROUSEL — AUTO SLIDE */
+const productCarousel = document.getElementById("productCarousel");
+let productCarouselIndex = 0;
+let productCarouselTimer = null;
+let productCarouselResumeTimer = null;
+const productCarouselReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function productCarouselStep() {
+  const first = productCarousel.querySelector(".product-slide");
+  if (!first) return first;
+  return first.getBoundingClientRect().width +
+    parseFloat(getComputedStyle(productCarousel).gap || 0);
+}
+
+function moveProductCarousel(direction) {
+  const slides = productCarousel.querySelectorAll(".product-slide");
+  if (!slides.length) return;
+  productCarouselIndex = (productCarouselIndex + direction + slides.length) % slides.length;
+  productCarousel.scrollTo({
+    left: slides[productCarouselIndex].offsetLeft - slides[0].offsetLeft,
+    behavior: "smooth"
+  });
+  pauseProductCarouselAfterManual();
+}
+
+function startProductCarousel() {
+  if (productCarouselReducedMotion || document.hidden ||
+      productCarousel.matches(":hover")) return;
+  stopProductCarousel();
+  productCarouselTimer = setInterval(() => {
+    const slides = productCarousel.querySelectorAll(".product-slide");
+    if (!slides.length) return;
+    if (productCarouselIndex >= slides.length - 1) {
+      productCarouselIndex = 0;
+      productCarousel.scrollTo({left: 0, behavior: "smooth"});
+    } else {
+      productCarouselIndex += 1;
+      productCarousel.scrollTo({
+        left: slides[productCarouselIndex].offsetLeft - slides[0].offsetLeft,
+        behavior: "smooth"
+      });
+    }
+  }, 4000);
+}
+
+function stopProductCarousel() {
+  if (productCarouselTimer) {
+    clearInterval(productCarouselTimer);
+    productCarouselTimer = null;
+  }
+}
+
+function pauseProductCarouselAfterManual() {
+  stopProductCarousel();
+  clearTimeout(productCarouselResumeTimer);
+  productCarouselResumeTimer = setTimeout(startProductCarousel, 8000);
+}
+
+productCarousel.addEventListener("mouseenter", () => {
+  stopProductCarousel();
+  clearTimeout(productCarouselResumeTimer);
+});
+productCarousel.addEventListener("mouseleave", startProductCarousel);
+productCarousel.addEventListener("touchstart", stopProductCarousel, {passive:true});
+productCarousel.addEventListener("touchend", () => {
+  clearTimeout(productCarouselResumeTimer);
+  productCarouselResumeTimer = setTimeout(startProductCarousel, 8000);
+}, {passive:true});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopProductCarousel();
+  else startProductCarousel();
+});
+productCarousel.addEventListener("scroll", () => {
+  const slides = [...productCarousel.querySelectorAll(".product-slide")];
+  if (!slides.length) return;
+  const currentLeft = productCarousel.scrollLeft;
+  let closest = 0;
+  let distance = Infinity;
+  slides.forEach((slide, index) => {
+    const d = Math.abs((slide.offsetLeft - slides[0].offsetLeft) - currentLeft);
+    if (d < distance) { distance = d; closest = index; }
+  });
+  productCarouselIndex = closest;
+}, {passive:true});
+
+startProductCarousel();
+
 </script>
 </body>
 </html>
