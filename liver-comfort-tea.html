@@ -228,40 +228,53 @@ liverQuantityInput.addEventListener("input", updateLiverTotal);
 
 /* SHARED CART STORAGE */
 const ASOHERBS_CART_KEY = "asoherbs_cart_v1";
-function addLiverToCart() {
+function addLiverToCart(silent = false) {
   const selection = getLiverSelection();
   let cart = [];
+
   try {
     const savedCart = localStorage.getItem(ASOHERBS_CART_KEY);
     cart = savedCart ? JSON.parse(savedCart) : [];
     if (!Array.isArray(cart)) cart = [];
-  } catch {
-    cart = [];
+
+    const existingItem = cart.find(item =>
+      item.product_id === "liver_comfort_tea" &&
+      Number(item.package_size) === selection.packageSize
+    );
+
+    if (existingItem) {
+      existingItem.quantity = Number(existingItem.quantity || 0) + selection.quantity;
+      existingItem.price = selection.unitPrice;
+    } else {
+      cart.push({
+        product_id: "liver_comfort_tea",
+        name: "Asoherbs Liver Comfort Tea",
+        package_label: selection.packageSize + "-pouch package",
+        package_size: selection.packageSize,
+        quantity: selection.quantity,
+        price: selection.unitPrice
+      });
+    }
+
+    localStorage.setItem(ASOHERBS_CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+
+    if (!silent) {
+      alert(selection.quantity + " package(s) of Liver Comfort Tea added to your cart.");
+    }
+
+    return true;
+  } catch (error) {
+    if (!silent) {
+      alert("Your item could not be added to the cart. Please try again.");
+    }
+    return false;
   }
-  const existingItem = cart.find(item =>
-    item.product_id === "liver_comfort_tea" &&
-    Number(item.package_size) === selection.packageSize
-  );
-  if (existingItem) {
-    existingItem.quantity = Number(existingItem.quantity || 0) + selection.quantity;
-    existingItem.price = selection.unitPrice;
-  } else {
-    cart.push({
-      product_id: "liver_comfort_tea",
-      name: "Asoherbs Liver Comfort Tea",
-      package_label: selection.packageSize + "-pouch package",
-      package_size: selection.packageSize,
-      quantity: selection.quantity,
-      price: selection.unitPrice
-    });
-  }
-  localStorage.setItem(ASOHERBS_CART_KEY, JSON.stringify(cart));
-  updateCartCount();
-  alert(selection.quantity + " package(s) of Liver Comfort Tea added to your cart.");
 }
 function buyLiverNow() {
-  addLiverToCart();
-  window.location.href = "index.html?cart=open";
+  if (addLiverToCart(true)) {
+    window.location.href = "index.html?cart=open";
+  }
 }
 function updateCartCount() {
   let cart = [];
