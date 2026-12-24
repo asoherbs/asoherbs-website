@@ -271,6 +271,110 @@ footer a {
   color: #fff;
 }
 
+
+/* HOMEPAGE-MATCHING PRODUCT NAVIGATION */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 3px 14px rgba(24,51,35,.06);
+}
+header nav {
+  align-items: center;
+}
+header nav > a {
+  color: var(--ink);
+  font-size: 14px;
+  padding: 8px 0;
+  position: relative;
+}
+header nav > a:hover,
+header nav > a:focus-visible {
+  color: var(--g);
+}
+.nav-dropdown {
+  position: relative;
+  z-index: 25;
+}
+.nav-products-trigger {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.nav-products-trigger:hover,
+.nav-products-trigger:focus-visible {
+  color: var(--g);
+}
+.dropdown-chevron {
+  color: var(--gold);
+  margin-left: 3px;
+}
+.products-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 225px;
+  max-height: min(65vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e5ebdf;
+  border-top: 3px solid var(--gold);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 12px 28px rgba(24,51,35,.14);
+  z-index: 30;
+}
+.products-menu a {
+  display: block;
+  color: var(--ink);
+  padding: 9px 11px;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.products-menu a:hover,
+.products-menu a:focus-visible {
+  color: var(--g);
+  background: #edf6e9;
+}
+.nav-dropdown.open .products-menu {
+  display: block;
+}
+@media (hover:hover) and (min-width:761px) {
+  .nav-dropdown:hover .products-menu,
+  .nav-dropdown:focus-within .products-menu {
+    display: block;
+  }
+}
+@media (max-width:760px) {
+  header {
+    gap: 10px;
+  }
+  header nav {
+    justify-content: center;
+    gap: 12px;
+  }
+  .products-menu {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(88vw, 280px);
+    min-width: 0;
+    max-height: 55vh;
+  }
+  .products-menu a {
+    padding: 11px 12px;
+  }
+}
+
 @media(max-width:650px) {
   header {
     flex-direction: column;
@@ -300,12 +404,27 @@ footer a {
     <img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd.">
   </a>
 
-  <nav>
-    <a href="index.html">Home</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#home">Home</a>
     <a href="index.html#about">About</a>
-    <a href="fallosure-kit.html">Fallosure Kit</a>
-    <a href="fibrocare-tea.html">Fibrocare Tea</a>
-    <a href="dang-shen-tea.html">Dang Shen Tea</a>
+    <div class="nav-dropdown" id="productsDropdown">
+      <button class="nav-products-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu" onclick="toggleProductsMenu()">Products <span class="dropdown-chevron" aria-hidden="true">▾</span></button>
+      <div class="products-menu" id="productsMenu" aria-label="Product pages">
+        <a href="fallosure-kit.html">Fallosure Kit</a>
+        <a href="fibrocare-tea.html">Fibrocare Tea</a>
+        <a href="dang-shen-tea.html">Dang Shen Tea</a>
+        <a href="cang-zhu-tea.html">Cang Zhu Tea</a>
+        <a href="liver-comfort-tea.html">Liver Comfort Tea</a>
+        <a href="dong-quai-tea.html">Dong Quai Tea</a>
+        <a href="kidney-care-tea.html">Kidney Care Tea</a>
+        <a href="an-ho-tea.html">AN HO Tea</a>
+        <a href="brain-cleansing-tea.html">Brain Cleansing Tea</a>
+        <a href="stress-relief-tea.html">Stress Relief Tea</a>
+      </div>
+    </div>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
 
   <a class="btn" href="index.html?cart=open">
@@ -836,6 +955,33 @@ updateBrainTotal();
 updateCartCount();
 
 window.addEventListener("storage", updateCartCount);
+
+
+/* PRODUCTS DROPDOWN NAVIGATION */
+function toggleProductsMenu() {
+  const dropdown = document.getElementById("productsDropdown");
+  const trigger = dropdown.querySelector(".nav-products-trigger");
+  const isOpen = dropdown.classList.toggle("open");
+  trigger.setAttribute("aria-expanded", String(isOpen));
+}
+
+document.addEventListener("click", event => {
+  const dropdown = document.getElementById("productsDropdown");
+  if (!dropdown.contains(event.target)) {
+    dropdown.classList.remove("open");
+    dropdown.querySelector(".nav-products-trigger").setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const dropdown = document.getElementById("productsDropdown");
+    dropdown.classList.remove("open");
+    const trigger = dropdown.querySelector(".nav-products-trigger");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.focus();
+  }
+});
 
 </script>
 
