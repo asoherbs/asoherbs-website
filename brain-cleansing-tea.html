@@ -562,6 +562,72 @@ function changeBrainImage(direction) {
   showBrainImage(brainImageIndex + direction);
 }
 
+/* AUTOMATIC IMAGE CAROUSEL */
+(function () {
+  const gallery = document.querySelector(".gallery");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!gallery || reduceMotion) return;
+
+  let autoSlideTimer = null;
+  let resumeTimer = null;
+  let paused = false;
+  let touchStartX = 0;
+
+  function stopAutoSlide() {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    if (paused) return;
+
+    autoSlideTimer = setInterval(function () {
+      showBrainImage(brainImageIndex + 1);
+    }, 4000);
+  }
+
+  function pauseAutoSlide() {
+    paused = true;
+    stopAutoSlide();
+    if (resumeTimer) {
+      clearTimeout(resumeTimer);
+      resumeTimer = null;
+    }
+  }
+
+  function resumeAutoSlide() {
+    paused = false;
+    startAutoSlide();
+  }
+
+  gallery.addEventListener("mouseenter", pauseAutoSlide);
+  gallery.addEventListener("mouseleave", resumeAutoSlide);
+  gallery.addEventListener("focusin", pauseAutoSlide);
+  gallery.addEventListener("focusout", resumeAutoSlide);
+
+  gallery.addEventListener("touchstart", function (event) {
+    pauseAutoSlide();
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  gallery.addEventListener("touchend", function (event) {
+    const delta = event.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(delta) > 45) {
+      changeBrainImage(delta < 0 ? 1 : -1);
+    }
+
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(resumeAutoSlide, 2500);
+  }, { passive: true });
+
+  startAutoSlide();
+})();
+
 
 /* PACKAGE PRICES IN NAIRA */
 
