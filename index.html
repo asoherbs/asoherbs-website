@@ -702,6 +702,16 @@ footer {
   .hero-price-chip{min-width:0;flex:1 1 100%;padding:11px 16px}
   .hero .btn{min-width:0;flex:1 1 100%}
 }
+
+section[id]{scroll-margin-top:150px}
+.service-price{font-size:22px;font-weight:900;color:var(--green);margin:10px 0 4px}
+.service-meta{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.infocard .btn{display:inline-block;margin-top:6px}
+.qty-controls{display:inline-flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{width:34px;height:34px;border-radius:8px;border:1px solid #cfe0c8;background:#edf6e9;color:var(--green);font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.qty-btn:disabled{opacity:.4;cursor:default}
+.qty-value{min-width:24px;text-align:center;font-weight:900}
+@media(max-width:700px){section[id]{scroll-margin-top:190px}.cartrow{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -767,61 +777,61 @@ footer {
     <div class="product-carousel" id="productCarousel">
 
       <a class="product-slide" href="dang-shen-tea.html" aria-label="Explore Dang Shen Tea">
-        <img src="homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea – Middle Jiao Restore" loading="lazy">
+        <img src="homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea – Middle Jiao Restore" loading="lazy" decoding="async">
         <span class="product-slide-title">Dang Shen Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="fibrocare-tea.html" aria-label="Explore Fibrocare Tea">
-        <img src="homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea" loading="lazy">
+        <img src="homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Fibrocare Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="fallosure-kit.html" aria-label="Explore Fallosure Kit">
-        <img src="homepage-fallosure-slide.png" alt="Asoherbs Fallosure Kit" loading="lazy">
+        <img src="homepage-fallosure-slide.png" alt="Asoherbs Fallosure Kit" loading="lazy" decoding="async">
         <span class="product-slide-title">Fallosure Kit</span>
         <span class="product-slide-price">₦167,000</span>
       </a>
 
       <a class="product-slide" href="an-ho-tea.html" aria-label="Explore AN HO Tea">
-        <img src="homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea" loading="lazy">
+        <img src="homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">AN HO Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="brain-cleansing-tea.html" aria-label="Explore Brain Cleansing Tea">
-        <img src="homepage-Brain-cleansing-slide.png" alt="Asoherbs Brain Cleansing Tea" loading="lazy">
+        <img src="homepage-Brain-cleansing-slide.png" alt="Asoherbs Brain Cleansing Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Brain Cleansing Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="cang-zhu-tea.html" aria-label="Explore Cang Zhu Tea">
-        <img src="homepage-cang-zhu-slide.png" alt="Asoherbs Cang Zhu Tea" loading="lazy">
+        <img src="homepage-cang-zhu-slide.png" alt="Asoherbs Cang Zhu Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Cang Zhu Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="dong-quai-tea.html" aria-label="Explore Dong Quai Tea">
-        <img src="homepage-dong-quai-slide.png" alt="Asoherbs Dong Quai Tea" loading="lazy">
+        <img src="homepage-dong-quai-slide.png" alt="Asoherbs Dong Quai Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Dong Quai Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="kidney-care-tea.html" aria-label="Explore Kidney Care Tea">
-        <img src="homepage-kidney-care-slide.png" alt="Asoherbs Kidney Care Tea" loading="lazy">
+        <img src="homepage-kidney-care-slide.png" alt="Asoherbs Kidney Care Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Kidney Care Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="liver-comfort-tea.html" aria-label="Explore Liver Comfort Tea">
-        <img src="homepage-liver-comfort-slide.png" alt="Asoherbs Liver Comfort Tea" loading="lazy">
+        <img src="homepage-liver-comfort-slide.png" alt="Asoherbs Liver Comfort Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Liver Comfort Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="stress-relief-tea.html" aria-label="Explore Stress Relief Tea">
-        <img src="homepage-stress-relief-slide.png" alt="Asoherbs Stress Relief Tea" loading="lazy">
+        <img src="homepage-stress-relief-slide.png" alt="Asoherbs Stress Relief Tea" loading="lazy" decoding="async">
         <span class="product-slide-title">Stress Relief Tea</span>
         <span class="product-slide-price">₦27,000/pack</span>
       </a>
@@ -858,10 +868,11 @@ footer {
   </article>
  </div>
 </section>
-<section class="perks" id="services"><div class="wrap"><div class="sectionhead"><h2>Our Services</h2><p>Product development and complementary wellness services.</p></div>
+<section class="perks" id="services"><div class="wrap"><div class="sectionhead"><h2>Our Services</h2><p>Book a consultation, visit our Wellness Home in Kuje, or explore how we develop our products.</p></div>
  <div class="contentgrid">
+  <article class="infocard"><h3>Herbal Consultation</h3><p>Not sure where to start? Talk through your concerns with the Asoherbs team first.</p><p class="service-price">From ₦5,000</p><p class="service-meta">TCM diagnosis on WhatsApp — ₦5,000<br>Quantum analysis in person in Kuje, Abuja — ₦5,000<br>Available Monday–Friday, 9am–4pm.</p><a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Book on WhatsApp</a></article>
+  <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>Wellness consultations and counselling, health analysis, therapeutic massage, moxibustion, and cupping therapy.</p><p class="service-meta">Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja<br>Open Monday–Friday, 9am–4pm<br>Message us on WhatsApp to book and for service prices.</p><a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%27d%20like%20to%20book%20a%20visit%20to%20the%20Fertility%20%26%20Wellness%20Home." target="_blank" rel="noopener">Book a visit on WhatsApp</a></article>
   <article class="infocard"><h3>Nutraceuticals &amp; Product Development</h3><p>We develop herbal wellness products and food-based solutions with an emphasis on thoughtful formulation, quality and consumer wellbeing.</p></article>
-  <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
  </div></div></section>
 
 <section class="perks"><div class="wrap">
@@ -1025,20 +1036,21 @@ function renderCart() {
 
       if (item.product_id === "fallosure_kit") {
         description = `${item.package_size} kit bundle`;
-      } else if (item.product_id === "fibrocare_tea") {
-        description = `${item.package_size} pouches per package`;
-      } else if (item.product_id === "dang_shen_tea") {
-        description = `${item.package_size} pouches per package`;
       } else {
-        description = "Package";
+        description = `${item.package_size} pack(s) per package`;
       }
 
       return `
         <div class="cartrow">
           <span>
             <strong>${item.name}</strong><br>
-            <small>${description} · Quantity: ${item.quantity}</small><br>
-            <small>Free nationwide delivery</small>
+            <small>${description}</small><br>
+            <small>Free nationwide delivery</small><br>
+            <span class="qty-controls">
+              <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="changeQuantity(${index}, -1)" ${Number(item.quantity) <= 1 ? "disabled" : ""}>−</button>
+              <span class="qty-value" aria-label="Quantity">${item.quantity}</span>
+              <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="changeQuantity(${index}, 1)" ${Number(item.quantity) >= 20 ? "disabled" : ""}>+</button>
+            </span>
           </span>
           <strong>${naira(item.price * item.quantity)}</strong>
           <button class="xbtn" onclick="removeItem(${index})">Remove</button>
@@ -1052,6 +1064,15 @@ function renderCart() {
 
 function removeItem(index) {
   cart.splice(index, 1);
+  saveCart();
+  renderCart();
+}
+
+function changeQuantity(index, delta) {
+  const item = cart[index];
+  if (!item) return;
+  const next = Number(item.quantity || 1) + delta;
+  item.quantity = Math.min(20, Math.max(1, next));
   saveCart();
   renderCart();
 }
