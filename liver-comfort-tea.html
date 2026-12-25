@@ -140,6 +140,26 @@ nav > a:focus-visible::after {
 
 @media(max-width:650px){header{flex-direction:column}nav{justify-content:center;gap:12px}.gallery-main img{height:300px}.panel{padding:18px}}
 @media(prefers-reduced-motion:reduce){.gallery-main img{transition:none}}
+
+/* Sales fixes Phase 1: quick-buy card + sticky mobile buy bar */
+.sf1-quickbuy{background:#fff;border:1px solid #dfe9dc;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 8px 24px rgba(24,51,35,.07);text-align:left}
+.sf1-quickbuy .sf1-price{font-size:28px;font-weight:900;color:#008037;margin:0 0 4px}
+.sf1-quickbuy .sf1-note{margin:0 0 14px;color:#435448;font-size:15px}
+.sf1-quickbuy label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.sf1-quickbuy select{width:100%;border:1px solid #cbd8c8;border-radius:8px;padding:13px;font:inherit;background:#fff;color:#183323;margin-bottom:14px}
+.sf1-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sf1-btn{border:0;border-radius:8px;background:#008037;color:#fff;padding:14px 22px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+.sf1-btn.sf1-outline{background:#fff;color:#008037;border:1px solid #008037}
+.sf1-trust{margin:14px 0 0;font-size:13px;color:#637267}
+.sf1-sticky{display:none}
+@media(max-width:760px){
+  body{padding-bottom:76px}
+  .sf1-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid #dfe9dc;box-shadow:0 -4px 18px rgba(24,51,35,.12);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px}
+  .sf1-sticky .sf1-sticky-info{line-height:1.25}
+  .sf1-sticky .sf1-sticky-name{display:block;font-weight:700;font-size:13px;color:#183323}
+  .sf1-sticky .sf1-sticky-price{display:block;font-weight:900;font-size:18px;color:#008037}
+  .sf1-sticky .sf1-btn{padding:13px 20px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -173,6 +193,7 @@ document.addEventListener("keydown", function(event) {
   <a href="index.html" aria-label="Asoherbs Home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
   <nav aria-label="Main navigation">
     <a href="index.html#home">Home</a>
+    <a href="shop.html">Shop</a>
     <a href="index.html#about">About</a>
     <div class="nav-dropdown" id="productsDropdown">
       <button class="nav-products-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu" onclick="toggleProductsMenu()">Products <span class="dropdown-chevron" aria-hidden="true">▾</span></button>
@@ -207,6 +228,22 @@ document.addEventListener("keydown", function(event) {
       <span class="detail-pill">Net Weight: 150 g</span>
     </div>
   </section>
+
+  <section class="sf1-quickbuy" aria-label="Order Liver Comfort Tea">
+    <p class="sf1-price">₦27,000 <span style="font-size:15px;font-weight:700">per pack</span></p>
+    <p class="sf1-note">3 packs (30 days' supply) — ₦66,999 · Free nationwide delivery · 30 tea bags (150 g) per pack</p>
+    <label for="sf1Package-liver-comfort">Choose your package</label>
+    <select id="sf1Package-liver-comfort">
+      <option value="1">1 pack — ₦27,000</option>
+      <option value="3">3 packs (30 days' supply) — ₦66,999</option>
+    </select>
+    <div class="sf1-actions">
+      <button class="sf1-btn" type="button" onclick="addLiverToCart()">Add to Cart</button>
+      <a class="sf1-btn sf1-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <p class="sf1-trust">Secure payment via Paystack — card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other states 4–7 working days · More bundle sizes below.</p>
+  </section>
+
 
   <section class="gallery" aria-label="Liver Comfort Tea product gallery">
     <div class="gallery-main">
@@ -282,7 +319,7 @@ document.addEventListener("keydown", function(event) {
 <footer>
   <strong>ASOHERBS NUTRACEUTICALS LTD.</strong>
   <p>Bridging Traditional Wisdom and Modern Wellness.</p>
-  <p><a href="index.html">Return to Asoherbs</a> · <a href="https://wa.me/2349067894339">WhatsApp: 09067894339</a></p>
+  <p><a href="index.html">Return to Asoherbs</a> · <a href="https://wa.me/2349067894339">WhatsApp: 0906 789 4339</a></p>
 </footer>
 
 <script>
@@ -432,6 +469,26 @@ function updateCartCount() {
 updateLiverTotal();
 updateCartCount();
 window.addEventListener("storage", updateCartCount);
+</script>
+
+<div class="sf1-sticky" aria-label="Quick order Liver Comfort Tea">
+  <span class="sf1-sticky-info"><span class="sf1-sticky-name">Liver Comfort Tea</span><span class="sf1-sticky-price">₦27,000/pack</span></span>
+  <button class="sf1-btn" type="button" onclick="addLiverToCart()">Add to Cart</button>
+</div>
+<script>
+/* Sales fixes Phase 1: keep quick-buy selector in sync with the package selector below */
+(function() {
+  var quick = document.getElementById("sf1Package-liver-comfort");
+  var main = document.getElementById("liverPackage");
+  if (!quick || !main) return;
+  quick.addEventListener("change", function() {
+    main.value = quick.value;
+    main.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  main.addEventListener("change", function() {
+    if (main.value === "1" || main.value === "3") quick.value = main.value;
+  });
+})();
 </script>
 </body>
 </html>
