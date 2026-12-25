@@ -21,6 +21,26 @@ const DANGSHEN_PRICES = {
   9: 17499900
 };
 
+// Standard tea prices (kobo), shared by the teas below.
+// Keys are the product_id values the tea pages send.
+const TEA_PRICES = {
+  1: 2700000,
+  2: 4699900,
+  3: 6699900,
+  6: 12299900,
+  9: 17499900
+};
+
+const TEA_PRODUCTS = {
+  cang_zhu_tea: "Asoherbs Cang Zhu Tea",
+  liver_comfort_tea: "Asoherbs Liver Comfort Tea",
+  dong_quai_tea: "Asoherbs Dong Quai Tea",
+  kidney_care_tea: "Asoherbs Kidney Care Tea",
+  an_ho_tea: "Asoherbs AN HO Tea",
+  brain_cleansing: "Asoherbs Brain Cleansing Tea",
+  stress_relief_tea: "Asoherbs Stress Relief Tea"
+};
+
 const MENSTRUAL_CUP_PRICE = 500000;
 
 const ALLOWED_ORIGINS = [
@@ -144,6 +164,24 @@ function validateItem(item, index) {
 
     packageLabel = `${packageSize}-pouch package`;
     unitPrice = DANGSHEN_PRICES[packageSize];
+
+  } else if (TEA_PRODUCTS[productId]) {
+    productName = TEA_PRODUCTS[productId];
+    packageSize = Number(item.package_size);
+
+    if (
+      !Number.isInteger(packageSize) ||
+      !TEA_PRICES[packageSize]
+    ) {
+      throw new Error(`Invalid ${productName} package.`);
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+      throw new Error(`Invalid ${productName} quantity.`);
+    }
+
+    packageLabel = `${packageSize}-pouch package`;
+    unitPrice = TEA_PRICES[packageSize];
 
   } else if (productId === "menstrual_cup") {
     productName = "Asoherbs Reusable Menstrual Cup";
