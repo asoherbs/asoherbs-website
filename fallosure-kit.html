@@ -36,6 +36,31 @@ nav>a:hover::after{width:100%}
 footer{background:#123b25;color:#fff;text-align:center;padding:35px 5%}footer p{margin:6px 0;color:#e5f0e5;font-size:14px}
 .overlay{display:none;position:fixed;inset:0;background:#07170dcc;z-index:20;align-items:center;justify-content:center;padding:16px}.modal{background:#fff;border-radius:14px;width:min(100%,560px);max-height:92vh;overflow:auto;padding:clamp(20px,4vw,28px);box-shadow:0 18px 55px #0003}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.panelhead h2{color:var(--green);margin:0;font-size:24px}.xbtn{border:0;border-radius:7px;padding:9px 12px;cursor:pointer;background:#edf2ea;color:var(--ink);font-weight:700}.cartrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e8eee5}.cartrow small{color:var(--muted)}.total{font-size:22px;font-weight:900;margin:18px 0}.empty{color:var(--muted);padding:20px 0}.checkout-note{font-size:12px;color:var(--muted)}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.form-actions .btn{flex:1}.form-error{color:#a32626;font-size:13px;min-height:20px}.required-note{font-size:12px;color:var(--muted)}
 @media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px}nav>a,.nav-products-trigger{font-size:13px}.nav-dropdown{display:block}.products-menu{top:calc(100% + 5px);left:50%;transform:translateX(-50%);min-width:220px;max-height:55vh}.pack-grid{grid-template-columns:1fr}.gallery-main img{max-height:none}.gallery-arrow{width:34px;height:34px}.cartrow{grid-template-columns:1fr auto}.cartrow .xbtn{grid-column:1/-1;justify-self:start}}
+
+/* Sales fixes Phase 1: quick-buy card + sticky mobile buy bar */
+.sf1-quickbuy{background:#fff;border:1px solid #dfe9dc;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 8px 24px rgba(24,51,35,.07);text-align:left}
+.sf1-quickbuy .sf1-price{font-size:28px;font-weight:900;color:#008037;margin:0 0 4px}
+.sf1-quickbuy .sf1-note{margin:0 0 14px;color:#435448;font-size:15px}
+.sf1-quickbuy label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.sf1-quickbuy select{width:100%;border:1px solid #cbd8c8;border-radius:8px;padding:13px;font:inherit;background:#fff;color:#183323;margin-bottom:14px}
+.sf1-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sf1-btn{border:0;border-radius:8px;background:#008037;color:#fff;padding:14px 22px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+.sf1-btn.sf1-outline{background:#fff;color:#008037;border:1px solid #008037}
+.sf1-trust{margin:14px 0 0;font-size:13px;color:#637267}
+.sf1-sticky{display:none}
+@media(max-width:760px){
+  body{padding-bottom:76px}
+  .sf1-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid #dfe9dc;box-shadow:0 -4px 18px rgba(24,51,35,.12);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px}
+  .sf1-sticky .sf1-sticky-info{line-height:1.25}
+  .sf1-sticky .sf1-sticky-name{display:block;font-weight:700;font-size:13px;color:#183323}
+  .sf1-sticky .sf1-sticky-price{display:block;font-weight:900;font-size:18px;color:#008037}
+  .sf1-sticky .sf1-btn{padding:13px 20px;white-space:nowrap}
+}
+
+.sf1-hero-select{max-width:340px;margin:0 auto 16px;text-align:left}
+.sf1-hero-select label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.sf1-hero-select select{width:100%;border:1px solid #cbd8c8;border-radius:8px;padding:13px;font:inherit;background:#fff;color:#183323}
+.sf1-partpay{font-weight:700;color:#183323}
 </style>
 </head>
 <body>
@@ -44,6 +69,7 @@ footer{background:#123b25;color:#fff;text-align:center;padding:35px 5%}footer p{
   <a class="logo" href="index.html" aria-label="Asoherbs home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
   <nav aria-label="Main navigation">
     <a href="index.html#home">Home</a>
+    <a href="shop.html">Shop</a>
     <a href="index.html#about">About</a>
     <div class="nav-dropdown" id="productsDropdown">
       <button class="nav-products-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu" onclick="toggleProductsMenu()">Products <span class="dropdown-chevron" aria-hidden="true">▾</span></button>
@@ -67,20 +93,21 @@ footer{background:#123b25;color:#fff;text-align:center;padding:35px 5%}footer p{
   <button class="cartbtn" type="button" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 <main>
-<section class="hero"><div class="hero-inner"><span class="eyebrow">Asoherbs Signature Programme</span><h1>Fallosure Kit</h1><p>A coordinated, multi-component herbal programme developed to support reproductive and pelvic wellness.</p><div class="hero-price" id="heroPrice">₦167,000</div><p class="delivery">✓ FREE DELIVERY NATIONWIDE</p><div class="hero-actions"><button class="btn" type="button" onclick="addToCartFrom('hero')">Add to Cart</button><a class="btn outline" href="#product-gallery">Explore the Kit</a></div></div></section>
+<section class="hero"><div class="hero-inner"><span class="eyebrow">Asoherbs Signature Programme</span><h1>Fallosure Kit</h1><p>A coordinated, multi-component herbal programme developed to support reproductive and pelvic wellness.</p><div class="hero-price" id="heroPrice">₦167,000</div><p class="delivery">✓ FREE DELIVERY NATIONWIDE</p><p class="sf1-partpay">Or start with ₦83,500 (50%) and complete payment within 30 days. Buying more than one kit? Pay half of the total now and the balance within 45 days. Delivery is made once payment is complete.</p><div class="sf1-hero-select"><label for="sf1Bundle">Select bundle</label><select id="sf1Bundle"><option value="1">1 Kit (30-day programme) — ₦167,000</option><option value="2">2 Kits — ₦327,000</option><option value="3">3 Kits (90-day programme) — ₦467,000</option></select></div><div class="hero-actions"><button class="btn" type="button" onclick="addToCartFrom('hero')">Add to Cart</button><a class="btn outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with us first on WhatsApp</a><a class="btn outline" href="#product-gallery">Explore the Kit</a></div><p style="font-size:13px;color:#637267;margin-top:14px">Secure payment via Paystack — card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other states 4–7 working days</p></div></section>
 <section class="wrap" id="product-gallery"><div class="sectionhead"><h2>Explore the Fallosure Kit</h2><p>View the programme, individual packs and package details.</p></div><div class="gallery-card"><div class="fallosure-carousel" aria-label="Fallosure Kit seven-image carousel"><button class="gallery-arrow gallery-prev" type="button" aria-label="Previous image" onclick="changeFallosureSlide(-1)">&#10094;</button><figure class="gallery-main"><img id="fallosureSlideImage" src="fallosure-gallery-01.png" alt="Fallosure Kit complete programme overview"><figcaption id="fallosureSlideCaption">Fallosure Kit — Complete programme overview</figcaption></figure><button class="gallery-arrow gallery-next" type="button" aria-label="Next image" onclick="changeFallosureSlide(1)">&#10095;</button><div class="gallery-dots" role="group" aria-label="Choose product image"><button type="button" class="gallery-dot active" aria-label="Image 1" aria-current="true" onclick="showFallosureSlide(0)"></button><button type="button" class="gallery-dot" aria-label="Image 2" onclick="showFallosureSlide(1)"></button><button type="button" class="gallery-dot" aria-label="Image 3" onclick="showFallosureSlide(2)"></button><button type="button" class="gallery-dot" aria-label="Image 4" onclick="showFallosureSlide(3)"></button><button type="button" class="gallery-dot" aria-label="Image 5" onclick="showFallosureSlide(4)"></button><button type="button" class="gallery-dot" aria-label="Image 6" onclick="showFallosureSlide(5)"></button><button type="button" class="gallery-dot" aria-label="Image 7" onclick="showFallosureSlide(6)"></button></div></div></div></section>
 <section class="detail-block"><h2>What Is the Fallosure Kit?</h2><p>Asoherbs Fallosure Kit brings together several herbal preparations in a coordinated cycle-based programme intended to support reproductive and pelvic wellness. One kit is designed for a 30-day programme; three kits form the 90-day programme.</p><p>The programme contains four herbal packs and Notoginseng instant tea powder, with accessories for the retention enema component. Follow the product guide supplied with the kit for preparation, dosage and administration.</p></section>
 <section class="detail-block"><h2>The Four Packs</h2><div class="pack-grid"><article class="pack"><h3>Pack 1 — Detox &amp; Cleanse</h3><p>Herbal tea pack scheduled for Cycle Days 1–10.</p></article><article class="pack"><h3>Pack 2 — Flow &amp; Repair</h3><p>Herbal tea pack scheduled for Cycle Days 11–20.</p></article><article class="pack"><h3>Pack 3 — Balance &amp; Restore</h3><p>Herbal tea pack scheduled for Cycle Days 21–30.</p></article><article class="pack"><h3>Pack 4 — Retention Enema Tea</h3><p>For rectal retention enema use during Cycle Days 5–14, according to the supplied product instructions. This pack is not for drinking.</p></article></div></section>
 <section class="detail-block"><h2>Ingredients</h2><p>Fallosure Kit is formulated with over 45 selected traditional Chinese medicinal herbs distributed across the four packs. The ingredient composition is presented on the product packaging and accompanying product information.</p></section>
 <section class="detail-block"><h2>What Is Inside the Box?</h2><ul><li>Four herbal tea pouches, each containing 30 tea bags.</li><li>One container of Notoginseng instant tea powder.</li><li>One enema bag.</li><li>One extension pipe.</li><li>One measuring spoon.</li></ul></section>
-<section class="detail-block order-block" id="order"><h2>Choose Your Fallosure Kit Bundle</h2><p>Select the bundle that suits your programme.</p><div class="bundle-select"><label for="bundle">Select bundle</label><select id="bundle" onchange="updatePrice()"><option value="1">1 Kit — ₦167,000</option><option value="2">2 Kits — ₦327,000</option><option value="3">3 Kits — ₦467,000</option></select></div><div class="price" id="price">₦167,000</div><p class="delivery">✓ FREE DELIVERY NATIONWIDE</p><button class="btn" type="button" onclick="addToCart()">Add to Cart</button><button class="btn gold" type="button" onclick="addToCartAndCheckout()">Buy Now</button></section>
+<section class="detail-block order-block" id="order"><h2>Choose Your Fallosure Kit Bundle</h2><p>Select the bundle that suits your programme.</p><div class="bundle-select"><label for="bundle">Select bundle</label><select id="bundle" onchange="updatePrice()"><option value="1">1 Kit — ₦167,000</option><option value="2">2 Kits — ₦327,000</option><option value="3">3 Kits — ₦467,000</option></select></div><div class="price" id="price">₦167,000</div><p class="delivery">✓ FREE DELIVERY NATIONWIDE</p><p class="sf1-partpay">Part-payment available: start with ₦83,500 (50%) for one kit and complete payment within 30 days; for more than one kit, pay half of the total now and the balance within 45 days. Delivery is made once payment is complete. Secure payment via Paystack — card, transfer or USSD. No pay on delivery.</p><button class="btn" type="button" onclick="addToCart()">Add to Cart</button><button class="btn gold" type="button" onclick="addToCartAndCheckout()">Buy Now</button></section>
 <section class="detail-block"><h2>Cycle-Based Programme Guide</h2><p>Usage begins on the first day of menstruation (Cycle Day 1). Follow the complete instructions supplied with the kit for preparation, dosage and administration.</p><div class="table-scroll"><table class="cycle-table"><thead><tr><th>Cycle days</th><th>Product</th></tr></thead><tbody><tr><td>Days 1–10</td><td>Pack 1 — Detox &amp; Cleanse</td></tr><tr><td>Days 11–20</td><td>Pack 2 — Flow &amp; Repair</td></tr><tr><td>Days 21–30</td><td>Pack 3 — Balance &amp; Restore</td></tr><tr><td>Days 5–14</td><td>Pack 4 — Retention Enema Tea (rectal use only)</td></tr></tbody></table></div><p><strong>Notoginseng powder:</strong> One flat measuring scoop daily, according to the supplied directions.</p><p><strong>Important:</strong> Pack 4 is for rectal use and is not for drinking. Use only as directed in the approved product guide. The exact preparation and administration details should be taken from the instructions supplied with the kit.</p></section>
+<section class="detail-block"><h2>Questions, Answered</h2><h3>How long is the programme?</h3><p>One kit covers a 30-day programme, following your cycle. Three kits form the full 90-day programme.</p><h3>When do I start?</h3><p>On Cycle Day 1, following the guide supplied with your kit.</p><h3>How is it delivered?</h3><p>Free, nationwide. Abuja: 1–3 days. Other states: 4–7 working days, depending on shipping method and time of order.</p><h3>Can I pay in parts?</h3><p>Yes. For one kit, pay ₦83,500 first and the balance within 30 days. If you are buying more than one kit, pay half of the total first and the balance within 45 days maximum. Delivery is made once payment is complete. We do not offer pay on delivery.</p><h3>What if I have questions during the programme?</h3><p>Message us on WhatsApp at 0906 789 4339 — our team is available throughout.</p><p><strong>Please note:</strong> Asoherbs products support general wellness and are not a substitute for medical diagnosis or treatment. Please continue to work with your doctor, and talk to us or a qualified healthcare professional before use if you are pregnant, breastfeeding, taking medication, or under medical supervision. Individual experiences vary.</p></section>
 <section class="wrap" id="reviews"><div class="sectionhead"><h2>Customer Reviews</h2><p>Read and share genuine shopping experiences.</p></div><div class="reviews"><p class="reviewintro">We welcome feedback from customers who have purchased from Asoherbs.</p><div id="reviewList"><p class="empty">Loading published customer reviews…</p></div><form class="reviewform" id="reviewForm"><h3 style="color:var(--green);margin:0 0 8px">Leave a review</h3><label for="reviewName">Your name</label><input id="reviewName" maxlength="60" required placeholder="Your name"><label for="reviewProduct">Product purchased</label><input id="reviewProduct" maxlength="100" required value="Fallosure Kit"><label for="reviewRating">Your rating</label><select id="reviewRating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Very good</option><option value="3">★★★ — Good</option><option value="2">★★ — Fair</option><option value="1">★ — Poor</option></select><div style="position:absolute;left:-9999px" aria-hidden="true"><label for="reviewWebsite">Website</label><input id="reviewWebsite" tabindex="-1" autocomplete="off"></div><label for="reviewText">Your review</label><textarea id="reviewText" rows="4" maxlength="700" required placeholder="Share your shopping experience"></textarea><button class="btn" type="submit">Submit review</button><p class="reviewstatus" id="reviewStatus" aria-live="polite">Reviews are published after moderation by our team.</p></form></div></section>
 <section class="wrap contact"><div class="sectionhead"><h2>Ready to Order?</h2><p>Choose your bundle and add the Fallosure Kit to your cart.</p></div><button class="btn" type="button" onclick="addToCartAndCheckout()">Buy Now</button><p style="margin-top:14px">Need assistance? <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with Asoherbs on WhatsApp</a></p><p>Support: <a href="mailto:support@asoherbs.com">support@asoherbs.com</a> · General enquiries: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p></section>
 </main>
 <footer><h2>ASOHERBS NUTRACEUTICALS LTD.</h2><p><strong>Bridging Traditional Wisdom and Modern Wellness.</strong></p><p>Asoherbs Fertility &amp; Wellness Home — A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</p><p><a href="privacy.html" style="color:#e5f0e5;text-decoration:underline">Privacy Policy</a></p><p>© 2026 Asoherbs Nutraceuticals Ltd. All rights reserved.</p></footer>
 
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="panelhead"><h2 id="cartTitle">Your Shopping Cart</h2><button class="xbtn" type="button" onclick="closeCart()">Close</button></div><div id="cartItems" class="empty">Your cart is empty.</div><div class="total" id="cartTotal">Total: ₦0</div><button class="btn" style="width:100%" type="button" onclick="showCheckout()">Proceed to Checkout</button><p class="checkout-note">Free nationwide delivery. Payment is completed securely through Paystack.</p></div></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="panelhead"><h2 id="cartTitle">Your Shopping Cart</h2><button class="xbtn" type="button" onclick="closeCart()">Close</button></div><div id="cartItems" class="empty">Your cart is empty.</div><div class="total" id="cartTotal">Total: ₦0</div><button class="btn" style="width:100%" type="button" onclick="showCheckout()">Proceed to Checkout</button><p class="checkout-note">Free nationwide delivery (Abuja 1–3 days · other states 4–7 working days). Secure payment via Paystack — card, transfer or USSD. No pay on delivery. Questions? WhatsApp 0906 789 4339.</p></div></div>
 <div class="overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckout()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="panelhead"><h2 id="checkoutTitle">Delivery Details</h2><button class="xbtn" type="button" onclick="closeCheckout()">Close</button></div><p class="required-note">Please complete your details. Fields marked * are required.</p><form id="checkoutForm" class="checkout-form"><label for="customerName">Full name *</label><input id="customerName" name="name" autocomplete="name" maxlength="100" required><label for="customerEmail">Email address *</label><input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="254" required><label for="customerPhone">Phone number *</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required><label for="deliveryAddress">Full delivery address *</label><textarea id="deliveryAddress" name="address" rows="2" maxlength="300" autocomplete="street-address" required placeholder="House number, street and area"></textarea><label for="deliveryCity">City or town *</label><input id="deliveryCity" name="city" maxlength="100" autocomplete="address-level2" required><label for="deliveryState">State *</label><input id="deliveryState" name="state" maxlength="100" autocomplete="address-level1" required><label for="deliveryLandmark">Nearest landmark *</label><input id="deliveryLandmark" name="landmark" maxlength="200" required placeholder="A nearby landmark"><p class="form-error" id="checkoutError" role="alert"></p><div class="form-actions"><button class="btn" id="payButton" type="submit">Continue to Paystack</button><button class="btn outline" type="button" onclick="closeCheckout()">Back to Cart</button></div></form></div></div>
 <script>
 /* Products dropdown: hover on desktop, click/tap toggle, accessible dismissal */
@@ -204,7 +231,7 @@ function addToCart(silent = false) {
     renderCart();
 
     if (!silent) {
-      alert("Fallosure Kit added to your cart.");
+      showAddedBanner("Fallosure Kit");
     }
     return true;
   } catch (error) {
@@ -248,10 +275,60 @@ function closeCart(){document.getElementById('cartOverlay').style.display='none'
 function showCheckout(){if(!cart){alert('Your cart is empty. Please add a Fallosure Kit first.');return;}closeCart();document.getElementById('checkoutOverlay').style.display='flex';document.body.style.overflow='hidden';}
 function closeCheckout(){document.getElementById('checkoutOverlay').style.display='none';document.body.style.overflow='';}
 document.getElementById('checkoutForm').addEventListener('submit',async event=>{event.preventDefault();if(!cart){document.getElementById('checkoutError').textContent='Your cart is empty. Please add a Fallosure Kit first.';return;}const button=document.getElementById('payButton');const error=document.getElementById('checkoutError');error.textContent='';button.disabled=true;button.textContent='Connecting to Paystack…';const data={product_id:cart.product_id,quantity:cart.quantity,name:document.getElementById('customerName').value.trim(),email:document.getElementById('customerEmail').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('deliveryAddress').value.trim(),city:document.getElementById('deliveryCity').value.trim(),state:document.getElementById('deliveryState').value.trim(),landmark:document.getElementById('deliveryLandmark').value.trim()};try{const response=await fetch('/api/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok||!result.authorization_url)throw new Error(result.error||'Unable to initialize payment. Please try again.');window.location.href=result.authorization_url;}catch(err){error.textContent=err.message||'Unable to continue to payment. Please try again.';button.disabled=false;button.textContent='Continue to Paystack';}});
-async function loadPublishedReviews(){const list=document.getElementById('reviewList');try{const response=await fetch('/api/reviews',{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error();list.innerHTML=(data.reviews||[]).length?data.reviews.map(item=>`<article class="reviewitem"><strong>${escapeHtml(item.customer_name)} · ${escapeHtml(item.product_name)}</strong><span class="stars">${'★'.repeat(item.rating)}${'☆'.repeat(5-item.rating)}</span><p>${escapeHtml(item.review_text)}</p></article>`).join(''):'<p class="empty">No published reviews yet.</p>';}catch{list.textContent='Reviews are temporarily unavailable.';}}
+async function loadPublishedReviews(){const list=document.getElementById('reviewList');try{const response=await fetch('/api/reviews',{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error();list.innerHTML=(data.reviews||[]).length?data.reviews.map(item=>`<article class="reviewitem"><strong>${escapeHtml(item.customer_name)} · ${escapeHtml(item.product_name)}</strong><span class="stars">${'★'.repeat(item.rating)}${'☆'.repeat(5-item.rating)}</span><p>${escapeHtml(item.review_text)}</p></article>`).join(''):'<p class="empty">We are collecting verified reviews from Asoherbs customers. Bought from us before? We would love to hear how you got on — message us on WhatsApp at 0906 789 4339.</p>';}catch{list.textContent='Reviews are temporarily unavailable.';}}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 document.getElementById('reviewForm').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;const status=document.getElementById('reviewStatus');status.textContent='Submitting…';try{const response=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('reviewName').value,product:document.getElementById('reviewProduct').value,rating:document.getElementById('reviewRating').value,review:document.getElementById('reviewText').value,website:document.getElementById('reviewWebsite').value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to submit review.');status.textContent=data.message;form.reset();document.getElementById('reviewProduct').value='Fallosure Kit';}catch(err){status.textContent=err.message;}});
 loadPublishedReviews();updatePrice();
+</script>
+
+<div class="sf1-sticky" aria-label="Quick order Fallosure Kit">
+  <span class="sf1-sticky-info"><span class="sf1-sticky-name">Fallosure Kit</span><span class="sf1-sticky-price" id="sf1StickyPrice">₦167,000</span></span>
+  <button class="sf1-btn" type="button" onclick="addToCart()">Add to Cart</button>
+</div>
+<script>
+/* Sales fixes Phase 1: sync hero bundle selector, order selector and sticky price */
+(function() {
+  var hero = document.getElementById("sf1Bundle");
+  var main = document.getElementById("bundle");
+  var stickyPrice = document.getElementById("sf1StickyPrice");
+  if (!hero || !main) return;
+  function syncSticky() {
+    var price = document.getElementById("heroPrice");
+    if (stickyPrice && price) stickyPrice.textContent = price.textContent;
+  }
+  hero.addEventListener("change", function() {
+    main.value = hero.value;
+    if (typeof updatePrice === "function") updatePrice();
+    syncSticky();
+  });
+  main.addEventListener("change", function() {
+    hero.value = main.value;
+    syncSticky();
+  });
+})();
+</script>
+<style>
+/* Added-to-cart banner (replaces blocking alert) */
+#aso-added-banner{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);z-index:60;display:flex;align-items:center;gap:14px;background:#123b25;color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(7,23,13,.35);font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:calc(100% - 24px)}
+#aso-added-banner.aso-show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#aso-added-banner .aso-added-view{background:#fff;color:#123b25;border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+#aso-added-banner .aso-added-close{background:none;border:0;color:#cfe3d2;font-size:16px;cursor:pointer;padding:4px 2px;line-height:1}
+@media(max-width:760px){#aso-added-banner{bottom:88px;width:calc(100% - 24px);justify-content:space-between}}
+</style>
+<div id="aso-added-banner" role="status" aria-live="polite"><span id="aso-added-text"></span><button type="button" class="aso-added-view" onclick="hideAddedBanner();openCart()">View cart</button><button type="button" class="aso-added-close" aria-label="Dismiss" onclick="hideAddedBanner()">✕</button></div>
+<script>
+var asoAddedTimer = null;
+function showAddedBanner(productName) {
+  var banner = document.getElementById("aso-added-banner");
+  document.getElementById("aso-added-text").textContent = "✓ " + productName + " added to cart";
+  banner.classList.add("aso-show");
+  clearTimeout(asoAddedTimer);
+  asoAddedTimer = setTimeout(hideAddedBanner, 6000);
+}
+function hideAddedBanner() {
+  document.getElementById("aso-added-banner").classList.remove("aso-show");
+  clearTimeout(asoAddedTimer);
+}
 </script>
 </body>
 </html>

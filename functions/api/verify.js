@@ -17,7 +17,7 @@ const FALLOSURE_PRICES = {
 
 const FIBROCARE_PRICES = {
   1: 2700000,
-  2: 4899900,
+  2: 4699900,
   3: 6699900,
   6: 12299900,
   9: 17499900
@@ -25,10 +25,30 @@ const FIBROCARE_PRICES = {
 
 const DANGSHEN_PRICES = {
   1: 2700000,
-  2: 4899900,
+  2: 4699900,
   3: 6699900,
   6: 12299900,
   9: 17499900
+};
+
+// Standard tea prices (kobo), shared by the teas below.
+// Keys are the product_id values the tea pages send.
+const TEA_PRICES = {
+  1: 2700000,
+  2: 4699900,
+  3: 6699900,
+  6: 12299900,
+  9: 17499900
+};
+
+const TEA_PRODUCTS = {
+  cang_zhu_tea: "Asoherbs Cang Zhu Tea",
+  liver_comfort_tea: "Asoherbs Liver Comfort Tea",
+  dong_quai_tea: "Asoherbs Dong Quai Tea",
+  kidney_care_tea: "Asoherbs Kidney Care Tea",
+  an_ho_tea: "Asoherbs AN HO Tea",
+  brain_cleansing: "Asoherbs Brain Cleansing Tea",
+  stress_relief_tea: "Asoherbs Stress Relief Tea"
 };
 
 const MENSTRUAL_CUP_PRICE = 500000;
@@ -118,6 +138,9 @@ function validateStoredItem(item) {
 
   } else if (productId === "dang_shen_tea") {
     expectedPrice = DANGSHEN_PRICES[packageSize];
+
+  } else if (TEA_PRODUCTS[productId]) {
+    expectedPrice = TEA_PRICES[packageSize];
 
   } else if (productId === "menstrual_cup") {
     expectedPrice = MENSTRUAL_CUP_PRICE;

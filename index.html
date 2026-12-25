@@ -684,6 +684,24 @@ footer {
   }
 }
 
+
+/* Sales fixes Phase 1: hero prices, trust bar, priced product slides */
+.hero{padding-top:52px;padding-bottom:44px}
+.hero-prices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px auto 4px}
+.hero-price-chip{background:#fff;border:1px solid #dfe9dc;border-radius:14px;padding:14px 20px;min-width:240px;box-shadow:0 6px 18px rgba(24,51,35,.06)}
+.hero-price-chip strong{display:block;color:#008037;font-size:20px;line-height:1.3}
+.hero-price-chip span{font-size:13px;color:#435448}
+.trust-bar{background:#123b25;color:#e5f0e5;text-align:center;padding:14px 5%;font-size:14px;line-height:1.7}
+.trust-bar strong{color:#fff}
+.product-slide-title{bottom:56px}
+.product-slide-price{position:absolute;z-index:1;bottom:20px;left:23px;right:23px;color:#F6BC00;font-size:19px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+@media(max-width:760px){
+  .hero{padding:34px 6% 30px}
+  .hero h1{font-size:clamp(28px,8vw,36px);margin-top:12px}
+  .hero p{font-size:15px}
+  .hero-price-chip{min-width:0;flex:1 1 100%;padding:11px 16px}
+  .hero .btn{min-width:0;flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -692,6 +710,7 @@ footer {
   <a class="logo" href="#home" aria-label="Asoherbs Nutraceuticals Ltd. home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
   <nav aria-label="Main navigation">
     <a href="#home">Home</a>
+    <a href="shop.html">Shop</a>
     <a href="#about">About</a>
     <div class="nav-dropdown" id="productsDropdown">
       <button class="nav-products-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu" onclick="toggleProductsMenu()">Products <span class="dropdown-chevron" aria-hidden="true">▾</span></button>
@@ -715,12 +734,24 @@ footer {
   <button class="cartbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 <main>
+<section class="hero" id="home"><div class="hero-inner">
+  <div class="eyebrow"><strong>Asoherbs Nutraceuticals Ltd. · Abuja, Nigeria</strong></div>
+  <h1>Herbal wellness, formulated with care — delivered free, anywhere in Nigeria.</h1>
+  <p>From our signature Fallosure Kit programme to everyday herbal teas, Asoherbs bridges traditional herbal wisdom and modern wellness. Order online in minutes, or chat with us on WhatsApp first.</p>
+  <div class="hero-prices">
+    <div class="hero-price-chip"><strong>Fallosure Kit — ₦167,000</strong><span>Or start with ₦83,500 and complete payment within 30 days</span></div>
+    <div class="hero-price-chip"><strong>Herbal teas — from ₦27,000/pack</strong><span>3 packs (30 days' supply) ₦66,999</span></div>
+  </div>
+  <div class="hero-cta"><a class="btn" href="shop.html">Shop all products</a></div><p class="hero-note">Questions first? <a href="https://wa.me/2349067894339" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Chat with us on WhatsApp</a></p>
+</div></section>
+<div class="trust-bar"><strong>Free nationwide delivery</strong> (Abuja 1–3 days · other states 4–7 working days) · <strong>Secure payment via Paystack</strong> — card, transfer or USSD · <strong>No pay on delivery</strong> · Real support on WhatsApp: <a href="https://wa.me/2349067894339" target="_blank" rel="noopener" style="color:#fff;font-weight:700">0906 789 4339</a></div>
+
 <section class="wrap product-showcase" id="shop">
 
   <div class="sectionhead">
     <div class="eyebrow">Explore Asoherbs</div>
     <h2>Our Featured Products</h2>
-    <p>Discover our carefully developed herbal wellness products.</p>
+    <p>Discover our carefully developed herbal wellness products — Fallosure Kit ₦167,000, herbal teas from ₦27,000/pack, free delivery nationwide.</p>
   </div>
 
   <div class="product-carousel-wrap">
@@ -738,51 +769,61 @@ footer {
       <a class="product-slide" href="dang-shen-tea.html" aria-label="Explore Dang Shen Tea">
         <img src="homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea – Middle Jiao Restore" loading="lazy">
         <span class="product-slide-title">Dang Shen Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="fibrocare-tea.html" aria-label="Explore Fibrocare Tea">
         <img src="homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea" loading="lazy">
         <span class="product-slide-title">Fibrocare Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="fallosure-kit.html" aria-label="Explore Fallosure Kit">
         <img src="homepage-fallosure-slide.png" alt="Asoherbs Fallosure Kit" loading="lazy">
         <span class="product-slide-title">Fallosure Kit</span>
+        <span class="product-slide-price">₦167,000</span>
       </a>
 
       <a class="product-slide" href="an-ho-tea.html" aria-label="Explore AN HO Tea">
         <img src="homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea" loading="lazy">
         <span class="product-slide-title">AN HO Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="brain-cleansing-tea.html" aria-label="Explore Brain Cleansing Tea">
         <img src="homepage-Brain-cleansing-slide.png" alt="Asoherbs Brain Cleansing Tea" loading="lazy">
         <span class="product-slide-title">Brain Cleansing Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="cang-zhu-tea.html" aria-label="Explore Cang Zhu Tea">
         <img src="homepage-cang-zhu-slide.png" alt="Asoherbs Cang Zhu Tea" loading="lazy">
         <span class="product-slide-title">Cang Zhu Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="dong-quai-tea.html" aria-label="Explore Dong Quai Tea">
         <img src="homepage-dong-quai-slide.png" alt="Asoherbs Dong Quai Tea" loading="lazy">
         <span class="product-slide-title">Dong Quai Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="kidney-care-tea.html" aria-label="Explore Kidney Care Tea">
         <img src="homepage-kidney-care-slide.png" alt="Asoherbs Kidney Care Tea" loading="lazy">
         <span class="product-slide-title">Kidney Care Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="liver-comfort-tea.html" aria-label="Explore Liver Comfort Tea">
         <img src="homepage-liver-comfort-slide.png" alt="Asoherbs Liver Comfort Tea" loading="lazy">
         <span class="product-slide-title">Liver Comfort Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
       <a class="product-slide" href="stress-relief-tea.html" aria-label="Explore Stress Relief Tea">
         <img src="homepage-stress-relief-slide.png" alt="Asoherbs Stress Relief Tea" loading="lazy">
         <span class="product-slide-title">Stress Relief Tea</span>
+        <span class="product-slide-price">₦27,000/pack</span>
       </a>
 
     </div>
@@ -798,6 +839,7 @@ footer {
   </div>
 
 </section>
+<div class="wrap" style="text-align:center;padding-top:0"><a class="btn" href="shop.html">Shop all products</a></div>
 <section class="wrap" id="about">
  <div class="sectionhead"><h2>About Asoherbs Nutraceuticals Ltd.</h2><p>Bridging traditional wisdom and modern wellness.</p></div>
  <div class="contentgrid">
@@ -811,6 +853,7 @@ footer {
    <p><strong>Founder &amp; Chief Executive Officer, Asoherbs Nutraceuticals Ltd.</strong></p>
    <p>Oluwabukola Davies is a natural health practitioner with a strong interest in herbal medicine, nutraceutical development and holistic wellness. She has undertaken professional training in natural health and brings a multidisciplinary perspective to her work in herbal wellness and product development.</p>
    <p>She is a Professional Member of the National Institute of Food Science and Technology (NIFST) and a Licensed Food Professional under the Nigerian Council of Food Science and Technology (NiCFoST).</p>
+   <p>She is also a member of the Association of Integrative Medicine Practitioners, Abuja, Nigeria, practising in Integrative Herbal Medicine (Reg. No. AIMP/NG/546).</p>
    <p>She also heads Asoherbs Fertility &amp; Wellness Home, the wellness service centre operated by Asoherbs Nutraceuticals Ltd.</p>
   </article>
  </div>
@@ -820,13 +863,7 @@ footer {
   <article class="infocard"><h3>Nutraceuticals &amp; Product Development</h3><p>We develop herbal wellness products and food-based solutions with an emphasis on thoughtful formulation, quality and consumer wellbeing.</p></article>
   <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>The centre offers wellness consultations and counselling, health analysis and complementary services, including therapeutic massage, moxibustion and cupping therapy.</p></article>
  </div></div></section>
-  <section class="hero" id="home"><div class="hero-inner">
-  <div class="eyebrow"><strong>Bridging Traditional Wisdom and Modern Wellness</strong></div>
-  <h1>Diagnosed of hydrosalpinx? Discover the Asoherbs Fallosure Kit</h1>
-  <p>A structured 90-day, five-component herbal wellness programme, thoughtfully presented in three 30-day kits. Explore the programme, choose your bundle and order directly from Asoherbs Nutraceuticals Ltd.</p>
-  <div class="hero-cta"><a class="btn" href="#shop">Explore Fallosure Kit</a><a class="btn outline" href="#about">Discover Asoherbs</a></div>
-  <p class="hero-note"><strong>FREE DELIVERY NATIONWIDE</strong></p>
-</div></section>
+
 <section class="perks"><div class="wrap">
   <div class="sectionhead"><h2>Shopping with Asoherbs</h2><p>A straightforward way to explore and order our products.</p></div>
   <div class="perkgrid"><div class="perk"><h3>Convenient Ordering</h3><p>Select your product and add it to your shopping cart.</p></div><div class="perk"><h3>Free Nationwide Delivery</h3><p>Free delivery nationwide.</p></div><div class="perk"><h3>Customer Support</h3><p><a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br><a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p></div></div>
@@ -847,12 +884,13 @@ footer {
   </div>
 </section>
 <section class="wrap contact" id="contact"><div class="sectionhead"><h2>Need Assistance?</h2><p>Our team is available for product and order enquiries.</p></div>
-  <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with Asoherbs on WhatsApp</a><p style="margin-top:14px">Support: <a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br>General enquiries: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p><p>Phone/WhatsApp: 09067894339</p><p>Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja, Nigeria.</p>
+  <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with Asoherbs on WhatsApp</a><p style="margin-top:14px">Support: <a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br>General enquiries: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p><p>WhatsApp: <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">0906 789 4339</a></p><p>Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja, Nigeria.</p>
 </section>
 </main>
 <footer><h2>ASOHERBS NUTRACEUTICALS LTD.</h2><p><strong>Bridging Traditional Wisdom and Modern Wellness.</strong></p><p>Asoherbs Fertility &amp; Wellness Home — A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</p><p><a href="/privacy" style="color:#e5f0e5;text-decoration:underline">Privacy Policy</a> &nbsp;|&nbsp; <a href="/privacy#data-deletion" style="color:#e5f0e5;text-decoration:underline">Data Deletion</a></p><p>© 2026 Asoherbs Nutraceuticals Ltd. All rights reserved.</p></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="panel">
   <div class="panelhead"><h2>Your Shopping Cart</h2><button class="xbtn" onclick="closeCart()">Close</button></div>
+  <p class="checkout-note" style="font-size:13px">Free nationwide delivery (Abuja 1–3 days · other states 4–7 working days) · Secure payment via Paystack — card, transfer or USSD · No pay on delivery · Questions? WhatsApp 0906 789 4339</p>
   <div id="cartItems" class="empty">Your cart is empty.</div><div class="total" id="cartTotal">Total: ₦0</div>
 <button class="btn" id="checkoutStartBtn" style="width:100%" onclick="beginCheckout()">Proceed to checkout</button>
 
@@ -1154,7 +1192,7 @@ async function verifyPaymentCallback(){
   }
 }
 
-async function loadPublishedReviews(){const list=document.getElementById("reviewList");try{const r=await fetch("/api/reviews",{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error();list.innerHTML=(d.reviews||[]).length?d.reviews.map(x=>`<article class="reviewitem"><strong>${escapeHtml(x.customer_name)} · ${escapeHtml(x.product_name)}</strong><span class="stars">${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</span><p>${escapeHtml(x.review_text)}</p></article>`).join(""):'<p class="empty">No published reviews yet.</p>';}catch{list.textContent="Reviews are temporarily unavailable.";}}
+async function loadPublishedReviews(){const list=document.getElementById("reviewList");try{const r=await fetch("/api/reviews",{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error();list.innerHTML=(d.reviews||[]).length?d.reviews.map(x=>`<article class="reviewitem"><strong>${escapeHtml(x.customer_name)} · ${escapeHtml(x.product_name)}</strong><span class="stars">${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</span><p>${escapeHtml(x.review_text)}</p></article>`).join(""):'<p class="empty">We are collecting verified reviews from Asoherbs customers. Bought from us before? We would love to hear how you got on — message us on WhatsApp at 0906 789 4339.</p>';}catch{list.textContent="Reviews are temporarily unavailable.";}}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("reviewForm").addEventListener("submit",async e=>{e.preventDefault();const status=document.getElementById("reviewStatus");status.textContent="Submitting…";try{const response=await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("reviewName").value,product:document.getElementById("reviewProduct").value,rating:document.getElementById("reviewRating").value,review:document.getElementById("reviewText").value,website:document.getElementById("reviewWebsite").value})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit review.");status.textContent=data.message;e.target.reset();}catch(error){status.textContent=error.message;}});
 loadPublishedReviews();
