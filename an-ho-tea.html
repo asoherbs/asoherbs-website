@@ -888,10 +888,7 @@ function addAnhoToCart(silent = false) {
     updateCartCount();
 
     if (!silent) {
-      alert(
-        selection.quantity +
-        " package(s) of AN HO Tea added to your cart."
-      );
+      showAddedBanner("AN HO Tea");
     }
 
     return true;
@@ -985,6 +982,29 @@ window.addEventListener("storage", updateCartCount);
     if (main.value === "1" || main.value === "3") quick.value = main.value;
   });
 })();
+</script>
+<style>
+/* Added-to-cart banner (replaces blocking alert) */
+#aso-added-banner{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);z-index:60;display:flex;align-items:center;gap:14px;background:#123b25;color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(7,23,13,.35);font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:calc(100% - 24px)}
+#aso-added-banner.aso-show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#aso-added-banner .aso-added-view{background:#fff;color:#123b25;border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+#aso-added-banner .aso-added-close{background:none;border:0;color:#cfe3d2;font-size:16px;cursor:pointer;padding:4px 2px;line-height:1}
+@media(max-width:760px){#aso-added-banner{bottom:88px;width:calc(100% - 24px);justify-content:space-between}}
+</style>
+<div id="aso-added-banner" role="status" aria-live="polite"><span id="aso-added-text"></span><a class="aso-added-view" href="index.html?cart=open">View cart</a><button type="button" class="aso-added-close" aria-label="Dismiss" onclick="hideAddedBanner()">✕</button></div>
+<script>
+var asoAddedTimer = null;
+function showAddedBanner(productName) {
+  var banner = document.getElementById("aso-added-banner");
+  document.getElementById("aso-added-text").textContent = "✓ " + productName + " added to cart";
+  banner.classList.add("aso-show");
+  clearTimeout(asoAddedTimer);
+  asoAddedTimer = setTimeout(hideAddedBanner, 6000);
+}
+function hideAddedBanner() {
+  document.getElementById("aso-added-banner").classList.remove("aso-show");
+  clearTimeout(asoAddedTimer);
+}
 </script>
 </body>
 </html>
