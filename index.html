@@ -712,7 +712,91 @@ section[id]{scroll-margin-top:150px}
 .qty-btn:disabled{opacity:.4;cursor:default}
 .qty-value{min-width:24px;text-align:center;font-weight:900}
 @media(max-width:700px){section[id]{scroll-margin-top:190px}.cartrow{flex-wrap:wrap}}
+/* FAQ accordion */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid #e5ebdf;border-left:4px solid var(--gold);border-radius:12px;padding:0 20px}
+.faq-item summary{cursor:pointer;font-weight:800;color:var(--green);padding:16px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:22px;line-height:1;color:var(--gold);font-weight:900;flex:0 0 auto}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.faq-item p{margin:0 4px 18px;color:var(--ink)}
+.faq-item a{color:var(--green);font-weight:700}
+.faq-more{text-align:center;margin:24px 0 0;color:var(--muted)}
+.faq-more a{color:var(--green);font-weight:700}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much are your products?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Fallosure Kit (30-day programme) is ₦167,000, and part-payment is available. All our herbal teas — Fibrocare, Dang Shen, Cang Zhu, Liver Comfort, Dong Quai, Kidney Care, AN HO, Brain Cleansing and Stress Relief — are ₦27,000 for 1 pack, ₦46,999 for 2 packs, and ₦66,999 for 3 packs (30 days’ supply). See everything in our shop at www.asoherbs.com/shop.html."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose your product in our shop at www.asoherbs.com/shop.html, tap Add to cart, then Checkout, and pay securely by card, transfer or USSD. Please note we don’t offer pay on delivery — payment confirms your order so we can dispatch it. If you’d rather be guided, message us on WhatsApp at 0906 789 4339 and we’ll do it together."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does delivery take, and what does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Delivery is free anywhere in Nigeria. Abuja orders arrive in 1–3 days; other states take 4–7 working days. We dispatch once payment is confirmed and keep you updated on WhatsApp until your order arrives."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I pay in parts for the Fallosure Kit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. For one kit (₦167,000), pay ₦83,500 to start and the balance of ₦83,500 within 30 days. For more than one kit, pay half of the total first and the balance within 45 days. Your kit is reserved in your name and delivered with free delivery as soon as payment is complete. Message us on WhatsApp at 0906 789 4339 to arrange it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it work for me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That’s a fair question, and we want to answer honestly: every body is different, so we can’t promise a specific result or timeline for anyone. What we can do is understand your situation first, so you’re not spending money on the wrong thing. A consultation (₦5,000) lets us tell you plainly whether our programme fits your case and what to expect. Our products are not meant for emergencies, so please consult us now and let us understand your case properly. You are in experienced hands: if hospital care or additional medical checkups are needed, we will refer you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do consultations work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can choose either consultation, Monday–Friday, 9am–4pm. If you already know your condition, a TCM diagnosis on WhatsApp (₦5,000) is enough: we discuss your history and symptoms and recommend the right programme for you. If you don’t know what is wrong, or you have been to hospital without improvement, book a Quantum analysis in person in Kuje (₦5,000) as well — in that case, you will do both the TCM diagnosis and Quantum analysis, each ₦5,000. To book, message us on WhatsApp at 0906 789 4339, tell us a little about your situation, and choose a day and time that suits you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the Fertility & Wellness Home, and when is it open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Our Fertility & Wellness Home is at Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja, open Monday–Friday, 9am–4pm. Please book ahead by messaging us on WhatsApp at 0906 789 4339 so we can prepare for your visit and share service details."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I contact you?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The fastest way is WhatsApp on 0906 789 4339 — we reply personally Monday–Friday, 9am–4pm. You can also browse and order anytime in our shop at www.asoherbs.com/shop.html, with free delivery nationwide."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="topline">FREE DELIVERY NATIONWIDE</div>
@@ -739,6 +823,7 @@ section[id]{scroll-margin-top:150px}
     </div>
     <a href="#services">Services</a>
     <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="cartbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
@@ -870,7 +955,7 @@ section[id]{scroll-margin-top:150px}
 </section>
 <section class="perks" id="services"><div class="wrap"><div class="sectionhead"><h2>Our Services</h2><p>Book a consultation, visit our Wellness Home in Kuje, or explore how we develop our products.</p></div>
  <div class="contentgrid">
-  <article class="infocard"><h3>Herbal Consultation</h3><p>Not sure where to start? Talk through your concerns with the Asoherbs team first.</p><p class="service-price">From ₦5,000</p><p class="service-meta">TCM diagnosis on WhatsApp — ₦5,000<br>Quantum analysis in person in Kuje, Abuja — ₦5,000<br>Available Monday–Friday, 9am–4pm.</p><a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Book on WhatsApp</a></article>
+  <article class="infocard"><h3>Herbal Consultation</h3><p>Not sure where to start? Talk through your concerns with the Asoherbs team first.</p><p>If you already know your condition, a TCM diagnosis on WhatsApp is enough. If you don’t know what is wrong, or you have been to hospital without improvement, you will do both TCM diagnosis and Quantum analysis in person in Kuje.</p><p class="service-price">From ₦5,000</p><p class="service-meta">TCM diagnosis on WhatsApp — ₦5,000<br>Quantum analysis in person in Kuje, Abuja — ₦5,000<br>Available Monday–Friday, 9am–4pm.</p><a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Book on WhatsApp</a></article>
   <article class="infocard"><h3>Asoherbs Fertility &amp; Wellness Home</h3><p><strong>A Wellness Service Centre of Asoherbs Nutraceuticals Ltd.</strong></p><p>Wellness consultations and counselling, health analysis, therapeutic massage, moxibustion, and cupping therapy.</p><p class="service-meta">Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja<br>Open Monday–Friday, 9am–4pm<br>Message us on WhatsApp to book and for service prices.</p><a class="btn" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%27d%20like%20to%20book%20a%20visit%20to%20the%20Fertility%20%26%20Wellness%20Home." target="_blank" rel="noopener">Book a visit on WhatsApp</a></article>
   <article class="infocard"><h3>Nutraceuticals &amp; Product Development</h3><p>We develop herbal wellness products and food-based solutions with an emphasis on thoughtful formulation, quality and consumer wellbeing.</p></article>
  </div></div></section>
@@ -893,6 +978,19 @@ section[id]{scroll-margin-top:150px}
       <p class="reviewstatus" id="reviewStatus" aria-live="polite">Reviews are published after moderation by our team.</p>
     </form>
   </div>
+</section>
+<section class="wrap" id="faq"><div class="sectionhead"><h2>Frequently Asked Questions</h2><p>Prices, ordering, delivery, part-payment and consultations — answered.</p></div>
+ <div class="faq-list">
+  <details class="faq-item"><summary>How much are your products?</summary><p>The <strong>Fallosure Kit</strong> (30-day programme) is <strong>₦167,000</strong>, and part-payment is available. All our herbal teas — Fibrocare, Dang Shen, Cang Zhu, Liver Comfort, Dong Quai, Kidney Care, AN HO, Brain Cleansing and Stress Relief — are <strong>₦27,000</strong> for 1 pack, <strong>₦46,999</strong> for 2 packs, and <strong>₦66,999</strong> for 3 packs (30 days’ supply). See everything in our <a href="shop.html">shop</a>.</p></details>
+  <details class="faq-item"><summary>How do I order?</summary><p>Choose your product in our <a href="shop.html">shop</a>, tap <strong>Add to cart</strong>, then <strong>Checkout</strong>, and pay securely by card, transfer or USSD. Please note we don’t offer pay on delivery — payment confirms your order so we can dispatch it. If you’d rather be guided, message us on <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp</a> and we’ll do it together.</p></details>
+  <details class="faq-item"><summary>How long does delivery take, and what does it cost?</summary><p>Delivery is <strong>free anywhere in Nigeria</strong>. Abuja orders arrive in <strong>1–3 days</strong>; other states take <strong>4–7 working days</strong>. We dispatch once payment is confirmed and keep you updated on WhatsApp until your order arrives.</p></details>
+  <details class="faq-item"><summary>Can I pay in parts for the Fallosure Kit?</summary><p>Yes. For one kit (₦167,000), pay <strong>₦83,500</strong> to start and the balance of ₦83,500 within <strong>30 days</strong>. For more than one kit, pay half of the total first and the balance within <strong>45 days</strong>. Your kit is reserved in your name and delivered with free delivery as soon as payment is complete. Message us on <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp</a> to arrange it.</p></details>
+  <details class="faq-item"><summary>Will it work for me?</summary><p>That’s a fair question, and we want to answer honestly: every body is different, so we can’t promise a specific result or timeline for anyone. What we can do is understand your situation first, so you’re not spending money on the wrong thing. A consultation (₦5,000) lets us tell you plainly whether our programme fits your case and what to expect. Our products are not meant for emergencies, so please consult us now and let us understand your case properly. You are in experienced hands: if hospital care or additional medical checkups are needed, we will refer you.</p></details>
+  <details class="faq-item"><summary>How do consultations work?</summary><p>You can choose either consultation, <strong>Monday–Friday, 9am–4pm</strong>. If you already know your condition, a <strong>TCM diagnosis on WhatsApp (₦5,000)</strong> is enough: we discuss your history and symptoms and recommend the right programme for you. If you don’t know what is wrong, or you have been to hospital without improvement, book a <strong>Quantum analysis in person in Kuje (₦5,000)</strong> as well — in that case, you will do both the TCM diagnosis and Quantum analysis, each ₦5,000. To book, message us on <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp</a>, tell us a little about your situation, and choose a day and time that suits you.</p></details>
+  <details class="faq-item"><summary>Where is the Fertility &amp; Wellness Home, and when is it open?</summary><p>Our Fertility &amp; Wellness Home is at <strong>Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja</strong>, open <strong>Monday–Friday, 9am–4pm</strong>. Please book ahead by messaging us on <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp</a> so we can prepare for your visit and share service details.</p></details>
+  <details class="faq-item"><summary>How do I contact you?</summary><p>The fastest way is <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp on 0906 789 4339</a> — we reply personally <strong>Monday–Friday, 9am–4pm</strong>. You can also browse and order anytime in our <a href="shop.html">shop</a>, with free delivery nationwide.</p></details>
+ </div>
+ <p class="faq-more">Still have a question? <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with us on WhatsApp: 0906 789 4339</a> (Monday–Friday, 9am–4pm).</p>
 </section>
 <section class="wrap contact" id="contact"><div class="sectionhead"><h2>Need Assistance?</h2><p>Our team is available for product and order enquiries.</p></div>
   <a class="btn" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat with Asoherbs on WhatsApp</a><p style="margin-top:14px">Support: <a href="mailto:support@asoherbs.com">support@asoherbs.com</a><br>General enquiries: <a href="mailto:info@asoherbs.com">info@asoherbs.com</a></p><p>WhatsApp: <a href="https://wa.me/2349067894339" target="_blank" rel="noopener">0906 789 4339</a></p><p>Suite 45/46, H.M. Plaza, Kuchiyako, Kuje, FCT, Abuja, Nigeria.</p>
