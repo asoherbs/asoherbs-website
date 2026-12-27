@@ -7,7 +7,12 @@ const MAX_PER_VISITOR_PER_DAY = 3;
 const MAX_PENDING = 100;
 
 async function setup(db) {
-  await db.prepare(`CREATE TABLE IF NOT EXISTS customer_reviews(id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT NOT NULL, product_name TEXT NOT NULL, rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), review_text TEXT NOT NULL, photo_url TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, moderated_at TEXT, moderated_by TEXT, ip_hash TEXT)`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS customer_reviews(id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT NOT NULL, product_name TEXT NOT NULL, rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), review_text TEXT NOT NULL, photo_url TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, moderated_at TEXT, moderated_by TEXT, ip_hash TEXT, admin_reply TEXT, admin_reply_at TEXT)`).run();
+  // Idempotent migration for databases created before admin replies existed.
+  const cols = await db.prepare("PRAGMA table_info(customer_reviews)").all();
+  const names = new Set((cols.results || []).map(c => c.name));
+  if (!names.has("admin_reply")) await db.prepare("ALTER TABLE customer_reviews ADD COLUMN admin_reply TEXT").run();
+  if (!names.has("admin_reply_at")) await db.prepare("ALTER TABLE customer_reviews ADD COLUMN admin_reply_at TEXT").run();
 }
 function clean(v, n) { return String(v ?? "").replace(/[<>\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
 async function visitorHash(request, env) {
@@ -22,7 +27,7 @@ export async function onRequestGet({ env }) {
   if (!env.ORDERS_DB) return json({ error: "Reviews unavailable." }, 503);
   try {
     await setup(env.ORDERS_DB);
-    const r = await env.ORDERS_DB.prepare("SELECT id,customer_name,product_name,rating,review_text,created_at FROM customer_reviews WHERE status='approved' ORDER BY created_at DESC LIMIT 50").all();
+    const r = await env.ORDERS_DB.prepare("SELECT id,customer_name,product_name,rating,review_text,created_at,admin_reply,admin_reply_at FROM customer_reviews WHERE status='approved' ORDER BY created_at DESC LIMIT 50").all();
     return json({ success: true, reviews: r.results || [] });
   } catch { return json({ error: "Unable to load reviews." }, 500); }
 }
