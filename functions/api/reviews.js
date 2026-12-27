@@ -1,3 +1,4 @@
+import { notifyAdminReviewSubmitted } from "../_lib/admin-email.js";
 // Public reviews API: GET approved reviews, POST a new review (stored as pending).
 const ALLOWED_ORIGINS = ["https://asoherbs.com", "https://www.asoherbs.com"];
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -26,7 +27,7 @@ export async function onRequestGet({ env }) {
   } catch { return json({ error: "Unable to load reviews." }, 500); }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin") || "";
   if (origin && !ALLOWED_ORIGINS.includes(origin) && new URL(request.url).origin !== origin) return json({ error: "Not allowed." }, 403);
   if (!env.ORDERS_DB) return json({ error: "Reviews unavailable." }, 503);
@@ -46,7 +47,18 @@ export async function onRequestPost({ request, env }) {
     if (Number(recent?.n || 0) >= MAX_PER_VISITOR_PER_DAY) return json({ error: "You have submitted several reviews today. Please try again tomorrow." }, 429);
     const pending = await env.ORDERS_DB.prepare("SELECT COUNT(*) AS n FROM customer_reviews WHERE status='pending'").first();
     if (Number(pending?.n || 0) >= MAX_PENDING) return json({ error: "We are reviewing a large number of submissions. Please try again later." }, 503);
-    await env.ORDERS_DB.prepare("INSERT INTO customer_reviews(customer_name,product_name,rating,review_text,status,ip_hash) VALUES(?,?,?,?,'pending',?)").bind(name, product, rating, review, visitor).run();
+    const inserted = await env.ORDERS_DB.prepare("INSERT INTO customer_reviews(customer_name,product_name,rating,review_text,status,ip_hash) VALUES(?,?,?,?,'pending',?)").bind(name, product, rating, review, visitor).run();
+    // Alert the admin that a review is waiting for approval.
+    // Fire-and-forget: email problems must never fail the submission.
+    // (Honeypot and rate-limited submissions return earlier, no alert.)
+    const alert = notifyAdminReviewSubmitted(env, {
+      id: inserted?.meta?.last_row_id || null,
+      customer_name: name,
+      product_name: product,
+      rating,
+      review_text: review
+    }).catch(e => console.error("Admin review email failed:", e?.message || "unknown"));
+    if (typeof waitUntil === "function") waitUntil(alert);
     return json({ success: true, message: "Thank you. Your review has been received and will appear after moderation." }, 201);
   } catch (e) { console.error("Review save failed:", e?.message || "unknown"); return json({ error: "Unable to save your review." }, 500); }
 }

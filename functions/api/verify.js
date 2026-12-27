@@ -3,6 +3,7 @@ import {
   notificationsEnabled,
   notifyPaymentReceived
 } from "../_lib/whatsapp.js";
+import { notifyAdminOrderPaid } from "../_lib/admin-email.js";
 
 const ALLOWED_ORIGINS = [
   "https://asoherbs.com",
@@ -228,6 +229,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
         customer_name,
         customer_email,
         customer_phone,
+        delivery_city,
+        delivery_state,
         product_name,
         quantity,
         amount_expected,
@@ -423,23 +426,46 @@ export async function onRequestPost({ request, env, waitUntil }) {
       }
     }
 
-    // Send the payment notification only on the first
-    // successful transition to paid.
-    if (newlyPaid && notificationsEnabled(env)) {
-      const notice = notifyPaymentReceived(env, {
+    // Send notifications only on the first successful
+    // transition to paid: WhatsApp to the customer (when enabled)
+    // and an email alert to the admin. Neither may fail the payment.
+    if (newlyPaid) {
+      const notices = [];
+
+      if (notificationsEnabled(env)) {
+        notices.push(notifyPaymentReceived(env, {
+          order_number: order.order_number,
+          customer_name: order.customer_name,
+          customer_phone: order.customer_phone,
+          amount_paid: transaction.amount
+        }).catch(error => {
+          console.error(
+            "Payment notification failed:",
+            error?.message || "unknown"
+          );
+        }));
+      }
+
+      notices.push(notifyAdminOrderPaid(env, {
         order_number: order.order_number,
+        product_name: order.product_name,
+        quantity: order.quantity,
+        items: verifiedItems,
+        amount_paid: transaction.amount,
         customer_name: order.customer_name,
+        customer_email: order.customer_email,
         customer_phone: order.customer_phone,
-        amount_paid: transaction.amount
+        delivery_city: order.delivery_city,
+        delivery_state: order.delivery_state
       }).catch(error => {
         console.error(
-          "Payment notification failed:",
+          "Admin order email failed:",
           error?.message || "unknown"
         );
-      });
+      }));
 
       if (typeof waitUntil === "function") {
-        waitUntil(notice);
+        waitUntil(Promise.allSettled(notices));
       }
     }
 
