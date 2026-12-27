@@ -25,5 +25,89 @@ src="https://www.facebook.com/tr?id=1776992787092301&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Track Your Asoherbs Order</title><style>:root{--g:#008037;--p:#f7fbf5}*{box-sizing:border-box}body{margin:0;background:var(--p);font:16px/1.55 Arial,sans-serif;color:#203026}.wrap{max-width:680px;margin:45px auto;padding:24px}.card{background:white;border:1px solid #e1eadf;border-radius:16px;padding:28px;box-shadow:0 8px 30px #183b1710}h1{color:var(--g);margin-top:0}.muted{color:#647267}.status{padding:14px;background:#edf7ed;border-radius:10px;font-weight:bold;text-transform:capitalize}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item{padding:12px;background:#f7faf6;border-radius:8px;overflow-wrap:anywhere}.item small{display:block;color:#647267}.error{color:#a32121}@media(max-width:520px){.grid{grid-template-columns:1fr}}</style></head><body><main class="wrap"><section class="card"><h1>Track your order</h1><p class="muted">Asoherbs Nutraceuticals Ltd.</p><div id="result">Loading your secure tracking details…</div></section></main><script>
-(async()=>{const root=document.getElementById('result'),token=new URLSearchParams(location.search).get('token');if(!token){root.innerHTML='<p class="error">This page requires the private tracking link sent for your order. Please contact info@asoherbs.com.</p>';return}try{const r=await fetch('/api/track?token='+encodeURIComponent(token),{cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Tracking unavailable');const o=d.order;const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const status=String(o.status||'processing').replaceAll('_',' ');root.innerHTML=`<p>Order <strong>${esc(o.order_number)}</strong></p><p class="status">${esc(status)}</p><div class="grid"><div class="item"><small>Product</small>${esc(o.product)}</div><div class="item"><small>Quantity</small>${esc(o.quantity)}</div><div class="item"><small>Payment</small>${esc(o.payment_status)}</div><div class="item"><small>Estimated delivery</small>${esc(o.estimated_delivery||'Not yet available')}</div><div class="item"><small>Delivery partner</small>${esc(o.delivery_company||o.delivery_method||'Not yet assigned')}</div><div class="item"><small>Tracking number</small>${esc(o.tracking_number||'Not provided')}</div><div class="item"><small>Transport park</small>${esc(o.transport_park||'—')}</div><div class="item"><small>Driver contact</small>${esc(o.driver_name||'')} ${esc(o.driver_phone||'')}</div></div><p class="muted">For assistance, email info@asoherbs.com or WhatsApp 0906 789 4339.</p>`}catch(e){root.innerHTML='<p class="error">'+String(e.message).replace(/[&<>]/g,'')+'</p><p>Contact info@asoherbs.com for help.</p>'}})();</script></body></html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Track Your Asoherbs Order</title><style>:root{--g:#008037;--p:#f7fbf5}*{box-sizing:border-box}body{margin:0;background:var(--p);font:16px/1.55 Arial,sans-serif;color:#203026}.wrap{max-width:680px;margin:45px auto;padding:24px}.card{background:white;border:1px solid #e1eadf;border-radius:16px;padding:28px;box-shadow:0 8px 30px #183b1710}h1{color:var(--g);margin-top:0}.muted{color:#647267}.status{padding:14px;background:#edf7ed;border-radius:10px;font-weight:bold;text-transform:capitalize}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item{padding:12px;background:#f7faf6;border-radius:8px;overflow-wrap:anywhere}.item small{display:block;color:#647267}.error{color:#a32121}@media(max-width:520px){.grid{grid-template-columns:1fr}}/* Homepage menu bar (copied from homepage header) */
+:root{--green:#008037;--leaf:#689F38;--gold:#F6BC00;--ink:#183323}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e4eadf;box-shadow:0 3px 14px rgba(24,51,35,.06);padding:14px max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;max-width:230px}
+.logo img{display:block;width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left center}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:14px;font-weight:700;color:var(--ink);position:relative;transition:color .2s ease}
+nav a:hover{color:var(--green)}
+nav a::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--gold);transition:width .2s ease}
+nav a:hover::after{width:100%}
+.cartbtn{border:0;border-radius:8px;background:var(--green);color:#fff;padding:13px 19px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;margin-top:0;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.cartbtn:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,128,55,.18)}
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-products-trigger{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:10px 0;margin-top:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.nav-products-trigger:hover,.nav-products-trigger:focus-visible{color:var(--green)}
+.dropdown-chevron{font-size:12px;transition:transform .2s ease}
+.nav-dropdown.open .dropdown-chevron{transform:rotate(180deg)}
+.products-menu{display:none;position:absolute;top:calc(100% + 10px);left:-18px;z-index:60;min-width:230px;max-height:min(70vh,440px);overflow-y:auto;padding:8px;background:#fff;border:1px solid #e2ebdc;border-radius:12px;box-shadow:0 12px 30px rgba(24,51,35,.16)}
+.nav-dropdown.open .products-menu{display:block}
+.products-menu a{display:block;padding:10px 13px;border-radius:7px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.products-menu a:hover,.products-menu a:focus-visible{background:#edf6e9;color:var(--green)}
+.products-menu a::after{display:none}
+@media(hover:hover) and (min-width:761px){.nav-dropdown:hover .products-menu,.nav-dropdown:focus-within .products-menu{display:block}}
+@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap;overflow:visible}nav a{font-size:13px}.nav-dropdown{display:block}.nav-products-trigger{font-size:13px;padding:8px 0}.products-menu{top:calc(100% + 5px);left:50%;transform:translateX(-50%);min-width:220px;max-height:55vh;text-align:left}}
+</style></head><body><header>
+  <a class="logo" href="../index.html" aria-label="Asoherbs Nutraceuticals Ltd. home"><img src="../asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../shop.html">Shop</a>
+    <a href="../index.html#about">About</a>
+    <div class="nav-dropdown" id="productsDropdown">
+      <button class="nav-products-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu" onclick="toggleProductsMenu()">Products <span class="dropdown-chevron" aria-hidden="true">▾</span></button>
+      <div class="products-menu" id="productsMenu" aria-label="Product pages">
+        <a href="../fallosure-kit.html">Fallosure Kit</a>
+        <a href="../fibrocare-tea.html">Fibrocare Tea</a>
+        <a href="../dang-shen-tea.html">Dang Shen Tea</a>
+        <a href="../cang-zhu-tea.html">Cang Zhu Tea</a>
+        <a href="../liver-comfort-tea.html">Liver Comfort Tea</a>
+        <a href="../dong-quai-tea.html">Dong Quai Tea</a>
+        <a href="../kidney-care-tea.html">Kidney Care Tea</a>
+        <a href="../an-ho-tea.html">AN HO Tea</a>
+        <a href="../brain-cleansing-tea.html">Brain Cleansing Tea</a>
+        <a href="../stress-relief-tea.html">Stress Relief Tea</a>
+      </div>
+    </div>
+    <a href="../index.html#services">Services</a>
+    <a href="../reviews/">Reviews</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <a class="cartbtn" href="../index.html?cart=open">Cart (<span id="cartCount">0</span>)</a>
+</header>
+<main class="wrap"><section class="card"><h1>Track your order</h1><p class="muted">Asoherbs Nutraceuticals Ltd.</p><div id="result">Loading your secure tracking details…</div></section></main><script>
+(async()=>{const root=document.getElementById('result'),token=new URLSearchParams(location.search).get('token');if(!token){root.innerHTML='<p class="error">This page requires the private tracking link sent for your order. Please contact info@asoherbs.com.</p>';return}try{const r=await fetch('/api/track?token='+encodeURIComponent(token),{cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Tracking unavailable');const o=d.order;const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const status=String(o.status||'processing').replaceAll('_',' ');root.innerHTML=`<p>Order <strong>${esc(o.order_number)}</strong></p><p class="status">${esc(status)}</p><div class="grid"><div class="item"><small>Product</small>${esc(o.product)}</div><div class="item"><small>Quantity</small>${esc(o.quantity)}</div><div class="item"><small>Payment</small>${esc(o.payment_status)}</div><div class="item"><small>Estimated delivery</small>${esc(o.estimated_delivery||'Not yet available')}</div><div class="item"><small>Delivery partner</small>${esc(o.delivery_company||o.delivery_method||'Not yet assigned')}</div><div class="item"><small>Tracking number</small>${esc(o.tracking_number||'Not provided')}</div><div class="item"><small>Transport park</small>${esc(o.transport_park||'—')}</div><div class="item"><small>Driver contact</small>${esc(o.driver_name||'')} ${esc(o.driver_phone||'')}</div></div><p class="muted">For assistance, email info@asoherbs.com or WhatsApp 0906 789 4339.</p>`}catch(e){root.innerHTML='<p class="error">'+String(e.message).replace(/[&<>]/g,'')+'</p><p>Contact info@asoherbs.com for help.</p>'}})();</script><script>
+/* PRODUCTS DROPDOWN — click/tap toggle and outside-click dismissal (from homepage) */
+function toggleProductsMenu() {
+  const dropdown = document.getElementById("productsDropdown");
+  const trigger = dropdown.querySelector(".nav-products-trigger");
+  const isOpen = dropdown.classList.toggle("open");
+  trigger.setAttribute("aria-expanded", String(isOpen));
+}
+document.addEventListener("click", event => {
+  const dropdown = document.getElementById("productsDropdown");
+  if (dropdown && !dropdown.contains(event.target)) {
+    dropdown.classList.remove("open");
+    dropdown.querySelector(".nav-products-trigger").setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const dropdown = document.getElementById("productsDropdown");
+    if (!dropdown) return;
+    dropdown.classList.remove("open");
+    dropdown.querySelector(".nav-products-trigger").setAttribute("aria-expanded", "false");
+    dropdown.querySelector(".nav-products-trigger").focus();
+  }
+});
+/* Show saved cart count, same storage as homepage */
+try {
+  const savedCart = JSON.parse(localStorage.getItem("asoherbs_cart_v1") || "[]");
+  if (Array.isArray(savedCart)) {
+    document.getElementById("cartCount").textContent = savedCart.reduce((sum, item) => sum + (Number(item.qty || item.quantity || 1) || 0), 0);
+  }
+} catch (e) {}
+</script>
+</body></html>
