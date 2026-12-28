@@ -135,6 +135,46 @@ document.addEventListener('DOMContentLoaded',function(){
  '<a class="ah-register" href="'+rel('rewards.html#join')+'"><span class="ic">&#9733;</span>Register</a>';
  document.body.appendChild(nav);
  document.getElementById('ahExplore').addEventListener('click',openSheet);
+
+ /* rewards: capture referral code, link checkout to member session */
+ try{
+  var refParam=new URLSearchParams(location.search).get('ref');
+  if(refParam)localStorage.setItem('asoherbs_ref',refParam.toUpperCase().slice(0,30));
+ }catch(e){}
+ var checkoutForm=document.getElementById('deliveryDetailsForm');
+ if(checkoutForm&&!document.getElementById('referralCode')){
+  var wrap=document.createElement('div');
+  wrap.innerHTML='<label for="referralCode">Rewards referral code (optional)</label>'+
+   '<input id="referralCode" name="referral_code" type="text" autocomplete="off" placeholder="ASO-XXXXXX">'+
+   '<p id="rewardsCartNote" style="font-size:13px;color:#38604a;margin:6px 0 0">Members: login on Rewards first, then checkout with same email/phone. Points show pending after payment, available after delivery.</p>';
+  var payBtn=document.getElementById('paymentSubmitBtn');
+  if(payBtn)checkoutForm.insertBefore(wrap,payBtn);else checkoutForm.appendChild(wrap);
+  try{var savedRef=localStorage.getItem('asoherbs_ref');if(savedRef)document.getElementById('referralCode').value=savedRef;}catch(e){}
+  fetch('/api/rewards/me').then(function(r){return r.json()}).then(function(d){
+   var note=document.getElementById('rewardsCartNote');
+   if(d&&d.member){note.textContent='Rewards linked: '+d.member.full_name+' ('+d.member.referral_code+'). Available '+d.points.available+' points, pending '+d.points.pending+'. This order earns pending points after payment.';
+    var em=document.getElementById('customerEmail');if(em&&!em.value)em.value=d.member.email;
+    var ph=document.getElementById('customerPhone');if(ph&&!ph.value)ph.value=d.member.phone;}
+  }).catch(function(){});
+ }
+ if(!window.__asoherbsRewardsFetch){
+  window.__asoherbsRewardsFetch=true;
+  var origFetch=window.fetch;
+  window.fetch=function(input,init){
+   try{
+    var url=typeof input==='string'?input:(input&&input.url)||'';
+    if(url.indexOf('/api/initialize')>-1&&init&&init.body){
+     var payload=JSON.parse(init.body);
+     var rc=document.getElementById('referralCode');
+     var code=rc?rc.value.trim().toUpperCase():'';
+     if(!code){try{code=localStorage.getItem('asoherbs_ref')||''}catch(e){}}
+     if(code)payload.referral_code=code;
+     init=Object.assign({},init,{body:JSON.stringify(payload)});
+    }
+   }catch(e){}
+   return origFetch(input,init);
+  };
+ }
  /* footer links */
  var footer=document.querySelector('footer');
  if(footer&&!footer.querySelector('.ah-footer-links')){
