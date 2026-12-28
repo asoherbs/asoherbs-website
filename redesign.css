@@ -59,3 +59,11 @@ footer a{color:#dfe9df}
  .ah-plus{width:48px;height:48px;bottom:58px}
  .hero h1{font-size:32px!important;line-height:1.15}
 }
+.logo{flex:0 0 190px!important;max-width:190px!important;margin:0!important}
+.logo img{width:190px!important;height:52px!important;object-fit:contain;object-position:left center}
+.shop-card{display:block!important}
+.product-slide-title,.product-slide-price{position:static!important;color:var(--ah-ink)!important;text-shadow:none!important}
+.product-slide-price{color:var(--ah-green)!important}
+@media(max-width:760px){.logo{flex-basis:150px!important;max-width:150px!important}.logo img{width:150px!important}}
+.shop-card.featured img{object-fit:contain!important;background:#fff}
+.product-slide img{object-fit:contain!important;background:#fff}
