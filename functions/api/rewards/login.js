@@ -14,15 +14,15 @@ export async function onRequestPost({ request, env }) {
       if ((recent?.n || 0) >= 5) return json({ error: "Too many codes requested. Try again in an hour." }, 429);
       const code = String(Math.floor(100000 + Math.random() * 900000));
       await env.REWARDS_DB.prepare("INSERT INTO member_login_codes(member_id,code_hash,expires_at) VALUES(?,?,datetime('now','+10 minutes'))").bind(member.id, await sha256(member.id + ":" + code)).run();
-      if (env.RESEND_API_KEY) {
+      if (env.REWARDS_DEV_OTP === "1") {
+        return json({ success: true, message: "Preview only: no email is sent. Use the code shown on this page.", dev_code: code });
+      } else if (env.RESEND_API_KEY) {
         const res = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: env.ADMIN_ALERT_FROM || "alerts@asoherbs.com", to: [email], subject: "Your Asoherbs Rewards login code", text: `Hello ${member.full_name},\n\nYour Asoherbs Rewards login code is ${code}. It expires in 10 minutes.\n\nIf you did not ask for this, ignore this email.` }) });
         if (!res.ok) return json({ error: "Could not send the code. Please try again." }, 502);
-      } else if (env.REWARDS_DEV_OTP === "1") {
-        return json({ success: true, message: "Preview only: use this code.", dev_code: code });
       } else {
         return json({ error: "Email login is not configured yet." }, 503);
       }
-      return json({ success: true, message: "Login code sent to your email. It expires in 10 minutes." });
+      return json({ success: true, message: "Login code sent to your email from alerts@asoherbs.com. Check inbox and spam. It expires in 10 minutes." });
     }
     if (!member) return json({ error: "Code not accepted." }, 401);
     const row = await env.REWARDS_DB.prepare("SELECT * FROM member_login_codes WHERE member_id=? AND used_at IS NULL AND expires_at>datetime('now') ORDER BY id DESC LIMIT 1").bind(member.id).first();

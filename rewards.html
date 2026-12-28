@@ -227,7 +227,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <form id="loginForm"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
 <label>Login code (leave empty to receive a code)</label><input id="loginCode" inputmode="numeric" placeholder="6 digit code">
 <p><button class="btn" type="submit">Send code / Login</button></p>
-<p id="loginMsg" class="note" aria-live="polite"></p></form></section>
+<p id="loginMsg" class="note" aria-live="polite"></p><div id="devCodeBox" style="display:none;background:#fff3c4;border:3px solid #f5bd00;border-radius:16px;padding:16px;margin-top:14px;text-align:center"><strong style="font-size:20px">Preview login code</strong><div id="devCode" style="font-size:42px;font-weight:900;letter-spacing:6px;color:#0b3d24;margin:8px 0"></div><p style="margin:0">Preview does not send email. This code is already filled in above. Tap Send code / Login again to enter your dashboard. On the live site, the code will come by email from alerts@asoherbs.com.</p></div></form></section>
 
 <section class="terms"><h3>Terms and conditions</h3>
 <ul>
@@ -268,7 +268,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
    var msg=document.getElementById('loginMsg'); msg.textContent='Please wait...';
    fetch('/api/rewards/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:loginEmail.value,code:loginCode.value})})
    .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
-   .then(function(x){ if(!x.ok){msg.textContent=x.d.error||'Login failed.';return;} msg.textContent=x.d.message||'Welcome back.'; if(x.d.dev_code) msg.textContent+=' Code: '+x.d.dev_code; showDash(x.d); if(x.d.member) document.getElementById('dashboard').scrollIntoView({behavior:'smooth'}); })
+   .then(function(x){ if(!x.ok){msg.textContent=x.d.error||'Login failed.';return;} msg.textContent=x.d.message||'Welcome back.'; if(x.d.dev_code){document.getElementById('loginCode').value=x.d.dev_code;document.getElementById('devCode').textContent=x.d.dev_code;document.getElementById('devCodeBox').style.display='block';document.getElementById('devCodeBox').scrollIntoView({behavior:'smooth',block:'center'});msg.textContent='Your preview code is below and already filled in. Tap Send code / Login again.';} showDash(x.d); if(x.d.member) document.getElementById('dashboard').scrollIntoView({behavior:'smooth'}); })
    .catch(function(){msg.textContent='Network problem. Please try again.'});
  });
 })();
