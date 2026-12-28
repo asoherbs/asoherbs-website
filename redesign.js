@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded',function(){
   header.insertBefore(burger,header.firstChild);
   var drawer=document.createElement('div');drawer.className='ah-drawer';drawer.id='ahDrawer';
   drawer.innerHTML='<div class="ah-drawer-panel" role="dialog" aria-label="Menu"><button class="ah-close" aria-label="Close menu">&times;</button>'+
-   '<div class="ah-drawer-brand">Asoherbs</div><p class="ah-drawer-sub">Fertility &amp; Wellness Home</p>'+
+   '<div class="ah-drawer-brand">Asoherbs Nutraceuticals Ltd</div><p class="ah-drawer-sub">Fertility &amp; Wellness Home</p>'+
    '<a href="'+rel('index.html')+'">Home</a><a href="'+rel('shop.html')+'">Shop</a>'+
    '<a class="ah-drawer-gold" href="'+rel('rewards.html')+'">&#9733; Rewards <span>1 point = &#8358;100</span></a>'+
    '<a class="ah-drawer-gold" href="'+rel('rewards.html#join')+'">Register / Sign up <span>Founding members free 30 days</span></a>'+
