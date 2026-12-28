@@ -236,3 +236,28 @@ header .btn{background:#fff!important;color:var(--ah-dark)!important;border:1px 
 #checkoutForm input,#checkoutForm select,#checkoutForm textarea{width:100%;padding:12px;border:1px solid #dfe8dc;border-radius:10px;font-size:15px;background:#fff;margin:4px 0 12px}
 #checkoutForm label{font-weight:700;font-size:13.5px;color:#33473a}
 @media(min-width:900px){.gallery-slide img,.gallery-main img{width:62%!important}.intro h1{font-size:36px!important}}
+
+/* Colour v4 (2026-12-28): obvious header buttons, trust cards, illustrated concerns, Track Order nav */
+/* Header search + cart: obvious brand colour, white contrast, still clean */
+header .ah-search{background:var(--ah-green)!important;color:#fff!important;border:2px solid var(--ah-green)!important;box-shadow:0 4px 12px rgba(0,128,55,.28)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+header .ah-search svg{width:19px;height:19px;display:block}
+header .ah-search:active,header .cartbtn:active,header>a.btn:active{transform:scale(.96)}
+header .cartbtn,header>a.btn{background:var(--ah-dark)!important;color:#fff!important;border:2px solid var(--ah-dark)!important;box-shadow:0 4px 12px rgba(11,46,26,.24)!important;font-weight:800!important}
+header .cartbtn span,header>a.btn span{color:#fff!important}
+/* Trust cards: obvious soft green / gold alternating */
+.ah-badge{border:0!important;box-shadow:0 3px 10px rgba(11,46,26,.06)}
+.ah-badge-green{background:#d9efcf!important;color:#294433!important}
+.ah-badge-gold{background:#ffedb3!important;color:#4d3d08!important}
+.ah-badge-green strong{color:#0b4d25!important}
+.ah-badge-gold strong{color:#6b5200!important}
+.ah-badge a{color:inherit!important;font-weight:800;text-decoration:underline}
+/* Shop by concern: proper vector illustrations in larger soft circles */
+.ah-concern-item{flex-basis:82px!important}
+.ah-concern-circle{width:68px!important;height:68px!important;background:#eef6e9!important;border:1px solid #d8e9d2!important;overflow:hidden}
+.ah-concern-item:nth-child(even) .ah-concern-circle{background:#fff6d9!important;border-color:#f2df9a!important}
+.ah-concern-circle svg{width:50px;height:50px;display:block}
+.ah-concern-item:active .ah-concern-circle{background:#dff0d8!important}
+/* Bottom nav Track Order fits one line */
+.ah-bottomnav .ah-track{font-size:10px!important;white-space:nowrap}
+.ah-bottomnav .ah-track .ic{display:flex;align-items:center;justify-content:center;height:22px}
+.ah-bottomnav .ah-track svg{width:21px;height:21px;display:block}
