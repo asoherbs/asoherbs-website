@@ -2,59 +2,200 @@
 <title>Asoherbs Rewards | Earn while on your wellness journey</title>
 <meta name="description" content="Buy, refer, earn points. 1 point = ₦100. Reach 100 points, get ₦10,000 automatic payment.">
 <style>
-:root{--green:#008037;--dark:#0b3d24;--leaf:#689F38;--gold:#F5BD00;--cream:#FAFFF7;--ink:#183323;--muted:#5f7265}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
-.top{background:var(--dark);color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:700;letter-spacing:.04em}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#fff;border-bottom:1px solid #e3ecdd;position:sticky;top:0}
-.logo{font-weight:900;color:var(--dark);font-size:22px}.logo span{color:var(--green)}
-.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;cursor:pointer}
-.btn.gold{background:var(--gold);color:var(--dark)}.btn.ghost{background:#eef6e9;color:var(--dark)}
-main{max-width:1080px;margin:auto;padding:22px 5% 90px}
-.hero{background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;border-radius:24px;padding:34px 26px}
-.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 12px}.hero p{max-width:680px}
-.pill{display:inline-block;background:var(--gold);color:var(--dark);font-weight:900;border-radius:999px;padding:6px 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
-.card{background:#fff;border:1px solid #e3ecdd;border-radius:18px;padding:20px}.card.green{background:#eaf5e2}.card.gold{background:#fff4cf}
-.card h2,.card h3{margin-top:0;color:var(--dark)}.big{font-size:38px;font-weight:900;color:var(--green)}
-.progress{height:14px;background:#e7efe2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--leaf),var(--gold))}
-label{font-weight:700;display:block;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cfdcc9;border-radius:12px;font-size:16px;background:#fff}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e7efe2;text-align:left}
-.note{font-size:14px;color:var(--muted)}.preview{background:#fff3cd;border:1px solid #f0d47a;padding:12px 16px;border-radius:14px;font-weight:700}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3ecdd;display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-weight:700}
-nav.bottom a{color:var(--dark);text-decoration:none}
+:root{--green:#008037;--dark:#0b3d24;--deep:#062e1a;--leaf:#689F38;--gold:#F5BD00;--gold2:#ffdf7e;--cream:#FAFFF7;--mint:#e9f6df;--ink:#183323;--muted:#5f7265;--shadow:0 18px 45px rgba(11,61,36,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+.top{background:var(--deep);color:#fff;text-align:center;padding:9px 12px;font-size:12.5px;font-weight:800;letter-spacing:.14em}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5%;background:rgba(255,255,255,.96);border-bottom:1px solid #e3ecdd;position:sticky;top:0;z-index:20}
+header img.logo{height:38px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(0,128,55,.32);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.gold{background:linear-gradient(135deg,var(--gold),#ffcf3d);color:var(--deep);box-shadow:0 10px 24px rgba(245,189,0,.45)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.65);box-shadow:none}
+.btn.small{padding:10px 18px;font-size:14px}
+main{max-width:1120px;margin:auto;padding:20px 5% 100px}
+.preview{background:#fff3cd;border:1px solid #f0d47a;padding:11px 16px;border-radius:14px;font-weight:700;font-size:14px;text-align:center}
+/* HERO */
+.hero{position:relative;margin-top:16px;border-radius:32px;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,#2e9e57 0%,transparent 55%),radial-gradient(700px 420px at -10% 110%,#f5bd00aa 0%,transparent 45%),linear-gradient(135deg,var(--deep),var(--dark) 55%,var(--green));color:#fff;padding:44px 34px 40px;box-shadow:var(--shadow)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;position:relative;z-index:2}
+.pill{display:inline-block;background:linear-gradient(135deg,var(--gold),#ffd94d);color:var(--deep);font-weight:900;border-radius:999px;padding:8px 16px;font-size:13.5px;letter-spacing:.02em;box-shadow:0 8px 20px rgba(245,189,0,.4)}
+.hero h1{font-size:clamp(34px,6.4vw,58px);line-height:1.04;margin:18px 0 14px;font-weight:900}
+.hero h1 .hl{color:var(--gold2)}
+.hero .sub{font-size:clamp(16px,2.4vw,19px);max-width:560px;color:#eaffef;margin:0 0 8px}
+.hero .sub b{color:var(--gold2)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-note{font-size:13.5px;color:#cdeeda;margin-top:14px}
+.hero-art{position:relative;min-height:330px}
+.hero-art .ring{position:absolute;inset:6% 4%;border:2px dashed rgba(255,223,126,.55);border-radius:50%}
+.hero-art img.pack{position:absolute;border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.35);object-fit:cover;background:#fff}
+.pack.main{width:62%;aspect-ratio:1;left:19%;top:4%;z-index:3}
+.pack.left{width:40%;aspect-ratio:1;left:0;bottom:2%;transform:rotate(-7deg);z-index:2}
+.pack.right{width:40%;aspect-ratio:1;right:0;bottom:6%;transform:rotate(7deg);z-index:2}
+.badge{position:absolute;z-index:4;background:#fff;color:var(--deep);font-weight:900;border-radius:999px;padding:9px 15px;font-size:14px;box-shadow:0 14px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:7px}
+.badge .coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,var(--gold));display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--deep);border:2px solid #d99e00}
+.badge.b1{top:0;right:2%}.badge.b2{bottom:0;left:6%}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat{background:#fff;border:1px solid #e3ecdd;border-radius:22px;padding:22px 16px;text-align:center;box-shadow:0 10px 28px rgba(11,61,36,.08)}
+.stat .num{font-size:clamp(26px,4.6vw,38px);font-weight:900;color:var(--green);line-height:1}
+.stat .num.gold{color:#c99300}.stat p{margin:8px 0 0;color:var(--muted);font-weight:700;font-size:14.5px}
+h2.sec{font-size:clamp(26px,4.6vw,38px);margin:44px 0 6px;font-weight:900;color:var(--dark);text-align:center}
+p.sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 22px;font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e3ecdd;border-radius:24px;padding:26px;box-shadow:0 12px 32px rgba(11,61,36,.08)}
+.card .icon{width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.icon.g{background:linear-gradient(135deg,var(--mint),#cdeebd)}.icon.y{background:linear-gradient(135deg,#fff3cd,#ffe58a)}.icon.d{background:linear-gradient(135deg,var(--dark),var(--green))}
+.card h3{margin:0 0 8px;font-size:21px;color:var(--dark)}.card p{margin:0;color:#41564a}
+.rate{display:inline-block;margin-top:14px;background:var(--mint);color:var(--dark);font-weight:900;border-radius:999px;padding:6px 14px;font-size:14px}
+.rate.y{background:#fff3cd}
+/* EXAMPLE A B */
+.example{background:linear-gradient(135deg,#fff,#f2fae9);border:2px solid #d9ecc9;border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.people{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:20px}
+.person{background:#fff;border-radius:22px;padding:22px;text-align:center;border:1px solid #e3ecdd}
+.avatar{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#fff}
+.avatar.a{background:linear-gradient(135deg,var(--green),var(--leaf))}.avatar.b{background:linear-gradient(135deg,#c99300,var(--gold));color:var(--deep)}
+.person h3{margin:4px 0;font-size:19px;color:var(--dark)}.person p{margin:4px 0;color:#41564a;font-size:15px}
+.earn{display:inline-block;margin-top:10px;font-weight:900;border-radius:999px;padding:8px 16px;background:var(--mint);color:var(--dark)}
+.earn.y{background:#fff3cd}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--green);font-weight:900}
+.example .foot{text-align:center;color:var(--muted);margin:18px 0 0;font-size:14.5px}
+/* SHOP TO EARN */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.product{background:#fff;border:1px solid #e3ecdd;border-radius:24px;overflow:hidden;box-shadow:0 12px 32px rgba(11,61,36,.08);display:flex;flex-direction:column}
+.product .ph{position:relative;background:var(--mint)}
+.product img{width:100%;aspect-ratio:1.25;object-fit:cover;display:block}
+.product .tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--deep);font-weight:900;font-size:12.5px;border-radius:999px;padding:6px 12px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.product .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product h3{margin:0;font-size:19px;color:var(--dark)}.product .price{font-size:20px;font-weight:900;color:var(--green)}
+.product .pts{color:#41564a;font-size:14.5px;margin:0}
+.product .btn{margin-top:auto;justify-content:center}
+/* CART JOURNEY */
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:step}
+.step{background:#fff;border:1px solid #e3ecdd;border-radius:22px;padding:24px 20px;position:relative;box-shadow:0 10px 28px rgba(11,61,36,.07)}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:18px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ffd94d);color:var(--deep);font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(245,189,0,.45)}
+.step h3{margin:10px 0 6px;font-size:17.5px;color:var(--dark)}.step p{margin:0;color:#41564a;font-size:14.5px}
+/* DASHBOARD */
+.dash{background:linear-gradient(135deg,var(--deep),var(--dark));color:#fff;border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+.dash h2{margin:0 0 4px;font-size:clamp(24px,4vw,34px)}.dash .sub{color:#cdeeda;margin:0 0 22px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px}
+.dcard h3{margin:0 0 10px;font-size:17px;color:var(--gold2)}
+.big{font-size:44px;font-weight:900;line-height:1}.big small{font-size:18px;color:#cdeeda}
+.progress{height:16px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:14px 0 8px}
+.progress i{display:block;height:100%;width:64%;border-radius:999px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+.dcard p{color:#eaffef;margin:6px 0;font-size:14.5px}
+.dcard input{width:100%;padding:12px;border-radius:12px;border:0;font-size:14px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:rgba(255,255,255,.06);border-radius:16px;overflow:hidden}
+td,th{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12);font-size:14.5px}th{color:var(--gold2)}
+/* GENERATIONS */
+.gens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gen{border-radius:24px;padding:26px 18px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.gen.g1{background:linear-gradient(150deg,var(--green),var(--leaf))}.gen.g2{background:linear-gradient(150deg,#2e7d4f,#57a773)}.gen.g3{background:linear-gradient(150deg,#c99300,var(--gold));color:var(--deep)}
+.gen .pct{font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1}.gen p{margin:8px 0 0;font-weight:700;font-size:14.5px;opacity:.95}
+/* JOIN + TERMS */
+.join{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #f0d47a;border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+.join h2{margin:0 0 6px;font-size:clamp(24px,4vw,34px);color:var(--dark)}
+label{font-weight:800;display:block;margin:14px 0 6px;color:var(--dark)}
+input,select{width:100%;padding:14px;border:1.5px solid #cfdcc9;border-radius:14px;font-size:16px;background:#fff}
+.terms{background:#fff;border:1px solid #e3ecdd;border-radius:24px;padding:26px;margin-top:16px}
+.terms h3{margin:0 0 10px;color:var(--dark)}.terms li{margin:6px 0;color:#41564a}
+.note{font-size:14px;color:var(--muted)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3ecdd;display:flex;justify-content:space-around;padding:11px 4px;font-size:13.5px;font-weight:800;z-index:20;box-shadow:0 -8px 24px rgba(11,61,36,.08)}
+nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--green)}
+@media(max-width:760px){.hero{padding:34px 22px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:290px}.people{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stats{grid-template-columns:1fr 1fr 1fr;gap:9px}.stat{padding:16px 8px}.gens{grid-template-columns:1fr}.dash,.join,.example{padding:24px 18px}}
 </style></head><body>
 <div class="top">FREE DELIVERY ANYWHERE IN NIGERIA</div>
-<header><div class="logo">Aso<span>herbs</span> Rewards</div><a class="btn" href="/shop">Shop</a></header>
+<header><a href="/"><img class="logo" src="/asoherbs-logo.svg" alt="Asoherbs"></a><a class="btn small" href="/shop">Shop &amp; earn</a></header>
 <main>
 <p class="preview">Preview only. Rewards are not live yet. No real points, charges or payouts on this page.</p>
+
 <section class="hero">
-<span class="pill">Founding members free for 30 days</span>
-<h1>Asoherbs Rewards. Earn while on your wellness journey.</h1>
-<p>Buy, refer, earn points.<br><strong>1 point = ₦100.</strong></p>
-<p>Join founding members free for 30 days. Qualify with first order ₦46,999 or more delivered free. Two tea packs qualify.</p>
-<a class="btn gold" href="#join">Join founding members</a> <a class="btn ghost" href="#dashboard">See my points</a>
+<div class="hero-grid">
+<div>
+<span class="pill">Founding members join free for 30 days</span>
+<h1>Earn while on your <span class="hl">wellness journey.</span></h1>
+<p class="sub">Buy your herbs, share your link, and watch points grow. <b>1 point = ₦100.</b> Reach 100 points and get <b>₦10,000 automatic payment.</b></p>
+<p class="sub">Qualify with your first order of <b>₦46,999 or more</b>, delivered free. Two tea packs qualify.</p>
+<div class="hero-cta">
+<a class="btn gold" href="/shop">Try it now: shop products</a>
+<a class="btn ghost" href="#join">Join founding members</a>
+</div>
+<p class="hero-note">Your cart is linked to your points. Add products, see your points at checkout, earn after payment and delivery.</p>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="ring"></div>
+<img class="pack left" src="/homepage-fibrocare-slide.png" alt="">
+<img class="pack right" src="/homepage-An-Ho-slide.png" alt="">
+<img class="pack main" src="/homepage-fallosure-slide.png" alt="">
+<div class="badge b1"><span class="coin">₦</span> 1 point = ₦100</div>
+<div class="badge b2"><span class="coin">★</span> 100 points = ₦10,000</div>
+</div>
+</div>
 </section>
 
-<div class="grid">
-<section class="card green"><h2>Your purchases</h2><p>Earn 2% points on your purchases and autoship teas. On your first qualifying order, self points count on the amount above ₦46,999.</p><p>Autoship minimum 2 packs, you can pause anytime.</p></section>
-<section class="card gold"><h2>Refer friends</h2><p>Refer friends: earn 2.5% points from their first qualifying order and their autoship, plus 0.5% and 0.25% from their referrals, 3 generations.</p></section>
-<section class="card green"><h2>Get paid</h2><div class="big">100 points</div><p>Reach 100 points, get <strong>₦10,000 automatic payment</strong>.</p></section>
+<div class="stats">
+<div class="stat"><div class="num">2%</div><p>points on your own purchases &amp; autoship</p></div>
+<div class="stat"><div class="num gold">2.5%</div><p>points when your friend buys</p></div>
+<div class="stat"><div class="num">₦10,000</div><p>automatic payment at 100 points</p></div>
 </div>
 
-<section class="card"><h2>Your wellness can pay you back.</h2>
-<p>Share your link, let your people shop, watch your points grow.</p>
-<label for="calc">Try it: order amount (₦)</label>
-<input id="calc" type="number" value="66999" min="0">
-<p id="calcOut" aria-live="polite"></p></section>
-
-<section class="card" id="dashboard"><h2>My rewards dashboard (preview)</h2>
+<h2 class="sec">How your points grow</h2>
+<p class="sec-sub">Three simple ways. Your wellness can pay you back.</p>
 <div class="grid">
-<div><div class="big">64 points</div><p>Available balance: ₦6,400</p><div class="progress"><i></i></div><p class="note">36 points to your ₦10,000 automatic payment.</p></div>
-<div><h3>My referral link</h3><input readonly value="https://www.asoherbs.com/?ref=FOUNDING123" id="refLink"><p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('refLink').value);this.textContent='Copied'">Copy link</button>
-<a class="btn gold" href="https://wa.me/?text=Join%20Asoherbs%20Rewards" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
-<div><h3>Autoship</h3><p>Tea autoship: 2 packs minimum, monthly. Fallosure Kit is not on autoship.</p>
-<label>Tea packs</label><select id="packs"><option>2 packs: ₦46,999</option><option selected>3 packs: ₦66,999</option></select>
-<p><button class="btn ghost" type="button">Pause autoship</button></p><p class="note">Reminder before every charge. Pause or cancel anytime.</p></div>
+<section class="card"><div class="icon g"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M12 21c-5-3.5-8-6.6-8-10.4C4 7 6.2 4.5 9 4.5c1.2 0 2.3.5 3 1.3.7-.8 1.8-1.3 3-1.3 2.8 0 5 2.5 5 6.1 0 3.8-3 6.9-8 10.4Z" fill="#008037"/><path d="M12 6v13" stroke="#FAFFF7" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+<h3>Buy for yourself</h3><p>Earn points on your purchases and autoship teas. On your first qualifying order, self points count on the amount above ₦46,999. After that, every purchase earns on the full amount.</p><span class="rate">You earn 2%</span></section>
+<section class="card"><div class="icon y"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3.2" fill="#c99300"/><circle cx="17" cy="10" r="2.6" fill="#F5BD00"/><path d="M2.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 15.4c2.9-.4 5.6 1.3 6.3 4.6" stroke="#c99300" stroke-width="2" stroke-linecap="round"/></svg></div>
+<h3>Share with your people</h3><p>Share your link. When your friend makes a first qualifying order and stays on autoship, you keep earning, plus smaller points from their referrals too, 3 generations deep.</p><span class="rate y">You earn 2.5% + 0.5% + 0.25%</span></section>
+<section class="card"><div class="icon d"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="12" rx="3" fill="#F5BD00"/><path d="M3 11h18" stroke="#0b3d24" stroke-width="2"/><circle cx="17" cy="15.5" r="1.6" fill="#0b3d24"/></svg></div>
+<h3>Get paid automatically</h3><p>Points land in your dashboard after payment and delivery. The moment you reach 100 points, ₦10,000 is paid to your bank automatically.</p><span class="rate">100 points = ₦10,000</span></section>
+</div>
+
+<h2 class="sec">See it happen</h2>
+<p class="sec-sub">A real example, so you can picture your own points.</p>
+<section class="example">
+<div class="people">
+<div class="person"><div class="avatar a">A</div><h3>Mrs A shares her link</h3><p>She tells her friend about Asoherbs and sends her personal referral link.</p><span class="earn">Mrs A earns 16.75 points = ₦1,675</span></div>
+<div class="arrow">➜</div>
+<div class="person"><div class="avatar b">B</div><h3>Mrs B buys 3 tea packs</h3><p>3 packs = ₦66,999. She qualifies, because ₦66,999 is above ₦46,999.</p><span class="earn y">Mrs B earns 4 points = ₦400</span><p class="note">Mrs B earns 2% on the ₦20,000 above ₦46,999, about one extra tea pack.</p></div>
+</div>
+<p class="foot">Then Mrs B stays on autoship, and Mrs A keeps earning 2.5% every month. When Mrs B refers Mrs C, Mrs B earns 2.5% and Mrs A earns 0.5% too.</p>
+</section>
+
+<h2 class="sec">Shop to earn</h2>
+<p class="sec-sub">Pick your products, add them to cart, and your points follow your order. No typing amounts, your cart does the counting.</p>
+<div class="shop-grid">
+<article class="product"><div class="ph"><img src="/homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea"><span class="tag">2 packs qualify</span></div>
+<div class="body"><h3>Herbal teas, 2 packs</h3><div class="price">₦46,999</div><p class="pts">Qualifies you as a founding member. Autoship from 2 packs, pause anytime.</p><a class="btn" href="/fibrocare-tea.html">Add to cart</a></div></article>
+<article class="product"><div class="ph"><img src="/homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea"><span class="tag">Best for autoship</span></div>
+<div class="body"><h3>Herbal teas, 3 packs</h3><div class="price">₦66,999</div><p class="pts">30 days use. Earn 4 self points on your first order, then 2% every autoship.</p><a class="btn" href="/an-ho-tea.html">Add to cart</a></div></article>
+<article class="product"><div class="ph"><img src="/homepage-fallosure-slide.png" alt="Asoherbs Fallosure Kit"><span class="tag">Signature programme</span></div>
+<div class="body"><h3>Fallosure Kit</h3><div class="price">₦167,000</div><p class="pts">Earn 24 self points on your first order. Your referrer earns 41.75 points.</p><a class="btn" href="/fallosure-kit.html">Add to cart</a></div></article>
+</div>
+<p style="text-align:center;margin-top:20px"><a class="btn gold" href="/shop">Try it now: see all products</a></p>
+
+<h2 class="sec">Your cart is linked to your points</h2>
+<p class="sec-sub">From shopping to payment, here is exactly how it flows.</p>
+<div class="journey">
+<div class="step"><h3>Add to cart</h3><p>Choose your teas or kit on the product page and add them to your cart.</p></div>
+<div class="step"><h3>See points at checkout</h3><p>Your cart shows the points this order will earn you, and your referrer, before you pay.</p></div>
+<div class="step"><h3>Pay and receive</h3><p>Pay by card, transfer or USSD. Delivery is free anywhere in Nigeria.</p></div>
+<div class="step"><h3>Points become yours</h3><p>After payment and delivery, pending points turn available in your dashboard.</p></div>
+<div class="step"><h3>Reach 100, get paid</h3><p>At 100 points, ₦10,000 is sent to your bank automatically.</p></div>
+</div>
+
+<h2 class="sec">Three generations of earning</h2>
+<p class="sec-sub">Your people bring their people, and you still earn.</p>
+<div class="gens">
+<div class="gen g1"><div class="pct">2.5%</div><p>Your direct friend<br>first order + autoship</p></div>
+<div class="gen g2"><div class="pct">0.5%</div><p>Your friend's friend<br>generation 2</p></div>
+<div class="gen g3"><div class="pct">0.25%</div><p>Their friend too<br>generation 3</p></div>
+</div>
+
+<section class="dash" id="dashboard" style="margin-top:44px">
+<h2>My rewards dashboard</h2><p class="sub">Preview of what you will see when you check your points.</p>
+<div class="dash-grid">
+<div class="dcard"><h3>My points</h3><div class="big">64 <small>points</small></div><p>Available balance: ₦6,400</p><div class="progress"><i></i></div><p>36 points to your ₦10,000 automatic payment.</p></div>
+<div class="dcard"><h3>My referral link</h3><input readonly value="https://www.asoherbs.com/?ref=FOUNDING123" id="refLink"><p><button class="btn small" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('refLink').value);this.textContent='Copied'">Copy link</button>
+<a class="btn gold small" href="https://wa.me/?text=Join%20Asoherbs%20Rewards%20and%20earn%20points%20with%20me" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
+<div class="dcard"><h3>My autoship</h3><p>Tea autoship, 2 packs minimum, monthly. Fallosure Kit is not on autoship.</p><p>Reminder before every charge. Pause or cancel anytime.</p><p><button class="btn ghost small" type="button">Pause autoship</button></p></div>
 </div>
 <table><tr><th>Activity</th><th>Points</th><th>Status</th></tr>
 <tr><td>Your autoship purchase</td><td>+13.40</td><td>Available</td></tr>
@@ -63,24 +204,27 @@ nav.bottom a{color:var(--dark);text-decoration:none}
 <tr><td>Payout to bank</td><td>-100.00</td><td>Paid ₦10,000</td></tr></table>
 </section>
 
-<section class="card" id="join"><h2>Join founding members</h2>
+<section class="join" id="join" style="margin-top:20px">
+<span class="pill">Founding window: free for 30 days</span>
+<h2 style="margin-top:14px">Join founding members</h2>
+<p>Register free during the founding window, qualify with your first order of ₦46,999 or more, and start earning.</p>
 <form onsubmit="event.preventDefault();document.getElementById('joinMsg').textContent='Preview only: joining opens when rewards launch.'">
 <label>Full name</label><input required autocomplete="name">
 <label>WhatsApp phone</label><input required inputmode="tel" autocomplete="tel" placeholder="0800 000 0000">
 <label>Referral code (optional)</label><input placeholder="FOUNDING123">
-<p><button class="btn" type="submit">Join free in founding window</button></p>
+<p><button class="btn gold" type="submit">Join free in founding window</button></p>
 <p id="joinMsg" class="note" aria-live="polite"></p></form></section>
 
-<section class="card"><h2>Terms And Condition</h2>
-<p>Points are earned after payment and delivery, no self-referral, points expire after 6 months of inactive.</p>
-<p>Registration Costs ₦2,000 + first order after the first 30 days window closes.</p>
-<p class="note">Qualifying first order is ₦46,999 or more. Self purchase points on the first order count only on the amount above ₦46,999; later self purchases earn 2% on the full amount. Referrer earns on the first qualifying order, then recurring points only while the referred member stays on autoship.</p>
-</section>
+<section class="terms"><h3>Terms and conditions</h3>
+<ul>
+<li>Points are earned after payment and delivery. No self-referral.</li>
+<li>Qualifying first order is ₦46,999 or more. Two tea packs qualify.</li>
+<li>Self purchase points on the first order count only on the amount above ₦46,999. Later self purchases and autoship earn 2% on the full amount.</li>
+<li>Your referrer earns on your first qualifying order, then recurring points only while you stay on autoship.</li>
+<li>Autoship is for teas only, minimum 2 packs. Fallosure Kit is not on autoship.</li>
+<li>Points expire after 6 months of inactivity.</li>
+<li>Registration costs ₦2,000 plus first order after the first 30 days window closes.</li>
+</ul></section>
 </main>
-<nav class="bottom"><a href="/">Home</a><a href="/shop">Shop</a><a href="/rewards">Rewards</a><a href="/track-order/">Track Order</a></nav>
-<script>
-const calc=document.getElementById('calc'),out=document.getElementById('calcOut');
-function show(){const v=Math.max(0,+calc.value||0);const qualifies=v>=46999;const self=qualifies?Math.max(0,v-46999)*0.02/100:0,ref=qualifies?v*0.025/100:0;
-out.innerHTML=qualifies?('First order buyer self points on excess above ₦46,999: <strong>'+self.toFixed(2)+' points</strong> (₦'+Math.round(self*100).toLocaleString()+'). Direct referrer on first qualifying order: <strong>'+ref.toFixed(2)+' points</strong> (₦'+Math.round(ref*100).toLocaleString()+'). Later self purchases earn 2% on the full amount.'):'This order is below ₦46,999, so it does not qualify yet. Two tea packs at ₦46,999 qualify.';}
-calc.addEventListener('input',show);show();
-</script></body></html>
+<nav class="bottom"><a href="/">Home</a><a href="/shop">Shop</a><a class="on" href="/rewards">Rewards</a><a href="/track-order/">Track Order</a></nav>
+</body></html>
