@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /track-order/
+
+Sitemap: https://www.asoherbs.com/sitemap.xml
