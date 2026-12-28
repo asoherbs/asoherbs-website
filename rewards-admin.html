@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asoherbs Rewards Admin Preview</title>
+<style>body{margin:0;font-family:Arial;background:#FAFFF7;color:#183323}main{max-width:1100px;margin:auto;padding:24px 5%}
+.card{background:#fff;border:1px solid #e3ecdd;border-radius:18px;padding:20px;margin:14px 0}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e7efe2;text-align:left}
+.btn{background:#008037;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800}.warn{background:#fff3cd;padding:12px;border-radius:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.big{font-size:32px;font-weight:900;color:#008037}</style></head>
+<body><main><h1>Rewards Admin (Preview)</h1>
+<p class="warn">Preview only with sample data. Real payouts stay off. Admin approval is required before any Paystack transfer.</p>
+<div class="grid"><div class="card"><div class="big">128</div>Members</div><div class="card"><div class="big">4,250</div>Points pending</div>
+<div class="card"><div class="big">₦30,000</div>Payout queue</div><div class="card"><div class="big">3</div>Fraud checks</div></div>
+<section class="card"><h2>Payout approval queue</h2><table>
+<tr><th>Member</th><th>Points</th><th>Amount</th><th>Checks</th><th>Action</th></tr>
+<tr><td>Sample Member A</td><td>100</td><td>₦10,000</td><td>Delivered orders, bank name match</td><td><button class="btn" disabled>Approve (disabled in preview)</button></td></tr>
+<tr><td>Sample Member B</td><td>112</td><td>₦10,000</td><td>Same phone as referrer: review</td><td><button class="btn" disabled>Hold</button></td></tr></table></section>
+<section class="card"><h2>Referral tree</h2><p>A referred B, B referred C, C referred D. Direct 2.5%, generation 2: 0.5%, generation 3: 0.25%. Referrer earns on first qualifying order (₦46,999+), then recurring only while referred member stays on autoship.</p></section>
+<section class="card"><h2>Autoship</h2><p>Teas only, minimum 2 packs. Fallosure Kit is not on autoship. Reminder, pause and cancel before charge.</p></section>
+</main></body></html>
