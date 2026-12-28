@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asoherbs Rewards Members | Admin</title><style>body{font-family:Arial,sans-serif;margin:20px;color:#183323}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d8e6d0;padding:8px;text-align:left}th{background:#0b3d24;color:#fff}.wrap{overflow:auto}</style></head>
+<body><h1>Rewards members</h1><p id="meta">Loading from Cloudflare D1 members table...</p><div class="wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Code</th><th>Referred by</th><th>Status</th><th>Type</th><th>Referrals</th><th>Available pts</th><th>Pending pts</th><th>Joined</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script>
+fetch('/api/admin/rewards-members').then(r=>r.json()).then(d=>{
+ if(!d.success){document.getElementById('meta').textContent=d.error||'Could not load members.';return;}
+ document.getElementById('meta').textContent=d.storage+' | Total members: '+d.total_members;
+ document.getElementById('rows').innerHTML=d.members.map(m=>'<tr>'+[m.id,m.full_name,m.phone,m.email,m.referral_code,m.parent_referral_code||'-',m.status,m.registration_type,m.direct_referrals,m.available_points,m.pending_points,m.created_at].map(v=>'<td>'+String(v).replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('');
+}).catch(()=>document.getElementById('meta').textContent='Could not load members.');
+</script></body></html>
