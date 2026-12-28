@@ -1,4 +1,4 @@
-/* Aso Herbs redesign preview — Releaf-inspired arrangement, Asoherbs green/gold */
+/* Aso Herbs redesign preview, Releaf-inspired arrangement, Asoherbs green/gold */
 :root{--ah-green:#008037;--ah-dark:#0b2e1a;--ah-gold:#f5bd00;--ah-bg:#fafff7;--ah-ink:#17301f}
 body{background:var(--ah-bg)!important;padding-bottom:86px}
 .topline{background:var(--ah-dark)!important;color:#fff!important;text-align:center;padding:10px 14px!important;font-size:13px!important;letter-spacing:.02em}
@@ -67,3 +67,69 @@ footer a{color:#dfe9df}
 @media(max-width:760px){.logo{flex-basis:150px!important;max-width:150px!important}.logo img{width:150px!important}}
 .shop-card.featured img{object-fit:contain!important;background:#fff}
 .product-slide img{object-fit:contain!important;background:#fff}
+
+/* Compact v2 (2026-12-28): tighten to reference, small gaps, clean rows */
+body{padding-bottom:64px!important;line-height:1.45}
+.topline{padding:5px 10px!important;font-size:11.5px!important;line-height:1.35}
+header{padding:6px 12px!important;gap:10px!important;min-height:52px;box-shadow:0 1px 6px rgba(11,46,26,.07)!important}
+.logo{flex:0 0 132px!important;max-width:132px!important}
+.logo img{width:132px!important;height:38px!important;max-height:38px!important}
+.cartbtn{padding:7px 12px!important;font-size:12.5px!important}
+.trust-bar{padding:8px 12px!important;font-size:12.5px!important;line-height:1.45!important}
+.wrap{padding:14px 14px 18px!important}
+.sectionhead{text-align:left!important;margin:0 0 10px!important}
+.sectionhead .eyebrow{font-size:10.5px!important;letter-spacing:.08em;margin:0 0 2px!important}
+.sectionhead h1{font-size:22px!important;line-height:1.2!important;margin:0 0 3px!important}
+.sectionhead h2{font-size:21px!important;line-height:1.2!important;margin:0 0 3px!important}
+.sectionhead p{font-size:13.5px!important;line-height:1.4!important;margin:0!important;max-width:none!important}
+.hero{padding:22px 16px 18px!important}
+.hero h1{font-size:28px!important;line-height:1.18!important;margin:8px auto 8px!important}
+.hero p{font-size:14.5px!important;line-height:1.45!important;margin:0 auto 12px!important}
+.hero-prices{gap:8px!important;margin:10px auto 2px!important}
+.hero-price-chip{padding:9px 12px!important;border-radius:10px!important}
+.hero-price-chip strong{font-size:16px!important}
+.hero .hero-cta{margin-top:12px!important;gap:8px!important}
+.hero .hero-note{margin-top:9px!important;font-size:13px!important}
+.btn{padding:10px 16px!important}
+.ah-filter{padding:11px 12px!important;border-radius:8px!important;margin:0 0 12px!important;font-size:14px}
+.shop-grid,.product-carousel{gap:18px 12px!important}
+.shop-card.featured{grid-column:auto!important;display:block!important}
+.shop-card img,.product-slide img{aspect-ratio:1/1!important;object-fit:cover!important;border-radius:10px!important;min-height:0!important;height:auto!important}
+.shop-card-body{padding:7px 0 0!important;gap:0!important;display:block!important}
+.shop-card .tag{display:none!important}
+.shop-card p,.shop-card.featured p{display:none!important}
+.shop-card h2,.product-slide-title{font-size:15px!important;line-height:1.25!important;margin:0 42px 2px 0!important}
+.shop-price,.product-slide-price{font-size:15px!important;line-height:1.3!important;margin:0 42px 0 0!important}
+.shop-price small{font-size:11px!important;line-height:1.35!important;margin-top:1px!important}
+.shop-card .btn{display:none!important}
+.ah-plus,.product-slide .ah-plus{width:38px!important;height:38px!important;font-size:24px!important;right:0!important;bottom:2px!important;box-shadow:none!important}
+.help{padding:18px 14px!important;margin-top:20px!important;border-radius:12px!important}
+.help h2{font-size:20px!important;margin:0 0 4px!important}
+.help p{margin:0 auto 10px!important;font-size:14px;line-height:1.45}
+footer{padding:24px 16px 78px!important}
+footer h2{font-size:18px!important;margin:0 0 6px!important;line-height:1.3}
+footer p{margin:3px 0!important;font-size:13px!important;line-height:1.45!important}
+.ah-footer-links{gap:14px!important;margin:14px 0 4px!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
+.ah-footer-links h3{font-size:15px!important;margin:0 0 6px!important}
+.ah-footer-links a{padding:3px 0!important;font-size:13.5px}
+.ah-bottomnav{padding:5px 2px calc(5px + env(safe-area-inset-bottom))!important}
+.ah-bottomnav a,.ah-bottomnav button{font-size:11px!important;gap:1px!important;padding:1px!important}
+.ah-bottomnav .ic{font-size:20px!important}
+.ah-explore .ic{width:48px!important;height:48px!important;margin-top:-26px!important;font-size:22px!important;border-width:4px!important}
+.ah-sheet-panel{padding:16px 16px 20px!important;border-radius:18px 18px 0 0!important}
+.ah-sheet p{margin:0 0 8px!important;font-size:14px}
+.ah-concern{padding:11px 2px!important;font-size:14.5px}
+.ah-wa{padding:12px!important;margin-top:12px!important}
+@media(min-width:900px){
+ .wrap{padding:20px 24px 24px!important}
+ .shop-grid,.product-carousel{gap:22px 16px!important}
+ .shop-card.featured{grid-column:auto!important}
+ header{padding:8px max(24px,calc((100% - 1160px)/2))!important}
+}
+@media(max-width:760px){
+ header{padding:6px 12px!important}
+ .logo{flex-basis:128px!important;max-width:128px!important}
+ .logo img{width:128px!important}
+ .ah-plus{width:38px!important;height:38px!important;bottom:2px!important}
+}
+.sectionhead .eyebrow{display:none!important}

@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded',function(){
  var footer=document.querySelector('footer');
  if(footer&&!footer.querySelector('.ah-footer-links')){
   var fl=document.createElement('div');fl.className='ah-footer-links';
-  fl.innerHTML='<div><h3>Shop</h3><a href="'+rel('fallosure-kit.html')+'">Fallosure Kit — &#8358;167,000</a><a href="'+rel('shop.html')+'">All herbal teas — from &#8358;27,000</a><a href="'+rel('reviews/')+'">Customer reviews</a></div>'+
+  fl.innerHTML='<div><h3>Shop</h3><a href="'+rel('fallosure-kit.html')+'">Fallosure Kit, &#8358;167,000</a><a href="'+rel('shop.html')+'">All herbal teas, from &#8358;27,000</a><a href="'+rel('reviews/')+'">Customer reviews</a></div>'+
   '<div><h3>Customer support</h3><a href="'+rel('track-order/')+'">Track Order</a><a href="'+rel('index.html#faq')+'">FAQ</a><a href="'+rel('privacy.html')+'">Privacy Policy</a></div>'+
   '<div><h3>Get in touch</h3><a target="_blank" rel="noopener" href="https://wa.me/2349067894339">WhatsApp: 0906 789 4339</a><a href="mailto:info@asoherbs.com">info@asoherbs.com</a><a href="'+rel('index.html#services')+'">Consultations Mon–Fri 9am–4pm</a></div>';
   footer.appendChild(fl);}
