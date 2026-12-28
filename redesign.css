@@ -311,3 +311,15 @@ header .cartbtn span,header>a.btn span{color:#fff!important}
 .ah-register{color:#8a6400!important;font-weight:900!important}
 .ah-register .ic{color:#c99300;font-size:24px!important}
 @media(max-width:760px){header .logo{flex-basis:118px!important;max-width:118px!important}header .logo img{width:118px!important}}
+
+/* Mobile overflow fix 2026-12-28c: prevent huge images / shrunk left column */
+html,body{max-width:100%!important;overflow-x:hidden!important}
+img{max-width:100%!important}
+.hero,.hero-inner{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.bv2-photos{width:100%!important;max-width:440px!important}
+.bv2-photos img{width:31%!important;max-width:31%!important;flex:0 1 31%}
+.bv2-photos img.main{width:36%!important;max-width:36%!important;flex-basis:36%}
+.product-carousel,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:900px){.product-carousel,.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.product-slide,.shop-card{min-width:0!important;overflow:hidden}
+.ah-bottomnav{width:100%!important;box-sizing:border-box}
