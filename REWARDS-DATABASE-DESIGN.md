@@ -1,14 +1,13 @@
-# Aso Herbs Rewards and Autoship Design (Preview, Not Live)
+# Asoherbs Rewards and Autoship Design (Preview, Not Live)
 
 Status: preview design only. Do not enable real points, autoship charges or payouts without owner approval, Paystack transfer setup, funded balance, fraud checks and live journey testing.
 
 ## Approved rules
 - 1 point = ₦100. Minimum withdrawal 100 points = ₦10,000 automatic payment design, with admin approval first before Paystack transfer.
 - Founding registration free for 30 days. After that ₦2,000 registration + first order.
-- Qualify with first paid order delivered, minimum ₦47,000. Self points on first order: 2% only on amount above ₦47,000.
+- Qualify with first paid order delivered, minimum ₦46,999 exactly (2 tea packs qualify). Referred member self purchase points on first order: 2% only on amount above ₦46,999. Later self purchase: 2% on full amount.
 - Later self purchase and autoship: 2% points.
-- Referral: direct 2.5%, generation 2: 0.5%, generation 3: 0.25%, based on referred purchase/autoship.
-- No autoship, no referrer payment. Referrer points continue only while referred customer stays on autoship.
+- Referral: direct 2.5%, generation 2: 0.5%, generation 3: 0.25%. Referrer earns on the referred member's first qualifying order, then recurring only while that member stays on autoship. After the first qualifying order, no autoship means no further referrer payment.
 - Autoship teas only, minimum 2 packs for affordability. Fallosure Kit cannot be on autoship.
 - Points pending until payment confirmed and delivery confirmed. No self-referral. Same phone, address or card abuse blocked for review.
 - Points expire after 6 months inactive. Activity resets timer. Warn before expiry.
@@ -54,7 +53,7 @@ CREATE TABLE reward_events (
 6. Failed transfer returns points to available and alerts admin. Never deduct twice: payout id is idempotency key.
 
 ## Autoship flow
-Tea only, minimum 2 packs. Reminder before charge, pause/cancel anytime, charge only with saved Paystack authorization and explicit customer consent. Failed charge pauses autoship and referrer payments until resolved.
+Tea only, minimum 2 packs. Reminder before charge, pause/cancel anytime, charge only with saved Paystack authorization and explicit customer consent. Failed charge pauses autoship and recurring referrer payments until resolved. First qualifying order referral points already earned are not affected.
 
 ## Customer dashboard
 Phone/email OTP login design, points balance and pending points, progress to 100 points, referral link and WhatsApp share, referral generations, autoship pause/cancel, payout history and bank details update with verification.

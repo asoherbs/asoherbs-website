@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aso Herbs Rewards | Earn while on your wellness journey</title>
+<title>Asoherbs Rewards | Earn while on your wellness journey</title>
 <meta name="description" content="Buy, refer, earn points. 1 point = ₦100. Reach 100 points, get ₦10,000 automatic payment.">
 <style>
 :root{--green:#008037;--dark:#0b3d24;--leaf:#689F38;--gold:#F5BD00;--cream:#FAFFF7;--ink:#183323;--muted:#5f7265}
@@ -24,20 +24,20 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px
 nav.bottom a{color:var(--dark);text-decoration:none}
 </style></head><body>
 <div class="top">FREE DELIVERY ANYWHERE IN NIGERIA</div>
-<header><div class="logo">Aso <span>Herbs</span> Rewards</div><a class="btn" href="/shop">Shop</a></header>
+<header><div class="logo">Aso<span>herbs</span> Rewards</div><a class="btn" href="/shop">Shop</a></header>
 <main>
 <p class="preview">Preview only. Rewards are not live yet. No real points, charges or payouts on this page.</p>
 <section class="hero">
 <span class="pill">Founding members free for 30 days</span>
-<h1>Aso Herbs Rewards. Earn while on your wellness journey.</h1>
+<h1>Asoherbs Rewards. Earn while on your wellness journey.</h1>
 <p>Buy, refer, earn points.<br><strong>1 point = ₦100.</strong></p>
-<p>Join founding members free for 30 days. Qualify with first order ₦47,000+ delivered free.</p>
+<p>Join founding members free for 30 days. Qualify with first order ₦46,999 or more delivered free. Two tea packs qualify.</p>
 <a class="btn gold" href="#join">Join founding members</a> <a class="btn ghost" href="#dashboard">See my points</a>
 </section>
 
 <div class="grid">
-<section class="card green"><h2>Your purchases</h2><p>Earn 2% points on your purchases and autoship teas.</p><p>Autoship minimum 2 packs, you can pause anytime.</p></section>
-<section class="card gold"><h2>Refer friends</h2><p>Refer friends: earn 2.5% points from their purchase and autoship, plus 0.5% and 0.25% from their referrals, 3 generations.</p></section>
+<section class="card green"><h2>Your purchases</h2><p>Earn 2% points on your purchases and autoship teas. On your first qualifying order, self points count on the amount above ₦46,999.</p><p>Autoship minimum 2 packs, you can pause anytime.</p></section>
+<section class="card gold"><h2>Refer friends</h2><p>Refer friends: earn 2.5% points from their first qualifying order and their autoship, plus 0.5% and 0.25% from their referrals, 3 generations.</p></section>
 <section class="card green"><h2>Get paid</h2><div class="big">100 points</div><p>Reach 100 points, get <strong>₦10,000 automatic payment</strong>.</p></section>
 </div>
 
@@ -51,7 +51,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}
 <div class="grid">
 <div><div class="big">64 points</div><p>Available balance: ₦6,400</p><div class="progress"><i></i></div><p class="note">36 points to your ₦10,000 automatic payment.</p></div>
 <div><h3>My referral link</h3><input readonly value="https://www.asoherbs.com/?ref=FOUNDING123" id="refLink"><p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('refLink').value);this.textContent='Copied'">Copy link</button>
-<a class="btn gold" href="https://wa.me/?text=Join%20Aso%20Herbs%20Rewards" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
+<a class="btn gold" href="https://wa.me/?text=Join%20Asoherbs%20Rewards" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
 <div><h3>Autoship</h3><p>Tea autoship: 2 packs minimum, monthly. Fallosure Kit is not on autoship.</p>
 <label>Tea packs</label><select id="packs"><option>2 packs: ₦46,999</option><option selected>3 packs: ₦66,999</option></select>
 <p><button class="btn ghost" type="button">Pause autoship</button></p><p class="note">Reminder before every charge. Pause or cancel anytime.</p></div>
@@ -74,13 +74,13 @@ nav.bottom a{color:var(--dark);text-decoration:none}
 <section class="card"><h2>Terms And Condition</h2>
 <p>Points are earned after payment and delivery, no self-referral, points expire after 6 months of inactive.</p>
 <p>Registration Costs ₦2,000 + first order after the first 30 days window closes.</p>
-<p class="note">Qualifying first order is ₦47,000 or more. Self purchase points on the first order count only on the amount above ₦47,000. No autoship, no referrer payment: referrer points continue only while the referred customer stays on autoship.</p>
+<p class="note">Qualifying first order is ₦46,999 or more. Self purchase points on the first order count only on the amount above ₦46,999; later self purchases earn 2% on the full amount. Referrer earns on the first qualifying order, then recurring points only while the referred member stays on autoship.</p>
 </section>
 </main>
 <nav class="bottom"><a href="/">Home</a><a href="/shop">Shop</a><a href="/rewards">Rewards</a><a href="/track-order/">Track Order</a></nav>
 <script>
 const calc=document.getElementById('calc'),out=document.getElementById('calcOut');
-function show(){const v=Math.max(0,+calc.value||0);const self=v*0.02/100,ref=v*0.025/100;
-out.innerHTML='Buyer self points: <strong>'+self.toFixed(2)+' points</strong> (₦'+Math.round(self*100).toLocaleString()+'). Direct referrer: <strong>'+ref.toFixed(2)+' points</strong> (₦'+Math.round(ref*100).toLocaleString()+').';}
+function show(){const v=Math.max(0,+calc.value||0);const qualifies=v>=46999;const self=qualifies?Math.max(0,v-46999)*0.02/100:0,ref=qualifies?v*0.025/100:0;
+out.innerHTML=qualifies?('First order buyer self points on excess above ₦46,999: <strong>'+self.toFixed(2)+' points</strong> (₦'+Math.round(self*100).toLocaleString()+'). Direct referrer on first qualifying order: <strong>'+ref.toFixed(2)+' points</strong> (₦'+Math.round(ref*100).toLocaleString()+'). Later self purchases earn 2% on the full amount.'):'This order is below ₦46,999, so it does not qualify yet. Two tea packs at ₦46,999 qualify.';}
 calc.addEventListener('input',show);show();
 </script></body></html>
