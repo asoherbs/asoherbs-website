@@ -231,7 +231,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 
 <section id="autoshipPicker" aria-label="Pick my autoship">
 <h3>Select my autoship</h3>
-<p>Pick your tea, choose 2 or 3 packs monthly, then choose your monthly date. Fallosure Kit is not on autoship. Saving your pick takes no charge. We will remind you before any charge, and you can pause or cancel anytime.</p>
+<p>Pick your tea, choose 2 or 3 packs monthly, then choose your monthly day, 1 to 31. Pick 2 and it runs every 2nd of the month. Pick 31 and shorter months use their last day. Fallosure Kit is not on autoship. Saving your pick takes no charge. We will remind you before any charge, and you can pause or cancel anytime.</p>
 <form id="autoshipForm">
 <div class="tea-grid"><label class="tea-option"><img src="/homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea"><strong>Fibrocare Tea</strong><a href="/fibrocare-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="fibrocare-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea"><strong>Dang Shen Tea</strong><a href="/dang-shen-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="dang-shen-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-cang-zhu-slide.png" alt="Asoherbs Cang Zhu Tea"><strong>Cang Zhu Tea</strong><a href="/cang-zhu-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="cang-zhu-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-liver-comfort-slide.png" alt="Asoherbs Liver Comfort Tea"><strong>Liver Comfort Tea</strong><a href="/liver-comfort-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="liver-comfort-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-dong-quai-slide.png" alt="Asoherbs Dong Quai Tea"><strong>Dong Quai Tea</strong><a href="/dong-quai-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="dong-quai-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-kidney-care-slide.png" alt="Asoherbs Kidney Care Tea"><strong>Kidney Care Tea</strong><a href="/kidney-care-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="kidney-care-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea"><strong>AN HO Tea</strong><a href="/an-ho-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="an-ho-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-Brain-cleansing-slide.png" alt="Asoherbs Brain Cleansing Tea"><strong>Brain Cleansing Tea</strong><a href="/brain-cleansing-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="brain-cleansing-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-stress-relief-slide.png" alt="Asoherbs Stress Relief Tea"><strong>Stress Relief Tea</strong><a href="/stress-relief-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="stress-relief-tea"> Pick this tea</label></div>
 <label>How many packs every month?</label>
@@ -239,8 +239,9 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <label class="pack-option"><input type="radio" name="autoshipPacks" value="2" checked><strong>2 packs</strong>₦46,999 monthly</label>
 <label class="pack-option"><input type="radio" name="autoshipPacks" value="3"><strong>3 packs</strong>₦66,999 monthly, 30 days use</label>
 </div>
-<label for="autoshipDate">Monthly autoship date</label>
-<input id="autoshipDate" type="date" required>
+<label for="autoshipDay">Monthly autoship day</label>
+<select id="autoshipDay" required aria-describedby="autoshipDayHelp"></select>
+<p id="autoshipDayHelp">Choose a day from 1 to 31. For example, pick 2 for every 2nd of the month, or 3 for every 3rd. If you pick 29, 30 or 31, shorter months use their last day.</p>
 <p id="autoshipSummaryPick">Your pick will show here.</p>
 <p><button class="btn gold" type="submit" id="saveAutoshipBtn">Save my autoship</button>
 <a class="btn ghost" href="/shop">See all products in shop</a></p>
@@ -294,23 +295,24 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
    document.getElementById('dashProgress').style.width=Math.min(100,d.points.available)+'%';
    document.getElementById('dashToPayout').textContent=d.points.to_payout>0 ? d.points.to_payout+' points to your \u20A610,000 automatic payment.' : 'You have reached 100 points.';
    document.getElementById('refLink').value=d.referral_link;
-   if(d.autoship){var a=d.autoship;var when=a.next_charge_at?new Date(a.next_charge_at).toLocaleDateString('en-NG',{day:'numeric',month:'long',year:'numeric'}):'';document.getElementById('autoshipSummary').textContent=a.product_name+', '+a.packs+' packs monthly, \u20A6'+Number(a.amount_ngn).toLocaleString()+'. Status: '+a.status+(when?'. Next monthly date: '+when:'')+'.';document.getElementById('pauseAutoshipBtn').textContent=a.status==='paused'?'Resume autoship':'Pause autoship';}
+   if(d.autoship){var a=d.autoship;var when=a.next_charge_at?new Date(a.next_charge_at).toLocaleDateString('en-NG',{day:'numeric',month:'long',year:'numeric'}):'';var dayNum=a.day_of_month||(a.next_charge_at?Number(String(a.next_charge_at).slice(8,10)):null);var every=dayNum?('every '+ordinal(dayNum)+' of the month'+(dayNum>28?' (last day in shorter months)':'')):'';document.getElementById('autoshipSummary').textContent=a.product_name+', '+a.packs+' packs monthly, \u20A6'+Number(a.amount_ngn).toLocaleString()+(every?', '+every:'')+'. Status: '+a.status+(when?'. Next date: '+when:'')+'.';document.getElementById('pauseAutoshipBtn').textContent=a.status==='paused'?'Resume autoship':'Pause autoship';if(dayNum)document.getElementById('autoshipDay').value=String(dayNum);}
    var rows=(d.activity||[]).map(function(a){return '<tr><td>'+esc(a.note||a.kind)+'</td><td>'+a.points+'</td><td>'+esc(a.status)+'</td></tr>'}).join('');
    document.getElementById('dashActivity').innerHTML=rows||'<tr><td colspan="3">No points activity yet. Points appear after a qualifying order is paid and delivered.</td></tr>';
  }
 
  var picker=document.getElementById('autoshipPicker');
- var dateInput=document.getElementById('autoshipDate');
- var today=new Date(); var iso=today.toISOString().slice(0,10); dateInput.min=iso;
- var max=new Date(today.getTime()+92*86400000); dateInput.max=max.toISOString().slice(0,10);
+ var dayInput=document.getElementById('autoshipDay');
+ function ordinal(d){d=Number(d);var suf=(d%100>=11&&d%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[d%10]||'th');return d+suf;}
+ for(var di=1;di<=31;di++){var opt=document.createElement('option');opt.value=String(di);opt.textContent=di+' - every '+ordinal(di)+' of the month'+(di>28?' (last day in shorter months)':'');dayInput.appendChild(opt);}
+ dayInput.value='2';
  function autoshipPickSummary(){
    var tea=document.querySelector('input[name="autoshipTea"]:checked');
    var packs=document.querySelector('input[name="autoshipPacks"]:checked');
    var name=tea?tea.closest('label').querySelector('strong').textContent:'No tea picked yet';
    var amount=packs&&packs.value==='3'?'\u20A666,999':'\u20A646,999';
-   document.getElementById('autoshipSummaryPick').textContent=name+' | '+(packs?packs.value:'2')+' packs monthly | '+amount+(dateInput.value?' | monthly date '+dateInput.value:' | choose your monthly date');
+   document.getElementById('autoshipSummaryPick').textContent=name+' | '+(packs?packs.value:'2')+' packs monthly | '+amount+' | every '+ordinal(dayInput.value)+' of the month'+(Number(dayInput.value)>28?' (last day in shorter months)':'');
  }
- picker.addEventListener('change',autoshipPickSummary); dateInput.addEventListener('change',autoshipPickSummary);
+ picker.addEventListener('change',autoshipPickSummary); dayInput.addEventListener('change',autoshipPickSummary);
  document.getElementById('pickAutoshipBtn').addEventListener('click',function(){picker.classList.add('open');autoshipPickSummary();picker.scrollIntoView({behavior:'smooth',block:'start'});});
  function autoshipCall(payload,msgEl){
    msgEl.textContent='Please wait...';
@@ -324,8 +326,8 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
    var packs=document.querySelector('input[name="autoshipPacks"]:checked');
    var msg=document.getElementById('autoshipMsg');
    if(!tea){msg.textContent='Please pick your tea first.';return;}
-   if(!dateInput.value){msg.textContent='Please choose your monthly date.';return;}
-   autoshipCall({action:'save',product:tea.value,packs:Number(packs.value),start_date:dateInput.value},msg);
+   if(!dayInput.value){msg.textContent='Please choose your monthly day, 1 to 31.';return;}
+   autoshipCall({action:'save',product:tea.value,packs:Number(packs.value),day_of_month:Number(dayInput.value)},msg);
  });
  document.getElementById('pauseAutoshipBtn').addEventListener('click',function(){
    var resume=this.textContent.indexOf('Resume')===0;

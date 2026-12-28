@@ -1,14 +1,15 @@
-import { json, clean, ensureSchema, memberFromRequest, dashboard, originOk, AUTOSHIP_TEAS, AUTOSHIP_PRICES } from "../../_lib/rewards.js";
+import { json, clean, ensureSchema, memberFromRequest, dashboard, originOk, AUTOSHIP_TEAS, AUTOSHIP_PRICES, ensureAutoshipDayColumn, ordinalDay, nextAutoshipDate } from "../../_lib/rewards.js";
 
 // Save / pause / resume / cancel a member's tea autoship choice.
 // No charge is taken here: no payment method is collected and no Paystack
 // charge is made. The saved choice only records product, packs and the
-// monthly date the member picked, so Asoherbs can remind them before any
+// day of the month (1 to 31) the member picked, so Asoherbs can remind them before any
 // future charge is switched on. Fallosure Kit is deliberately not listed.
 export async function onRequestPost({ request, env }) {
   if (!env.REWARDS_DB) return json({ error: "Rewards is not switched on yet." }, 503);
   if (!originOk(request)) return json({ error: "Request blocked." }, 403);
   await ensureSchema(env.REWARDS_DB);
+  await ensureAutoshipDayColumn(env.REWARDS_DB);
   const member = await memberFromRequest(env.REWARDS_DB, request);
   if (!member) return json({ error: "Please register or login first, then pick your autoship." }, 401);
   if (member.is_root) return json({ error: "Asoherbs root account cannot hold an autoship." }, 400);
@@ -18,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const action = clean(body.action, 20).toLowerCase();
   const db = env.REWARDS_DB;
   const existing = await db.prepare(
-    "SELECT id,product_name,packs,amount_ngn,status,next_charge_at FROM autoships WHERE member_id=? ORDER BY id DESC LIMIT 1"
+    "SELECT id,product_name,packs,amount_ngn,status,day_of_month,next_charge_at FROM autoships WHERE member_id=? ORDER BY id DESC LIMIT 1"
   ).bind(member.id).first();
 
   if (action === "pause" || action === "cancel" || action === "resume") {
@@ -48,35 +49,29 @@ export async function onRequestPost({ request, env }) {
   }
   const amount = AUTOSHIP_PRICES[packs];
 
-  const dateText = clean(body.start_date, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateText)) {
-    return json({ error: "Please choose your monthly autoship date." }, 400);
+  let dayOfMonth = Number(body.day_of_month);
+  if (!Number.isInteger(dayOfMonth) && /^\d{4}-\d{2}-\d{2}$/.test(clean(body.start_date, 10))) {
+    dayOfMonth = Number(clean(body.start_date, 10).slice(8, 10));
   }
-  const chosen = new Date(dateText + "T09:00:00+01:00");
-  if (Number.isNaN(chosen.getTime())) return json({ error: "That date is not valid." }, 400);
-  const todayLagos = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
-  todayLagos.setHours(0, 0, 0, 0);
-  const chosenDay = new Date(chosen.toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
-  chosenDay.setHours(0, 0, 0, 0);
-  if (chosenDay < todayLagos) return json({ error: "Please choose today or a future date." }, 400);
-  const maxDay = new Date(todayLagos); maxDay.setDate(maxDay.getDate() + 92);
-  if (chosenDay > maxDay) return json({ error: "Please choose a date within the next 3 months." }, 400);
-  const nextChargeAt = dateText + "T09:00:00+01:00";
+  if (!Number.isInteger(dayOfMonth) || dayOfMonth < 1 || dayOfMonth > 31) {
+    return json({ error: "Please choose your monthly autoship day, from 1 to 31. For example, pick 2 for every 2nd of the month." }, 400);
+  }
+  const nextChargeAt = nextAutoshipDate(dayOfMonth);
 
   if (existing) {
     await db.prepare(
-      "UPDATE autoships SET product_name=?,packs=?,amount_ngn=?,status='active',next_charge_at=? WHERE id=? AND member_id=?"
-    ).bind(productName, packs, amount, nextChargeAt, existing.id, member.id).run();
+      "UPDATE autoships SET product_name=?,packs=?,amount_ngn=?,status='active',day_of_month=?,next_charge_at=? WHERE id=? AND member_id=?"
+    ).bind(productName, packs, amount, dayOfMonth, nextChargeAt, existing.id, member.id).run();
   } else {
     await db.prepare(
-      "INSERT INTO autoships(member_id,product_name,packs,amount_ngn,status,next_charge_at) VALUES(?,?,?,?,'active',?)"
-    ).bind(member.id, productName, packs, amount, nextChargeAt).run();
+      "INSERT INTO autoships(member_id,product_name,packs,amount_ngn,status,day_of_month,next_charge_at) VALUES(?,?,?,?,'active',?,?)"
+    ).bind(member.id, productName, packs, amount, dayOfMonth, nextChargeAt).run();
   }
   await db.prepare("UPDATE members SET last_activity_at=datetime('now'),updated_at=datetime('now') WHERE id=?").bind(member.id).run();
 
   return json({
     authenticated: true,
-    message: "Saved: " + productName + ", " + packs + " packs monthly, ₦" + amount.toLocaleString("en-NG") +
+    message: "Saved: " + productName + ", " + packs + " packs monthly, ₦" + amount.toLocaleString("en-NG") + ", every " + ordinalDay(dayOfMonth) + " of the month" + (dayOfMonth > 28 ? " (last day in shorter months)" : "") +
       ". No charge has been taken. We will remind you before any charge, and you can pause or cancel anytime.",
     ...(await dashboard(db, member))
   });

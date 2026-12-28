@@ -28,10 +28,36 @@ export async function ensureSchema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS points_ledger(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL REFERENCES members(id),source_member_id INTEGER,order_ref TEXT,kind TEXT NOT NULL,points REAL NOT NULL,status TEXT NOT NULL DEFAULT 'pending',note TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,available_at TEXT,expires_at TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS member_login_codes(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,code_hash TEXT NOT NULL,expires_at TEXT NOT NULL,used_at TEXT,attempts INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS member_sessions(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,token_hash TEXT NOT NULL UNIQUE,expires_at TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,last_seen_at TEXT)`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS autoships(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,product_name TEXT NOT NULL,packs INTEGER NOT NULL,amount_ngn INTEGER NOT NULL,status TEXT NOT NULL DEFAULT 'paused',next_charge_at TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS autoships(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,product_name TEXT NOT NULL,packs INTEGER NOT NULL,amount_ngn INTEGER NOT NULL,status TEXT NOT NULL DEFAULT 'paused',day_of_month INTEGER,next_charge_at TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS payout_requests(id INTEGER PRIMARY KEY AUTOINCREMENT,member_id INTEGER NOT NULL,points REAL NOT NULL,amount_ngn INTEGER NOT NULL,status TEXT NOT NULL DEFAULT 'pending_admin',created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,decided_at TEXT)`),
     db.prepare(`INSERT OR IGNORE INTO members(full_name,phone,email,referral_code,is_root,status,registration_type) VALUES('Asoherbs Nutraceuticals Ltd','+2349067894339','info@asoherbs.com','ASOHERBS',1,'active','root')`)
   ]);
+}
+export async function ensureAutoshipDayColumn(db) {
+  try { await db.prepare("ALTER TABLE autoships ADD COLUMN day_of_month INTEGER").run(); } catch {}
+}
+export function ordinalDay(day) {
+  const d = Number(day);
+  const suffix = (d % 100 >= 11 && d % 100 <= 13) ? "th" : ({1:"st",2:"nd",3:"rd"}[d % 10] || "th");
+  return d + suffix;
+}
+export function nextAutoshipDate(dayOfMonth, from = new Date()) {
+  const day = Math.min(31, Math.max(1, Math.trunc(Number(dayOfMonth) || 1)));
+  const lagos = new Date(from.toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
+  let year = lagos.getFullYear(), month = lagos.getMonth();
+  const make = (y, m) => {
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const d = Math.min(day, lastDay);
+    return { year: y, month: m, day: d, iso: `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}T09:00:00+01:00` };
+  };
+  let next = make(year, month);
+  const todayKey = year * 10000 + (month + 1) * 100 + lagos.getDate();
+  const nextKey = next.year * 10000 + (next.month + 1) * 100 + next.day;
+  if (nextKey < todayKey || (nextKey === todayKey && lagos.getHours() >= 9)) {
+    month += 1; if (month > 11) { month = 0; year += 1; }
+    next = make(year, month);
+  }
+  return next.iso;
 }
 export async function createSession(db, memberId) {
   const token = randomCode(24) + randomCode(24);
@@ -62,7 +88,8 @@ export const AUTOSHIP_PRICES = { 2: 46999, 3: 66999 };
 export async function dashboard(db, member) {
   const bal = await db.prepare(`SELECT COALESCE(SUM(CASE WHEN status='available' THEN points ELSE 0 END),0) AS available, COALESCE(SUM(CASE WHEN status='pending' THEN points ELSE 0 END),0) AS pending FROM points_ledger WHERE member_id=?`).bind(member.id).first();
   const refs = await db.prepare("SELECT COUNT(*) AS n FROM members WHERE parent_member_id=?").bind(member.id).first();
-  const autoship = await db.prepare("SELECT id,product_name,packs,amount_ngn,status,next_charge_at,created_at FROM autoships WHERE member_id=? ORDER BY id DESC LIMIT 1").bind(member.id).first();
+  await ensureAutoshipDayColumn(db);
+  const autoshipRow = await db.prepare("SELECT id,product_name,packs,amount_ngn,status,day_of_month,next_charge_at,created_at FROM autoships WHERE member_id=? ORDER BY id DESC LIMIT 1").bind(member.id).first();
   const activity = await db.prepare("SELECT kind,points,status,note,created_at FROM points_ledger WHERE member_id=? ORDER BY id DESC LIMIT 20").bind(member.id).all();
   const available = Math.round((bal?.available || 0) * 100) / 100;
   return {
@@ -70,7 +97,11 @@ export async function dashboard(db, member) {
     referral_link: `https://www.asoherbs.com/rewards?ref=${member.referral_code}`,
     points: { available, pending: Math.round((bal?.pending || 0) * 100) / 100, value_ngn: Math.round(available * 100), to_payout: Math.max(0, Math.round((100 - available) * 100) / 100) },
     referrals: refs?.n || 0,
-    autoship: autoship || null,
+    autoship: autoshipRow ? { ...autoshipRow,
+      day_of_month: autoshipRow.day_of_month || (autoshipRow.next_charge_at ? Number(String(autoshipRow.next_charge_at).slice(8,10)) : null),
+      day_label: (autoshipRow.day_of_month || autoshipRow.next_charge_at) ? "every " + ordinalDay(autoshipRow.day_of_month || Number(String(autoshipRow.next_charge_at).slice(8,10))) + " of the month" : null,
+      next_charge_at: (autoshipRow.day_of_month || autoshipRow.next_charge_at) ? nextAutoshipDate(autoshipRow.day_of_month || Number(String(autoshipRow.next_charge_at).slice(8,10))) : autoshipRow.next_charge_at
+    } : null,
     activity: activity.results || []
   };
 }
