@@ -43,6 +43,28 @@ document.addEventListener('DOMContentLoaded',function(){
   if(cart)header.insertBefore(sb,cart);else header.appendChild(sb);
   sb.addEventListener('click',function(){var sh=document.getElementById('ahSheet');if(sh){sh.classList.add('open');var i=sh.querySelector('.ah-sheet-search');if(i)setTimeout(function(){i.focus()},60);}});
  }
+
+ /* hamburger menu top left */
+ if(header&&!header.querySelector('.ah-burger')){
+  var burger=document.createElement('button');burger.className='ah-burger';burger.type='button';
+  burger.setAttribute('aria-label','Open menu');burger.setAttribute('aria-expanded','false');
+  burger.innerHTML='<span></span><span></span><span></span>';
+  header.insertBefore(burger,header.firstChild);
+  var drawer=document.createElement('div');drawer.className='ah-drawer';drawer.id='ahDrawer';
+  drawer.innerHTML='<div class="ah-drawer-panel" role="dialog" aria-label="Menu"><button class="ah-close" aria-label="Close menu">&times;</button>'+
+   '<div class="ah-drawer-brand">Asoherbs Nutraceuticals Ltd</div><p class="ah-drawer-sub">Fertility &amp; Wellness Home</p>'+
+   '<a href="'+rel('index.html')+'">Home</a><a href="'+rel('shop.html')+'">Shop</a>'+
+   '<a class="ah-drawer-gold" href="'+rel('rewards.html')+'">&#9733; Rewards <span>1 point = &#8358;100</span></a>'+
+   '<a class="ah-drawer-gold" href="'+rel('rewards.html#join')+'">Register / Sign up <span>Founding members free 30 days</span></a>'+
+   '<a href="'+rel('index.html#faq')+'">FAQ</a><a href="'+rel('reviews/')+'">Customer reviews</a>'+
+   '<a href="'+rel('track-order/')+'">Track Order</a>'+
+   '<a target="_blank" rel="noopener" href="https://wa.me/2349067894339">WhatsApp: 0906 789 4339</a></div>';
+  document.body.appendChild(drawer);
+  function closeDrawer(){drawer.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+  burger.addEventListener('click',function(){drawer.classList.add('open');burger.setAttribute('aria-expanded','true');});
+  drawer.addEventListener('click',function(e){if(e.target===drawer||e.target.closest('.ah-close'))closeDrawer();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+ }
  /* shop by concern circles: after hero on home, before grid on shop */
  function concernBlock(){
   var d=document.createElement('section');d.className='ah-concerns';
@@ -56,7 +78,7 @@ document.addEventListener('DOMContentLoaded',function(){
  if(sg&&!document.querySelector('.ah-concerns'))sg.before(concernBlock());
  /* trust badges row after bestsellers / shop grid */
  function badgeBlock(){
-  var d=document.createElement('section');d.className='ah-badges';d.setAttribute('aria-label','Why shop with Aso Herbs');
+  var d=document.createElement('section');d.className='ah-badges';d.setAttribute('aria-label','Why shop with Asoherbs');
   d.innerHTML='<div class="ah-badge ah-badge-green"><strong>Free delivery in Nigeria</strong>Abuja 1 to 3 days, other states 4 to 7 working days.</div>'+
   '<div class="ah-badge ah-badge-gold"><strong>Secure payment</strong>Card, transfer or USSD through Paystack.</div>'+
   '<div class="ah-badge ah-badge-gold"><strong>Real human support</strong>Chat with us on WhatsApp, 0906 789 4339.</div>'+
@@ -93,7 +115,7 @@ document.addEventListener('DOMContentLoaded',function(){
   concerns.map(function(c){return '<a class="ah-concern" href="'+rel(c[1])+'"><span>'+c[0]+'</span><span>&rsaquo;</span></a>'}).join('')+
   '<a class="ah-concern" href="'+rel('reviews/')+'"><span>Customer reviews</span><span>&rsaquo;</span></a>'+
   '<a class="ah-concern" href="'+rel('track-order/')+'"><span>Track your order</span><span>&rsaquo;</span></a>'+
-  '<a class="ah-wa" target="_blank" rel="noopener" href="https://wa.me/2349067894339?text=Hello%20Aso%20Herbs%2C%20I%27d%20like%20a%20consultation.">Consult on WhatsApp: 0906 789 4339</a></div>';
+  '<a class="ah-wa" target="_blank" rel="noopener" href="https://wa.me/2349067894339?text=Hello%20Asoherbs%2C%20I%27d%20like%20a%20consultation.">Consult on WhatsApp: 0906 789 4339</a></div>';
  document.body.appendChild(sheet);
  var searchInput=sheet.querySelector('.ah-sheet-search');
  if(searchInput)searchInput.addEventListener('input',function(){
@@ -110,7 +132,7 @@ document.addEventListener('DOMContentLoaded',function(){
  '<a href="'+rel('shop.html')+'"><span class="ic">&#9783;</span>Shop</a>'+
  '<button type="button" class="ah-explore" id="ahExplore"><span class="ic">&#10022;</span>Explore</button>'+
  '<a href="'+rel('index.html?cart=open')+'"><span class="ic">&#128717;</span>Cart '+(count?' <span class="ah-cartcount">'+count+'</span>':'')+'</a>'+
- '<a class="ah-track" href="'+rel('track-order/')+'"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#008037" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4v8l-9 4-9-4V8Z" fill="#dff0d8"/><path d="M3 8l9 4 9-4M12 12v8"/></svg></span>Track Order</a>';
+ '<a class="ah-register" href="'+rel('rewards.html#join')+'"><span class="ic">&#9733;</span>Register</a>';
  document.body.appendChild(nav);
  document.getElementById('ahExplore').addEventListener('click',openSheet);
  /* footer links */
@@ -118,7 +140,7 @@ document.addEventListener('DOMContentLoaded',function(){
  if(footer&&!footer.querySelector('.ah-footer-links')){
   var fl=document.createElement('div');fl.className='ah-footer-links';
   fl.innerHTML='<div><h3>Shop</h3><a href="'+rel('fallosure-kit.html')+'">Fallosure Kit, &#8358;167,000</a><a href="'+rel('shop.html')+'">All herbal teas, from &#8358;27,000</a><a href="'+rel('reviews/')+'">Customer reviews</a></div>'+
-  '<div><h3>Customer support</h3><a href="'+rel('track-order/')+'">Track Order</a><a href="'+rel('index.html#faq')+'">FAQ</a><a href="'+rel('privacy.html')+'">Privacy Policy</a></div>'+
+  '<div><h3>Customer support</h3><a href="'+rel('rewards.html')+'">Rewards</a><a href="'+rel('rewards.html#join')+'">Register / Sign up</a><a href="'+rel('track-order/')+'">Track Order</a><a href="'+rel('index.html#faq')+'">FAQ</a><a href="'+rel('privacy.html')+'">Privacy Policy</a></div>'+
   '<div><h3>Get in touch</h3><a target="_blank" rel="noopener" href="https://wa.me/2349067894339">WhatsApp: 0906 789 4339</a><a href="mailto:info@asoherbs.com">info@asoherbs.com</a><a href="'+rel('index.html#services')+'">Consultations Mon–Fri 9am–4pm</a></div>';
   footer.appendChild(fl);}
 });
