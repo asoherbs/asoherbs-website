@@ -1,3 +1,4 @@
+import { linkOrderToMember } from "../_lib/rewards.js";
 
 const FALLOSURE_PRICES = {
   1: 16700000,
@@ -438,6 +439,13 @@ export async function onRequestPost({ request, env }) {
     }
 
     await env.ORDERS_DB.batch(statements);
+    try {
+      await linkOrderToMember(env, request, {
+        orderNumber, reference, email, phone,
+        referralCode: body.referral_code,
+        source: body.rewards_source === "autoship" ? "autoship" : "checkout"
+      });
+    } catch (e) { console.error("Rewards order link failed:", e?.message || "unknown"); }
 
   } catch (error) {
     console.error("Order recording failed:", error?.message || "unknown");
@@ -471,7 +479,8 @@ export async function onRequestPost({ request, env }) {
     delivery_city: city,
     delivery_state: state,
     delivery_charge_kobo: deliveryChargeKobo,
-    amount_naira: amountKobo / 100
+    amount_naira: amountKobo / 100,
+    referral_code: String(body.referral_code || "").slice(0, 30) || null
   };
 
   // Initialize one Paystack transaction for the full order.

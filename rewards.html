@@ -136,7 +136,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <div class="top">FREE DELIVERY ANYWHERE IN NIGERIA</div>
 <header><a href="/"><img class="logo" src="/asoherbs-logo.svg" alt="Asoherbs"></a><a class="btn small" href="/shop">Shop &amp; earn</a></header>
 <main>
-<p class="preview">Founding registration is open. Points start after your qualifying order is paid and delivered. No autoship charge or payout is switched on yet.</p>
+<p class="preview">Founding registration is open. Points show pending after payment and become available after delivery. Payout requests open at 100 points, admin approves before transfer.</p>
 
 <section class="hero">
 <div class="hero-grid">
@@ -176,7 +176,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <section class="card"><div class="icon y"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3.2" fill="#c99300"/><circle cx="17" cy="10" r="2.6" fill="#F5BD00"/><path d="M2.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 15.4c2.9-.4 5.6 1.3 6.3 4.6" stroke="#c99300" stroke-width="2" stroke-linecap="round"/></svg></div>
 <h3>Share with your people</h3><p>Share your link. When your friend makes a first qualifying order and stays on autoship, you keep earning, plus smaller points from their referrals too, 3 generations deep.</p><span class="rate y">You earn 2.5% + 0.5% + 0.25%</span></section>
 <section class="card"><div class="icon d"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="12" rx="3" fill="#F5BD00"/><path d="M3 11h18" stroke="#0b3d24" stroke-width="2"/><circle cx="17" cy="15.5" r="1.6" fill="#0b3d24"/></svg></div>
-<h3>Get paid automatically</h3><p>Points land in your dashboard after payment and delivery. The moment you reach 100 points, ₦10,000 is paid to your bank automatically.</p><span class="rate">100 points = ₦10,000</span></section>
+<h3>Get paid automatically</h3><p>Points land in your dashboard after payment and delivery. Reach 100 points, add bank details, request ₦10,000. Admin approves before transfer.</p><span class="rate">100 points = ₦10,000</span></section>
 </div>
 
 <h2 class="sec">See it happen</h2>
@@ -209,7 +209,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <div class="step"><h3>See points at checkout</h3><p>Your cart shows the points this order will earn you, and your referrer, before you pay.</p></div>
 <div class="step"><h3>Pay and receive</h3><p>Pay by card, transfer or USSD. Delivery is free anywhere in Nigeria.</p></div>
 <div class="step"><h3>Points become yours</h3><p>After payment and delivery, pending points turn available in your dashboard.</p></div>
-<div class="step"><h3>Reach 100, get paid</h3><p>At 100 points, ₦10,000 is sent to your bank automatically.</p></div>
+<div class="step"><h3>Reach 100, get paid</h3><p>At 100 points, request ₦10,000 payout. Admin approves before Paystack transfer.</p></div>
 </div>
 
 <h2 class="sec">Three generations of earning</h2>
@@ -226,6 +226,11 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <div class="dcard"><h3>My points</h3><div class="big"><span id="dashPoints">0</span> <small>points</small></div><p id="dashBalance">Available balance: ₦0</p><div class="progress"><i id="dashProgress" style="width:0%"></i></div><p id="dashToPayout">Register to start earning toward your ₦10,000 automatic payment.</p></div>
 <div class="dcard"><h3>My referral link</h3><input readonly value="Register to get your referral link" id="refLink"><p><button class="btn small" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('refLink').value);this.textContent='Copied'">Copy link</button>
 <a class="btn gold small" href="https://wa.me/?text=Join%20Asoherbs%20Rewards%20and%20earn%20points%20with%20me" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
+<div class="dcard" id="payoutCard"><h3>My payout</h3><p id="payoutSummary">Bank details are asked only from 80 points. Payout request opens at 100 points.</p>
+<form id="payoutForm" style="display:none"><label>Bank name</label><input id="bankName" autocomplete="off">
+<label>Account name</label><input id="bankAccountName" autocomplete="name">
+<label>10-digit account number</label><input id="bankAccountNumber" inputmode="numeric" maxlength="10" autocomplete="off">
+<p><button class="btn gold small" type="submit">Request ₦10,000 payout</button></p><p id="payoutMsg" aria-live="polite"></p></form></div>
 <div class="dcard"><h3>My autoship</h3><p id="autoshipSummary">Tea autoship, 2 packs minimum, monthly. Fallosure Kit is not on autoship.</p><p>Reminder before every charge. Pause or cancel anytime. No charge is taken when you pick.</p><div class="autoship-actions"><button class="btn gold small" type="button" id="pickAutoshipBtn">Pick my autoship</button><button class="btn ghost small" type="button" id="pauseAutoshipBtn">Pause autoship</button><button class="btn ghost small" type="button" id="cancelAutoshipBtn">Cancel</button></div><p id="autoshipCardMsg" aria-live="polite"></p></div>
 </div>
 
@@ -285,7 +290,7 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <nav class="bottom"><a href="/">Home</a><a href="/shop">Shop</a><a class="on" href="/rewards">Rewards</a><a href="/track-order/">Track Order</a><a href="#join" style="color:#8a6400">Register</a></nav>
 <script>
 (function(){
- var q=new URLSearchParams(location.search); var ref=q.get('ref'); if(ref) document.getElementById('joinRef').value=ref;
+ var q=new URLSearchParams(location.search); var ref=q.get('ref'); if(ref){document.getElementById('joinRef').value=ref;try{localStorage.setItem('asoherbs_ref',ref.toUpperCase())}catch(e){}}
  function esc(v){return String(v==null?'':v).replace(/</g,'&lt;')}
  function showDash(d){
    if(!d||!d.member) return;
@@ -296,10 +301,25 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
    document.getElementById('dashToPayout').textContent=d.points.to_payout>0 ? d.points.to_payout+' points to your \u20A610,000 automatic payment.' : 'You have reached 100 points.';
    document.getElementById('refLink').value=d.referral_link;
    if(d.autoship){var a=d.autoship;var when=a.next_charge_at?new Date(a.next_charge_at).toLocaleDateString('en-NG',{day:'numeric',month:'long',year:'numeric'}):'';var dayNum=a.day_of_month||(a.next_charge_at?Number(String(a.next_charge_at).slice(8,10)):null);var every=dayNum?('every '+ordinal(dayNum)+' of the month'+(dayNum>28?' (last day in shorter months)':'')):'';document.getElementById('autoshipSummary').textContent=a.product_name+', '+a.packs+' packs monthly, \u20A6'+Number(a.amount_ngn).toLocaleString()+(every?', '+every:'')+'. Status: '+a.status+(when?'. Next date: '+when:'')+'.';document.getElementById('pauseAutoshipBtn').textContent=a.status==='paused'?'Resume autoship':'Pause autoship';if(dayNum)document.getElementById('autoshipDay').value=String(dayNum);}
+   var pf=document.getElementById('payoutForm');var ps=document.getElementById('payoutSummary');
+   if(d.payout){ps.textContent='Latest payout: '+d.payout.points+' points, \u20A6'+Number(d.payout.amount_ngn).toLocaleString()+', status '+d.payout.status+'.';}
+   if(d.points.available>=80){pf.style.display='block';if(!d.payout)ps.textContent=d.points.available>=100?'You can request \u20A610,000 payout now. Admin approves before transfer.':'Add bank details now. Payout request opens at 100 points.';
+    if(d.bank&&d.bank.bank_name)document.getElementById('bankName').value=d.bank.bank_name;
+    if(d.bank&&d.bank.bank_account_name)document.getElementById('bankAccountName').value=d.bank.bank_account_name;}
+   else{pf.style.display='none';}
    var rows=(d.activity||[]).map(function(a){return '<tr><td>'+esc(a.note||a.kind)+'</td><td>'+a.points+'</td><td>'+esc(a.status)+'</td></tr>'}).join('');
    document.getElementById('dashActivity').innerHTML=rows||'<tr><td colspan="3">No points activity yet. Points appear after a qualifying order is paid and delivered.</td></tr>';
  }
 
+
+ var payoutForm=document.getElementById('payoutForm');
+ if(payoutForm)payoutForm.addEventListener('submit',function(e){e.preventDefault();
+  var msg=document.getElementById('payoutMsg');msg.textContent='Sending payout request...';
+  fetch('/api/rewards/payout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bank_name:document.getElementById('bankName').value,bank_account_name:document.getElementById('bankAccountName').value,bank_account_number:document.getElementById('bankAccountNumber').value})})
+  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+  .then(function(x){msg.textContent=x.d.message||x.d.error||'Done.';if(x.ok&&x.d.member)showDash(x.d);})
+  .catch(function(){msg.textContent='Could not send payout request. Try again.';});
+ });
  var picker=document.getElementById('autoshipPicker');
  var dayInput=document.getElementById('autoshipDay');
  function ordinal(d){d=Number(d);var suf=(d%100>=11&&d%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[d%10]||'th');return d+suf;}

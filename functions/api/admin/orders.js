@@ -1,3 +1,4 @@
+import { releasePointsForDeliveredOrder, voidPointsForOrder } from "../../_lib/rewards.js";
 
 const ADMIN_EMAIL = "bukola@asoherbs.com";
 const COOKIE_NAME = "__Host-aso_admin";
@@ -244,7 +245,12 @@ export async function onRequestPost({ request, env, data }) {
       ).bind(orderNumber, status, note || ("Fulfilment status changed from " + current + " to " + status + " by administrator."))
     ]);
 
-    return json({ success: true, order_number: orderNumber, previous_status: current, fulfillment_status: status });
+    let rewards = null;
+    try {
+      if (status === "delivered") rewards = await releasePointsForDeliveredOrder(env, orderNumber);
+      if (status === "cancelled") rewards = await voidPointsForOrder(env, orderNumber, "Order cancelled by admin");
+    } catch (e) { console.error("Rewards release failed:", e?.message || "unknown"); }
+    return json({ success: true, order_number: orderNumber, previous_status: current, fulfillment_status: status, rewards });
   } catch (error) {
     return json({ error: "Unable to update fulfilment status." }, 500);
   }

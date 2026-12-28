@@ -4,6 +4,7 @@ import {
   notifyPaymentReceived
 } from "../_lib/whatsapp.js";
 import { notifyAdminOrderPaid } from "../_lib/admin-email.js";
+import { awardPointsForPaidOrder } from "../_lib/rewards.js";
 
 const ALLOWED_ORIGINS = [
   "https://asoherbs.com",
@@ -469,8 +470,20 @@ export async function onRequestPost({ request, env, waitUntil }) {
       }
     }
 
+    // Automatic rewards points: pending until delivery. Idempotent, so
+    // verify callback and Paystack webhook cannot double-award.
+    let rewards = null;
+    try {
+      rewards = await awardPointsForPaidOrder(env, {
+        ...order, amount_paid: transaction.amount
+      });
+    } catch (e) {
+      console.error("Rewards points award failed:", e?.message || "unknown");
+    }
+
     return json({
       verified: true,
+      rewards_points: rewards ? "pending_delivery" : null,
       reference: transaction.reference,
       order_number: order.order_number,
       product: order.product_name,
