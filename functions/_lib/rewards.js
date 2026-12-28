@@ -47,9 +47,22 @@ export async function memberFromRequest(db, request) {
   const row = await db.prepare(`SELECT mb.* FROM member_sessions s JOIN members mb ON mb.id=s.member_id WHERE s.token_hash=? AND s.expires_at>datetime('now')`).bind(hash).first();
   return row || null;
 }
+export const AUTOSHIP_TEAS = {
+  "fibrocare-tea": "Fibrocare Tea",
+  "dang-shen-tea": "Dang Shen Tea",
+  "cang-zhu-tea": "Cang Zhu Tea",
+  "liver-comfort-tea": "Liver Comfort Tea",
+  "dong-quai-tea": "Dong Quai Tea",
+  "kidney-care-tea": "Kidney Care Tea",
+  "an-ho-tea": "AN HO Tea",
+  "brain-cleansing-tea": "Brain Cleansing Tea",
+  "stress-relief-tea": "Stress Relief Tea"
+};
+export const AUTOSHIP_PRICES = { 2: 46999, 3: 66999 };
 export async function dashboard(db, member) {
   const bal = await db.prepare(`SELECT COALESCE(SUM(CASE WHEN status='available' THEN points ELSE 0 END),0) AS available, COALESCE(SUM(CASE WHEN status='pending' THEN points ELSE 0 END),0) AS pending FROM points_ledger WHERE member_id=?`).bind(member.id).first();
   const refs = await db.prepare("SELECT COUNT(*) AS n FROM members WHERE parent_member_id=?").bind(member.id).first();
+  const autoship = await db.prepare("SELECT id,product_name,packs,amount_ngn,status,next_charge_at,created_at FROM autoships WHERE member_id=? ORDER BY id DESC LIMIT 1").bind(member.id).first();
   const activity = await db.prepare("SELECT kind,points,status,note,created_at FROM points_ledger WHERE member_id=? ORDER BY id DESC LIMIT 20").bind(member.id).all();
   const available = Math.round((bal?.available || 0) * 100) / 100;
   return {
@@ -57,6 +70,7 @@ export async function dashboard(db, member) {
     referral_link: `https://www.asoherbs.com/rewards?ref=${member.referral_code}`,
     points: { available, pending: Math.round((bal?.pending || 0) * 100) / 100, value_ngn: Math.round(available * 100), to_payout: Math.max(0, Math.round((100 - available) * 100) / 100) },
     referrals: refs?.n || 0,
+    autoship: autoship || null,
     activity: activity.results || []
   };
 }

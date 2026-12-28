@@ -107,6 +107,28 @@ input,select{width:100%;padding:14px;border:1.5px solid #cfdcc9;border-radius:14
 .terms{background:#fff;border:1px solid #e3ecdd;border-radius:24px;padding:26px;margin-top:16px}
 .terms h3{margin:0 0 10px;color:var(--dark)}.terms li{margin:6px 0;color:#41564a}
 .note{font-size:14px;color:var(--muted)}
+
+.autoship-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.autoship-actions .btn{flex:1 1 auto;justify-content:center}
+#autoshipPicker{display:none;margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:22px}
+#autoshipPicker.open{display:block}
+#autoshipPicker h3{color:var(--gold2);margin:0 0 6px;font-size:20px}
+#autoshipPicker p{color:#eaffef}
+.tea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.tea-option{display:block;background:#fff;color:var(--ink);border:3px solid transparent;border-radius:18px;padding:12px;cursor:pointer;text-align:center}
+.tea-option img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:12px;display:block;background:var(--mint)}
+.tea-option strong{display:block;margin:9px 0 2px;color:var(--dark)}
+.tea-option a{font-size:13px;font-weight:800;color:var(--green)}
+.tea-option input{width:auto;margin:8px 6px 0 0}
+.tea-option:has(input:checked){border-color:var(--gold);box-shadow:0 10px 24px rgba(245,189,0,.35)}
+.pack-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.pack-option{display:block;background:#fff;color:var(--ink);border:3px solid transparent;border-radius:18px;padding:16px;cursor:pointer;text-align:center}
+.pack-option strong{display:block;font-size:19px;color:var(--dark)}
+.pack-option input{width:auto;margin-right:6px}
+.pack-option:has(input:checked){border-color:var(--gold)}
+#autoshipPicker label{color:#fff}
+#autoshipMsg{font-weight:800}
+@media(max-width:560px){.pack-row{grid-template-columns:1fr}.tea-grid{grid-template-columns:1fr 1fr}}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3ecdd;display:flex;justify-content:space-around;padding:11px 4px;font-size:13.5px;font-weight:800;z-index:20;box-shadow:0 -8px 24px rgba(11,61,36,.08)}
 nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--green)}
 @media(max-width:760px){.hero{padding:34px 22px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:290px}.people{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stats{grid-template-columns:1fr 1fr 1fr;gap:9px}.stat{padding:16px 8px}.gens{grid-template-columns:1fr}.dash,.join,.example{padding:24px 18px}}
@@ -204,8 +226,27 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <div class="dcard"><h3>My points</h3><div class="big"><span id="dashPoints">0</span> <small>points</small></div><p id="dashBalance">Available balance: ₦0</p><div class="progress"><i id="dashProgress" style="width:0%"></i></div><p id="dashToPayout">Register to start earning toward your ₦10,000 automatic payment.</p></div>
 <div class="dcard"><h3>My referral link</h3><input readonly value="Register to get your referral link" id="refLink"><p><button class="btn small" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('refLink').value);this.textContent='Copied'">Copy link</button>
 <a class="btn gold small" href="https://wa.me/?text=Join%20Asoherbs%20Rewards%20and%20earn%20points%20with%20me" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
-<div class="dcard"><h3>My autoship</h3><p>Tea autoship, 2 packs minimum, monthly. Fallosure Kit is not on autoship.</p><p>Reminder before every charge. Pause or cancel anytime.</p><p><button class="btn ghost small" type="button">Pause autoship</button></p></div>
+<div class="dcard"><h3>My autoship</h3><p id="autoshipSummary">Tea autoship, 2 packs minimum, monthly. Fallosure Kit is not on autoship.</p><p>Reminder before every charge. Pause or cancel anytime. No charge is taken when you pick.</p><div class="autoship-actions"><button class="btn gold small" type="button" id="pickAutoshipBtn">Pick my autoship</button><button class="btn ghost small" type="button" id="pauseAutoshipBtn">Pause autoship</button><button class="btn ghost small" type="button" id="cancelAutoshipBtn">Cancel</button></div><p id="autoshipCardMsg" aria-live="polite"></p></div>
 </div>
+
+<section id="autoshipPicker" aria-label="Pick my autoship">
+<h3>Select my autoship</h3>
+<p>Pick your tea, choose 2 or 3 packs monthly, then choose your monthly date. Fallosure Kit is not on autoship. Saving your pick takes no charge. We will remind you before any charge, and you can pause or cancel anytime.</p>
+<form id="autoshipForm">
+<div class="tea-grid"><label class="tea-option"><img src="/homepage-fibrocare-slide.png" alt="Asoherbs Fibrocare Tea"><strong>Fibrocare Tea</strong><a href="/fibrocare-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="fibrocare-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-dang-shen-slide.png" alt="Asoherbs Dang Shen Tea"><strong>Dang Shen Tea</strong><a href="/dang-shen-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="dang-shen-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-cang-zhu-slide.png" alt="Asoherbs Cang Zhu Tea"><strong>Cang Zhu Tea</strong><a href="/cang-zhu-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="cang-zhu-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-liver-comfort-slide.png" alt="Asoherbs Liver Comfort Tea"><strong>Liver Comfort Tea</strong><a href="/liver-comfort-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="liver-comfort-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-dong-quai-slide.png" alt="Asoherbs Dong Quai Tea"><strong>Dong Quai Tea</strong><a href="/dong-quai-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="dong-quai-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-kidney-care-slide.png" alt="Asoherbs Kidney Care Tea"><strong>Kidney Care Tea</strong><a href="/kidney-care-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="kidney-care-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-An-Ho-slide.png" alt="Asoherbs AN HO Tea"><strong>AN HO Tea</strong><a href="/an-ho-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="an-ho-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-Brain-cleansing-slide.png" alt="Asoherbs Brain Cleansing Tea"><strong>Brain Cleansing Tea</strong><a href="/brain-cleansing-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="brain-cleansing-tea"> Pick this tea</label><label class="tea-option"><img src="/homepage-stress-relief-slide.png" alt="Asoherbs Stress Relief Tea"><strong>Stress Relief Tea</strong><a href="/stress-relief-tea.html">View product</a><br><input type="radio" name="autoshipTea" value="stress-relief-tea"> Pick this tea</label></div>
+<label>How many packs every month?</label>
+<div class="pack-row">
+<label class="pack-option"><input type="radio" name="autoshipPacks" value="2" checked><strong>2 packs</strong>₦46,999 monthly</label>
+<label class="pack-option"><input type="radio" name="autoshipPacks" value="3"><strong>3 packs</strong>₦66,999 monthly, 30 days use</label>
+</div>
+<label for="autoshipDate">Monthly autoship date</label>
+<input id="autoshipDate" type="date" required>
+<p id="autoshipSummaryPick">Your pick will show here.</p>
+<p><button class="btn gold" type="submit" id="saveAutoshipBtn">Save my autoship</button>
+<a class="btn ghost" href="/shop">See all products in shop</a></p>
+<p id="autoshipMsg" aria-live="polite"></p>
+</form>
+</section>
 <table><thead><tr><th>Activity</th><th>Points</th><th>Status</th></tr>
 </thead><tbody id="dashActivity"><tr><td colspan="3">No points activity yet.</td></tr></tbody></table>
 </section>
@@ -253,9 +294,46 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
    document.getElementById('dashProgress').style.width=Math.min(100,d.points.available)+'%';
    document.getElementById('dashToPayout').textContent=d.points.to_payout>0 ? d.points.to_payout+' points to your \u20A610,000 automatic payment.' : 'You have reached 100 points.';
    document.getElementById('refLink').value=d.referral_link;
+   if(d.autoship){var a=d.autoship;var when=a.next_charge_at?new Date(a.next_charge_at).toLocaleDateString('en-NG',{day:'numeric',month:'long',year:'numeric'}):'';document.getElementById('autoshipSummary').textContent=a.product_name+', '+a.packs+' packs monthly, \u20A6'+Number(a.amount_ngn).toLocaleString()+'. Status: '+a.status+(when?'. Next monthly date: '+when:'')+'.';document.getElementById('pauseAutoshipBtn').textContent=a.status==='paused'?'Resume autoship':'Pause autoship';}
    var rows=(d.activity||[]).map(function(a){return '<tr><td>'+esc(a.note||a.kind)+'</td><td>'+a.points+'</td><td>'+esc(a.status)+'</td></tr>'}).join('');
    document.getElementById('dashActivity').innerHTML=rows||'<tr><td colspan="3">No points activity yet. Points appear after a qualifying order is paid and delivered.</td></tr>';
  }
+
+ var picker=document.getElementById('autoshipPicker');
+ var dateInput=document.getElementById('autoshipDate');
+ var today=new Date(); var iso=today.toISOString().slice(0,10); dateInput.min=iso;
+ var max=new Date(today.getTime()+92*86400000); dateInput.max=max.toISOString().slice(0,10);
+ function autoshipPickSummary(){
+   var tea=document.querySelector('input[name="autoshipTea"]:checked');
+   var packs=document.querySelector('input[name="autoshipPacks"]:checked');
+   var name=tea?tea.closest('label').querySelector('strong').textContent:'No tea picked yet';
+   var amount=packs&&packs.value==='3'?'\u20A666,999':'\u20A646,999';
+   document.getElementById('autoshipSummaryPick').textContent=name+' | '+(packs?packs.value:'2')+' packs monthly | '+amount+(dateInput.value?' | monthly date '+dateInput.value:' | choose your monthly date');
+ }
+ picker.addEventListener('change',autoshipPickSummary); dateInput.addEventListener('change',autoshipPickSummary);
+ document.getElementById('pickAutoshipBtn').addEventListener('click',function(){picker.classList.add('open');autoshipPickSummary();picker.scrollIntoView({behavior:'smooth',block:'start'});});
+ function autoshipCall(payload,msgEl){
+   msgEl.textContent='Please wait...';
+   return fetch('/api/rewards/autoship',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+   .then(function(x){msgEl.textContent=x.d.message||x.d.error||'Done.';document.getElementById('autoshipCardMsg').textContent=msgEl.textContent;if(x.ok){showDash(x.d);if(payload.action==='save')document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});}if(x.d.error&&x.d.error.indexOf('register or login')>-1)document.getElementById('join').scrollIntoView({behavior:'smooth'});return x;})
+   .catch(function(){msgEl.textContent='Network problem. Please try again.';});
+ }
+ document.getElementById('autoshipForm').addEventListener('submit',function(e){e.preventDefault();
+   var tea=document.querySelector('input[name="autoshipTea"]:checked');
+   var packs=document.querySelector('input[name="autoshipPacks"]:checked');
+   var msg=document.getElementById('autoshipMsg');
+   if(!tea){msg.textContent='Please pick your tea first.';return;}
+   if(!dateInput.value){msg.textContent='Please choose your monthly date.';return;}
+   autoshipCall({action:'save',product:tea.value,packs:Number(packs.value),start_date:dateInput.value},msg);
+ });
+ document.getElementById('pauseAutoshipBtn').addEventListener('click',function(){
+   var resume=this.textContent.indexOf('Resume')===0;
+   autoshipCall({action:resume?'resume':'pause'},document.getElementById('autoshipCardMsg'));
+ });
+ document.getElementById('cancelAutoshipBtn').addEventListener('click',function(){
+   if(confirm('Cancel your autoship? You can pick a new one anytime.'))autoshipCall({action:'cancel'},document.getElementById('autoshipCardMsg'));
+ });
  fetch('/api/rewards/me').then(function(r){return r.json()}).then(showDash).catch(function(){});
  document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();
    var msg=document.getElementById('joinMsg'); msg.textContent='Saving your registration...';
