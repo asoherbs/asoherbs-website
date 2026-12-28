@@ -286,3 +286,13 @@ header .cartbtn span,header>a.btn span{color:#fff!important}
 .bv2-card .ico{font-size:30px}.bv2-card h3{margin:8px 0 4px;color:#0b3d24}.bv2-card p{margin:0;font-size:14px;color:#44564a}
 @media(max-width:640px){.bv2-cards{grid-template-columns:1fr}.hero h1{font-size:29px!important}}
 .bv2-photos img{aspect-ratio:4/5!important;object-fit:cover!important;height:auto!important}
+
+/* Compact trust cards v3 (2026-12-28): tighter spacing, herbal scientist illustration */
+.bv2-cards{gap:8px!important;max-width:980px;margin:12px auto!important;padding:0 12px!important}
+.bv2-card{border-radius:16px!important;padding:12px 14px!important}
+.bv2-card .ico{font-size:22px!important;line-height:1!important}
+.bv2-card .ico.scientist{display:flex;justify-content:center}
+.bv2-card .scientist-art{width:74px;height:56px;display:block}
+.bv2-card h3{margin:4px 0 2px!important;font-size:17px!important;line-height:1.2!important}
+.bv2-card p{font-size:13.5px!important;line-height:1.35!important}
+@media(max-width:640px){.bv2-cards{gap:8px!important;margin:10px auto!important;padding:0 12px!important}.bv2-card{padding:11px 14px!important}.bv2-card .scientist-art{width:70px;height:52px}}
