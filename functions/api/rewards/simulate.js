@@ -1,7 +1,7 @@
 import { json, ensurePointsSchema, awardPointsForPaidOrder, releasePointsForDeliveredOrder, dashboard } from "../../_lib/rewards.js";
-// Preview only: requires REWARDS_DEV_SIMULATE=1 (never set in production).
+// Preview only: requires REWARDS_DEV_OTP=1 (never set in production).
 export async function onRequestPost({ request, env }) {
-  if (String(env.REWARDS_DEV_SIMULATE || "") !== "1") return json({ error: "Simulation disabled." }, 403);
+  if (String(env.REWARDS_DEV_OTP || "") !== "1") return json({ error: "Simulation disabled." }, 403);
   if (!env.REWARDS_DB) return json({ error: "No rewards DB." }, 503);
   const db = env.REWARDS_DB; await ensurePointsSchema(db);
   const stamp = Date.now();
