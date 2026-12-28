@@ -133,3 +133,106 @@ footer p{margin:3px 0!important;font-size:13px!important;line-height:1.45!import
  .ah-plus{width:38px!important;height:38px!important;bottom:2px!important}
 }
 .sectionhead .eyebrow{display:none!important}
+
+/* Calm v3 (2026-12-28): reference releafwellness.in, quiet top, smaller product images */
+body{background:#fcfefb!important}
+.topline{background:#0b2e1a!important;padding:6px 10px!important;font-size:11px!important;letter-spacing:.14em!important;font-weight:700}
+header{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #edf2ea!important;padding:8px 14px!important;min-height:56px}
+.logo{flex:0 0 118px!important;max-width:118px!important}
+.logo img{width:118px!important;height:34px!important;max-height:34px!important}
+.cartbtn{background:#fff!important;color:var(--ah-dark)!important;border:1px solid #dfe8dc!important;padding:8px 12px!important;font-size:12.5px!important}
+.ah-search{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid #dfe8dc;background:#fff;color:var(--ah-dark);font-size:17px;cursor:pointer;flex:0 0 38px}
+header nav{gap:16px!important}
+header nav a,header .nav-products-trigger{font-size:13px!important;font-weight:600!important;color:#435347!important}
+/* one calm hero message */
+.hero{background:#f4f8f1!important;padding:30px 18px 26px!important;text-align:left!important}
+.hero-inner{max-width:640px;margin:0 auto}
+.hero .eyebrow,.hero-prices,.hero-note{display:none!important}
+.hero h1{font-size:30px!important;line-height:1.16!important;margin:0 0 10px!important;color:var(--ah-dark)!important;text-align:left!important}
+.hero p{font-size:15px!important;line-height:1.55!important;margin:0 0 16px!important;color:#536257!important;text-align:left!important}
+.hero .hero-cta{margin:0!important;justify-content:flex-start!important;text-align:left!important}
+.trust-bar{display:none!important}
+/* shop by concern circles */
+.ah-concerns{max-width:1160px;margin:0 auto;padding:20px 14px 4px}
+.ah-concerns h2{font-size:20px;margin:0 0 12px;color:var(--ah-dark)}
+.ah-concern-row{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.ah-concern-row::-webkit-scrollbar{display:none}
+.ah-concern-item{flex:0 0 76px;text-align:center;text-decoration:none;color:#33473a;font-size:11.5px;font-weight:600;line-height:1.3}
+.ah-concern-circle{width:62px;height:62px;margin:0 auto 7px;border-radius:50%;background:#eef5ea;border:1px solid #e0ebdb;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ah-green)}
+.ah-concern-item:active .ah-concern-circle{background:#dff0d8}
+/* trust badges row */
+.ah-badges{max-width:1160px;margin:6px auto 0;padding:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ah-badge{background:#fff;border:1px solid #e7efe3;border-radius:12px;padding:12px;font-size:12.5px;color:#536257;line-height:1.4}
+.ah-badge strong{display:block;color:var(--ah-dark);font-size:13.5px;margin-bottom:2px}
+@media(min-width:900px){.ah-badges{grid-template-columns:repeat(4,1fr);padding:14px 24px}.ah-concerns{padding:24px 24px 4px}}
+/* smaller product images, more air, still compact */
+.wrap{padding:18px 16px 22px!important}
+.sectionhead h1,.sectionhead h2{font-size:22px!important;color:var(--ah-dark)!important}
+.sectionhead p{font-size:13.5px!important;color:#66756a!important}
+.ah-filter{display:none!important}
+.shop-grid,.product-carousel{gap:24px 16px!important}
+.shop-card,.product-slide{background:#fff!important;border:1px solid #edf2ea!important;border-radius:16px!important;padding:12px 12px 14px!important}
+.shop-card img,.product-slide img{width:80%!important;margin:2px auto 10px!important;aspect-ratio:1/1!important;object-fit:contain!important;background:#f4f8f1!important;border-radius:12px!important}
+.shop-card-body{padding:0!important}
+.shop-card h2,.product-slide-title{font-size:14.5px!important;margin:0 40px 2px 0!important}
+.shop-price,.product-slide-price{font-size:14.5px!important;margin:0 40px 0 0!important}
+.shop-price small{font-size:10.5px!important}
+.ah-plus,.product-slide .ah-plus{width:34px!important;height:34px!important;font-size:22px!important;right:10px!important;bottom:12px!important;background:var(--ah-green)!important}
+.ah-sheet-search{width:100%;padding:12px 14px;border:1px solid #dfe8dc;border-radius:999px;font-size:15px;margin:0 0 10px;outline:none}
+.ah-sheet-search:focus{border-color:var(--ah-green)}
+@media(min-width:900px){
+ .hero{padding:44px 24px 38px!important;text-align:center!important}
+ .hero h1{font-size:40px!important;text-align:center!important}
+ .hero p{text-align:center!important}
+ .hero .hero-cta{justify-content:center!important;text-align:center!important}
+ .shop-card img,.product-slide img{width:76%!important}
+}
+@media(max-width:760px){
+ .logo{flex-basis:112px!important;max-width:112px!important}
+ .logo img{width:112px!important}
+ header{gap:8px!important}
+}
+.product-slide::after{display:none!important;content:none!important}
+.product-slide-title,.product-slide-price{position:static!important;text-shadow:none!important;display:block!important}
+.product-slide-title{color:var(--ah-dark)!important}
+.product-slide-price{color:var(--ah-green)!important}
+
+/* Calm v3b: product, FAQ, about, contact, cart lessons from reference page types */
+header>a>img{width:118px!important;height:34px!important;object-fit:contain}
+header .btn{background:#fff!important;color:var(--ah-dark)!important;border:1px solid #dfe8dc!important;padding:8px 12px!important;font-size:12.5px!important}
+.intro{text-align:left!important;padding:6px 0 4px!important}
+.intro h1{font-size:28px!important;color:var(--ah-dark)!important;margin:0 0 6px!important;line-height:1.2}
+.intro p{color:#536257!important;font-size:15px!important;margin:0!important}
+.sf1-quickbuy{background:#fff!important;border:1px solid #e7efe3!important;border-radius:16px!important;padding:16px!important;box-shadow:none!important;margin:14px 0!important}
+.sf1-price{font-size:24px!important;color:var(--ah-dark)!important;margin:0 0 4px!important}
+.sf1-note,.sf1-trust{color:#66756a!important;font-size:13px!important;line-height:1.5!important}
+.sf1-quickbuy select{width:100%;padding:12px;border:1px solid #dfe8dc;border-radius:10px;font-size:15px;background:#fcfefb;margin:6px 0 12px}
+.sf1-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+.sf1-btn{border-radius:999px!important;padding:13px 10px!important;font-weight:800!important;text-align:center}
+.gallery,.gallery-card{background:#fff!important;border:1px solid #edf2ea!important;border-radius:16px!important;padding:14px!important}
+.gallery-slide img,.gallery-main img{width:82%!important;margin:0 auto!important;display:block;object-fit:contain!important;border-radius:12px!important}
+.hero-price{font-size:30px!important;color:var(--ah-dark)!important;font-weight:900}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px!important}
+.hero-actions .btn{flex:1 1 160px}
+/* FAQ accordion, clean rows */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{background:#fff!important;border:1px solid #e7efe3!important;border-radius:12px!important;padding:4px 16px!important;margin:0 0 10px!important}
+.faq-item summary{font-weight:700!important;color:var(--ah-dark)!important;padding:12px 0!important;cursor:pointer;font-size:15px}
+.faq-item p{color:#536257!important;font-size:14.5px!important;line-height:1.6!important;margin:0 0 14px!important}
+.faq-more{text-align:center;color:#536257}
+/* about, services, contact cards */
+.contentgrid,.perkgrid{gap:14px!important}
+.infocard,.perk{background:#fff!important;border:1px solid #e7efe3!important;border-radius:16px!important;padding:18px!important;box-shadow:none!important}
+.infocard h3,.perk h3{color:var(--ah-dark)!important;margin:0 0 8px!important;font-size:17px}
+.infocard p,.perk p{color:#536257!important;font-size:14.5px!important;line-height:1.6!important}
+.contact{text-align:left!important}
+.contact .btn{border-radius:999px!important}
+/* cart drawer, clear steps */
+.overlay .panel{border-radius:20px 20px 0 0!important;padding:20px 18px 28px!important;background:#fcfefb!important}
+.panelhead h2{color:var(--ah-dark)!important;font-size:20px!important}
+.checkout-note{background:#eef5ea!important;border-radius:10px;padding:10px 12px!important;color:#435347!important;line-height:1.5!important}
+.cartrow{background:#fff!important;border:1px solid #e7efe3!important;border-radius:12px!important;padding:12px!important;margin:0 0 10px!important}
+.total{font-size:18px!important;font-weight:900!important;color:var(--ah-dark)!important;padding:12px 0!important}
+#checkoutForm input,#checkoutForm select,#checkoutForm textarea{width:100%;padding:12px;border:1px solid #dfe8dc;border-radius:10px;font-size:15px;background:#fff;margin:4px 0 12px}
+#checkoutForm label{font-weight:700;font-size:13.5px;color:#33473a}
+@media(min-width:900px){.gallery-slide img,.gallery-main img{width:62%!important}.intro h1{font-size:36px!important}}
