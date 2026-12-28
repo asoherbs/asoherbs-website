@@ -296,3 +296,18 @@ header .cartbtn span,header>a.btn span{color:#fff!important}
 .bv2-card h3{margin:4px 0 2px!important;font-size:17px!important;line-height:1.2!important}
 .bv2-card p{font-size:13.5px!important;line-height:1.35!important}
 @media(max-width:640px){.bv2-cards{gap:8px!important;margin:10px auto!important;padding:0 12px!important}.bv2-card{padding:11px 14px!important}.bv2-card .scientist-art{width:70px;height:52px}}
+
+/* Combined preview: hamburger drawer + Register bottom nav */
+.ah-burger{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--ah-green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 8px 20px rgba(0,128,55,.30);margin-right:2px}
+.ah-burger span{display:block;width:20px;height:2.6px;border-radius:3px;background:#fff}
+.ah-drawer{display:none;position:fixed;inset:0;z-index:120;background:rgba(7,23,13,.55)}
+.ah-drawer.open{display:block}
+.ah-drawer-panel{position:absolute;left:0;top:0;bottom:0;width:min(84vw,340px);background:linear-gradient(180deg,#062e1a,#0b3d24 45%,#fff 45.2%);padding:22px 20px 30px;overflow:auto;box-shadow:18px 0 45px rgba(0,0,0,.25)}
+.ah-drawer-brand{color:#fff;font-size:28px;font-weight:900;letter-spacing:.01em}
+.ah-drawer-sub{color:#cdeeda;margin:2px 0 58px;font-weight:700;font-size:14px}
+.ah-drawer-panel a{display:block;padding:14px 6px;border-bottom:1px solid #e7efe3;color:var(--ah-ink);text-decoration:none;font-weight:800;font-size:16px}
+.ah-drawer-panel a span{display:block;font-size:12.5px;color:#5a6b5e;font-weight:700;margin-top:2px}
+.ah-drawer-panel a.ah-drawer-gold{background:linear-gradient(135deg,#fff3cd,#ffe58a);border:1px solid #f0d47a;border-radius:14px;padding:14px;margin:10px 0;color:#062e1a}
+.ah-register{color:#8a6400!important;font-weight:900!important}
+.ah-register .ic{color:#c99300;font-size:24px!important}
+@media(max-width:760px){header .logo{flex-basis:118px!important;max-width:118px!important}header .logo img{width:118px!important}}
