@@ -142,6 +142,10 @@
   }
   function loadClarity(projectId) {
     if (!projectId || window.__ahClarityLoaded) return;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { loadClarity(projectId); }, { once: true });
+      return;
+    }
     window.__ahClarityLoaded = true;
     maskPrivate(document);
     (function (c, l, a, r, i, t, y) {
