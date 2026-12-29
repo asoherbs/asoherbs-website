@@ -1,9 +1,12 @@
 import { json, clean, normPhone, randomCode, ensureSchema, createSession, dashboard, originOk } from "../../_lib/rewards.js";
+import { verifyTurnstile } from "../../_lib/turnstile.js";
 export async function onRequestPost({ request, env }) {
   if (!originOk(request)) return json({ error: "Not allowed." }, 403);
   if (!env.REWARDS_DB) return json({ error: "Rewards registration is not switched on yet." }, 503);
   let b; try { b = await request.json(); } catch { return json({ error: "Invalid submission." }, 400); }
   if (b && b.website) return json({ success: true }, 201); // honeypot
+  const turnstile = await verifyTurnstile(env, request, b?.turnstile_token, "rewards_register");
+  if (!turnstile.ok) return json({ error: turnstile.error }, 403);
   const name = clean(b.name, 80), email = clean(b.email, 120).toLowerCase(), phone = normPhone(b.phone);
   const ref = clean(b.referral_code, 30).toUpperCase();
   if (name.length < 3) return json({ error: "Please enter your full name." }, 400);
