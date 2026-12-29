@@ -1,4 +1,5 @@
 import { notifyAdminReviewSubmitted } from "../_lib/admin-email.js";
+import { verifyTurnstile } from "../_lib/turnstile.js";
 // Public reviews API: GET approved reviews, POST a new review (stored as pending).
 const ALLOWED_ORIGINS = ["https://asoherbs.com", "https://www.asoherbs.com"];
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -40,6 +41,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   // Hidden trap field: people leave it empty, simple bots fill it in.
   if (b && b.website) return json({ success: true, message: "Thank you. Your review has been received and will appear after moderation." }, 201);
+  const turnstile = await verifyTurnstile(env, request, b?.turnstile_token, "reviews");
+  if (!turnstile.ok) return json({ error: turnstile.error }, 403);
 
   const name = clean(b.name, 60), product = clean(b.product, 100), review = clean(b.review, 700), rating = Number(b.rating);
   if (name.length < 2 || !product || review.length < 10 || !Number.isInteger(rating) || rating < 1 || rating > 5)

@@ -134,7 +134,7 @@ input,select{width:100%;padding:14px;border:1.5px solid #cfdcc9;border-radius:14
 nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3ecdd;display:flex;justify-content:space-around;padding:11px 4px;font-size:13.5px;font-weight:800;z-index:20;box-shadow:0 -8px 24px rgba(11,61,36,.08)}
 nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--green)}
 @media(max-width:760px){.hero{padding:34px 22px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:290px}.people{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stats{grid-template-columns:1fr 1fr 1fr;gap:9px}.stat{padding:16px 8px}.gens{grid-template-columns:1fr}.dash,.join,.example{padding:24px 18px}}
-</style></head><body>
+</style><script src="analytics.js?v=20261229a"></script></head><body>
 <div class="top">FREE DELIVERY ANYWHERE IN NIGERIA</div>
 <header><a href="/"><img class="logo" src="/asoherbs-logo.svg" alt="Asoherbs"></a><a class="btn small" href="/shop">Shop &amp; earn</a></header>
 <main>
@@ -269,12 +269,12 @@ nav.bottom a{color:var(--dark);text-decoration:none}nav.bottom a.on{color:var(--
 <label>Email (for login code)</label><input id="joinEmail" required type="email" autocomplete="email" placeholder="you@example.com">
 <label>Referral code (optional)</label><input id="joinRef" placeholder="ASO-XXXXXX">
 <input id="joinTrap" name="website" style="display:none" tabindex="-1" autocomplete="off">
-<p><button class="btn gold" type="submit" id="joinBtn">Join free in founding window</button></p>
+<div data-turnstile="rewards_register" style="margin:14px 0"></div><p><button class="btn gold" type="submit" id="joinBtn">Join free in founding window</button></p>
 <p id="joinMsg" class="note" aria-live="polite"></p></form>
 <hr style="border:0;border-top:1px solid #f0d47a;margin:22px 0">
 <h3>Already registered? Login</h3>
 <form id="loginForm"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
-<label>Login code (leave empty to receive a code)</label><input id="loginCode" autocomplete="one-time-code" inputmode="numeric" placeholder="6 digit code">
+<label>Login code (leave empty to receive a code)</label><input id="loginCode" autocomplete="one-time-code" inputmode="numeric" placeholder="6 digit code"><div data-turnstile="rewards_login" style="margin:14px 0"></div>
 <p><button class="btn" type="submit">Send code / Login</button></p>
 <p id="loginMsg" class="note" aria-live="polite"></p><div id="devCodeBox" style="display:none;background:#fff3c4;border:3px solid #f5bd00;border-radius:16px;padding:16px;margin-top:14px;text-align:center"><strong style="font-size:20px">Preview login code</strong><div id="devCode" style="font-size:42px;font-weight:900;letter-spacing:6px;color:#0b3d24;margin:8px 0"></div><p style="margin:0">Preview does not send email. This code is already filled in above. Tap Send code / Login again to enter your dashboard. On the live site, the code will come by email from alerts@asoherbs.com.</p></div></form></section>
 
