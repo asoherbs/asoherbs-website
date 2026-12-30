@@ -409,3 +409,7 @@ main.wrap .ah-bundle-bar{max-width:none}
 .shop-card .shop-card-body{order:2!important;flex:0 0 auto!important}
 .shop-card.featured .shop-card-body{padding-top:0!important}
 @media(max-width:520px){.ah-badge{min-height:132px!important;padding:12px!important;gap:8px!important}.ah-badge-icon{flex-basis:34px;width:34px;height:34px}.ah-badge-icon svg{width:20px;height:20px}.ah-badge strong{font-size:14px!important}}
+.shop-card.featured{display:flex!important;flex-direction:column!important}
+.shop-card.featured .shop-image-link{order:1!important}
+.shop-card.featured .shop-card-body{order:2!important}
+.shop-card.featured h2{display:block!important}
