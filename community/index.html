@@ -6,7 +6,7 @@
 <title>Real Gist | Ask &amp; Share</title>
 <meta name="description" content="Real Gist: ask questions, share real information and chit-chat. Health, family, business and everyday life. Free for everyone.">
 <link rel="canonical" href="https://www.asoherbs.com/community/">
-<link rel="stylesheet" href="../redesign.css?v=20261230bundlefix">
+<link rel="stylesheet" href="../redesign.css?v=20261230realgistplace">
 <style>
 :root{--green:#008037;--leaf:#689F38;--gold:#F5BD00;--ink:#183323;--cream:#FAFFF7}
 *{box-sizing:border-box}
@@ -265,5 +265,6 @@ const startSection=new URLSearchParams(location.search).get('section');
 if(startSection)activeSection=startSection;
 loadFeed(true).then(()=>{if(startTopic)openTopic(startTopic)});
 </script>
+<script src="../redesign.js?v=20261230realgistplace"></script>
 </body>
 </html>

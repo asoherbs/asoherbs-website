@@ -31,6 +31,7 @@ var shortConcerns=[
  ['Kidney','kidney-care-tea.html',ahArt.kidney],['Metabolic','an-ho-tea.html',ahArt.metabolic],
  ['Clarity','brain-cleansing-tea.html',ahArt.clarity],['Calm','stress-relief-tea.html',ahArt.calm]];
 document.addEventListener('DOMContentLoaded',function(){
+ var isCommunity=/\/community\/?$/.test(location.pathname);
  /* calm top: simple trust line, search icon in header */
  var top=document.querySelector('.topline');
  if(!top){top=document.createElement('div');top.className='topline';document.body.prepend(top);}
@@ -54,6 +55,7 @@ document.addEventListener('DOMContentLoaded',function(){
   drawer.innerHTML='<div class="ah-drawer-panel" role="dialog" aria-label="Menu"><button class="ah-close" aria-label="Close menu">&times;</button>'+
    '<div class="ah-drawer-brand">Asoherbs Nutraceuticals Ltd</div><p class="ah-drawer-sub">Fertility &amp; Wellness Home</p>'+
    '<a href="'+rel('index.html')+'">Home</a><a href="'+rel('shop.html')+'">Shop</a>'+
+   '<a class="ah-drawer-gold" href="'+rel('community/')+'">&#128172; Real Gist <span>Ask, answer, share real information</span></a>'+
    '<a class="ah-drawer-gold" href="'+rel('rewards.html')+'">&#9733; Rewards <span>1 point = &#8358;100</span></a>'+
    '<a class="ah-drawer-gold" href="'+rel('rewards.html#join')+'">Register / Sign up <span>Founding members free 30 days</span></a>'+
    '<a href="'+rel('index.html#faq')+'">FAQ</a><a href="'+rel('reviews/')+'">Customer reviews</a>'+
@@ -65,6 +67,9 @@ document.addEventListener('DOMContentLoaded',function(){
   drawer.addEventListener('click',function(e){if(e.target===drawer||e.target.closest('.ah-close'))closeDrawer();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
  }
+ /* cart: extreme right corner of header */
+ if(header){var cartEl=header.querySelector('.cartbtn, a.btn');if(cartEl){cartEl.classList.add('ah-cart-end');header.appendChild(cartEl);
+  try{var cc=JSON.parse(localStorage.getItem('asoherbs_cart_v1')||'[]').reduce(function(s,i){return s+Number(i.quantity||0)},0);var ccEl=cartEl.querySelector('#cartCount');if(ccEl)ccEl.textContent=cc;}catch(e){}}}
  /* shop by concern circles: after hero on home, before grid on shop */
  function concernBlock(){
   var d=document.createElement('section');d.className='ah-concerns';
@@ -73,9 +78,9 @@ document.addEventListener('DOMContentLoaded',function(){
   return d;
  }
  var hero=document.querySelector('.hero');var best=document.getElementById('bestsellers');
- if(best&&!document.querySelector('.ah-concerns'))best.after(concernBlock());else if(hero&&!document.querySelector('.ah-concerns'))hero.after(concernBlock());
+ if(!isCommunity&&best&&!document.querySelector('.ah-concerns'))best.after(concernBlock());else if(!isCommunity&&hero&&!document.querySelector('.ah-concerns'))hero.after(concernBlock());
  var sg=document.querySelector('.shop-grid');
- if(sg&&!document.querySelector('.ah-concerns'))sg.before(concernBlock());
+ if(!isCommunity&&sg&&!document.querySelector('.ah-concerns'))sg.before(concernBlock());
  /* trust badges row after bestsellers / shop grid */
  function badgeBlock(){
   var d=document.createElement('section');d.className='ah-badges';d.setAttribute('aria-label','Why shop with Asoherbs');
@@ -87,12 +92,12 @@ document.addEventListener('DOMContentLoaded',function(){
   return d;
  }
  var showcase=document.querySelector('.product-showcase');
- if(showcase&&!document.querySelector('.ah-badges'))showcase.after(badgeBlock());
- else if(sg&&!document.querySelector('.ah-badges'))sg.after(badgeBlock());
+ if(!isCommunity&&showcase&&!document.querySelector('.ah-badges'))showcase.after(badgeBlock());
+ else if(!isCommunity&&sg&&!document.querySelector('.ah-badges'))sg.after(badgeBlock());
  var buy=document.querySelector('.sf1-quickbuy');
- if(buy&&!document.querySelector('.ah-badges'))buy.after(badgeBlock());
+ if(!isCommunity&&buy&&!document.querySelector('.ah-badges'))buy.after(badgeBlock());
  var heroActions=document.querySelector('.hero-actions');
- if(heroActions&&!document.querySelector('.ah-badges')&&document.querySelector('.hero-price'))heroActions.closest('section').after(badgeBlock());
+ if(!isCommunity&&heroActions&&!document.querySelector('.ah-badges')&&document.querySelector('.hero-price'))heroActions.closest('section').after(badgeBlock());
  /* calmer headings */
  document.querySelectorAll('.sectionhead h2').forEach(function(h){if(/Featured Products/i.test(h.textContent))h.textContent='Our bestsellers';});
  document.querySelectorAll('.sectionhead h1').forEach(function(h){if(/Shop All Products/i.test(h.textContent))h.textContent='Shop';});
@@ -131,7 +136,7 @@ document.addEventListener('DOMContentLoaded',function(){
  var nav=document.createElement('nav');nav.className='ah-bottomnav';nav.setAttribute('aria-label','Quick navigation');
  nav.innerHTML='<a href="'+rel('index.html')+'"><span class="ic">&#8962;</span>Home</a>'+
  '<a href="'+rel('shop.html')+'"><span class="ic">&#9783;</span>Shop</a>'+
- '<a href="https://wa.me/2349067894339" target="_blank" rel="noopener"><span class="ic">&#128172;</span>WhatsApp</a>'+
+ '<a class="ah-gist" href="'+rel('community/')+'"'+(isCommunity?' aria-current="page"':'')+'><span class="ic">&#128172;</span>Real Gist</a>'+
  '<a href="'+rel('index.html?cart=open')+'"><span class="ic">&#128717;</span>Cart '+(count?' <span class="ah-cartcount">'+count+'</span>':'')+'</a>'+
  '<a class="ah-register" href="'+rel('rewards.html')+'"><span class="ic">&#9733;</span>Rewards</a>';
  document.body.appendChild(nav);
@@ -178,7 +183,7 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  /* footer links */
  var footer=document.querySelector('footer');
- if(footer&&!footer.querySelector('.ah-footer-links')){
+ if(footer&&!isCommunity&&!footer.querySelector('.ah-footer-links')){
   var fl=document.createElement('div');fl.className='ah-footer-links';
   fl.innerHTML='<div><h3>Shop</h3><a href="'+rel('fallosure-kit.html')+'">Fallosure Kit, &#8358;167,000</a><a href="'+rel('shop.html')+'">All herbal teas, from &#8358;27,000</a><a href="'+rel('reviews/')+'">Customer reviews</a></div>'+
   '<div><h3>Customer support</h3><a href="'+rel('rewards.html')+'">Rewards</a><a href="'+rel('rewards.html#join')+'">Register / Sign up</a><a href="'+rel('track-order/')+'">Track Order</a><a href="'+rel('index.html#faq')+'">FAQ</a><a href="'+rel('privacy.html')+'">Privacy Policy</a></div>'+
