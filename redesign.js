@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',function(){
  /* calm top: simple trust line, search icon in header */
  var top=document.querySelector('.topline');
  if(!top){top=document.createElement('div');top.className='topline';document.body.prepend(top);}
- top.textContent='FREE DELIVERY ANYWHERE IN NIGERIA';
+ top.textContent='FREE DELIVERY IN NIGERIA · GHANA & DIASPORA SHIPPING ARRANGED ON WHATSAPP';
  var header=document.querySelector('header');
  if(header&&!header.querySelector('.ah-search')){
   var sb=document.createElement('button');sb.className='ah-search';sb.type='button';
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded',function(){
  /* trust badges row after bestsellers / shop grid */
  function badgeBlock(){
   var d=document.createElement('section');d.className='ah-badges';d.setAttribute('aria-label','Why shop with Asoherbs');
-  d.innerHTML='<div class="ah-badge ah-badge-green"><strong>Free delivery in Nigeria</strong>Abuja 1 to 3 days, other states 4 to 7 working days.</div>'+
+  d.innerHTML='<div class="ah-badge ah-badge-green"><strong>Free delivery in Nigeria</strong>Abuja 1 to 3 days, other states 4 to 7 working days. Affordable Ghana and diaspora shipping arranged on WhatsApp.</div>'+
   '<div class="ah-badge ah-badge-gold"><strong>Secure payment</strong>Card, transfer or USSD through Paystack.</div>'+
   '<div class="ah-badge ah-badge-gold"><strong>Real human support</strong>Chat with us on WhatsApp, 0906 789 4339.</div>'+
   '<div class="ah-badge ah-badge-green"><strong>Customer reviews</strong><a href="'+rel('reviews/')+'">Read what customers say</a>.</div>';
