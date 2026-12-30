@@ -72,8 +72,8 @@ document.addEventListener('DOMContentLoaded',function(){
    shortConcerns.map(function(c){return '<a class="ah-concern-item" href="'+rel(c[1])+'"><span class="ah-concern-circle">'+c[2]+'</span>'+c[0]+'</a>'}).join('')+'</div>';
   return d;
  }
- var hero=document.querySelector('.hero');
- if(hero&&!document.querySelector('.ah-concerns'))hero.after(concernBlock());
+ var hero=document.querySelector('.hero');var best=document.getElementById('bestsellers');
+ if(best&&!document.querySelector('.ah-concerns'))best.after(concernBlock());else if(hero&&!document.querySelector('.ah-concerns'))hero.after(concernBlock());
  var sg=document.querySelector('.shop-grid');
  if(sg&&!document.querySelector('.ah-concerns'))sg.before(concernBlock());
  /* trust badges row after bestsellers / shop grid */
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded',function(){
    a.setAttribute('aria-label','Choose options for '+name.trim());card.appendChild(a);});
  /* concern sheet */
  var sheet=document.createElement('div');sheet.className='ah-sheet';sheet.id='ahSheet';
- sheet.innerHTML='<div class="ah-sheet-panel" role="dialog" aria-label="Shop by concern"><button class="ah-close" aria-label="Close">&times;</button><h2>Shop by concern</h2><input class="ah-sheet-search" type="search" placeholder="Search a concern or product" aria-label="Search a concern or product"><p>Wellness support, formulated with care. Free delivery anywhere in Nigeria.</p>'+
+ sheet.innerHTML='<div class="ah-sheet-panel" role="dialog" aria-label="Shop by concern"><button class="ah-close" aria-label="Close">&times;</button><h2>Shop by concern</h2><input class="ah-sheet-search" type="search" placeholder="Search a concern or product" aria-label="Search a concern or product"><p>Wellness support, formulated with care. Free delivery in Nigeria. Ghana and diaspora orders arranged on WhatsApp.</p>'+
   concerns.map(function(c){return '<a class="ah-concern" href="'+rel(c[1])+'"><span>'+c[0]+'</span><span>&rsaquo;</span></a>'}).join('')+
   '<a class="ah-concern" href="'+rel('reviews/')+'"><span>Customer reviews</span><span>&rsaquo;</span></a>'+
   '<a class="ah-concern" href="'+rel('track-order/')+'"><span>Track your order</span><span>&rsaquo;</span></a>'+
@@ -130,11 +130,11 @@ document.addEventListener('DOMContentLoaded',function(){
  var nav=document.createElement('nav');nav.className='ah-bottomnav';nav.setAttribute('aria-label','Quick navigation');
  nav.innerHTML='<a href="'+rel('index.html')+'"><span class="ic">&#8962;</span>Home</a>'+
  '<a href="'+rel('shop.html')+'"><span class="ic">&#9783;</span>Shop</a>'+
- '<button type="button" class="ah-explore" id="ahExplore"><span class="ic">&#10022;</span>Explore</button>'+
+ '<a href="https://wa.me/2349067894339" target="_blank" rel="noopener"><span class="ic">&#128172;</span>WhatsApp</a>'+
  '<a href="'+rel('index.html?cart=open')+'"><span class="ic">&#128717;</span>Cart '+(count?' <span class="ah-cartcount">'+count+'</span>':'')+'</a>'+
- '<a class="ah-register" href="'+rel('rewards.html#join')+'"><span class="ic">&#9733;</span>Register</a>';
+ '<a class="ah-register" href="'+rel('rewards.html')+'"><span class="ic">&#9733;</span>Rewards</a>';
  document.body.appendChild(nav);
- document.getElementById('ahExplore').addEventListener('click',openSheet);
+ var ex=document.getElementById('ahExplore');if(ex)ex.addEventListener('click',openSheet);
 
  /* rewards: capture referral code, link checkout to member session */
  try{
