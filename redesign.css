@@ -413,3 +413,9 @@ main.wrap .ah-bundle-bar{max-width:none}
 .shop-card.featured .shop-image-link{order:1!important}
 .shop-card.featured .shop-card-body{order:2!important}
 .shop-card.featured h2{display:block!important}
+
+/* Real Gist strategic placement 2026-12-30: forum in base bar + drawer, cart extreme right */
+header{padding-right:6px!important}
+header .ah-cart-end{order:99!important;margin:0!important;flex:0 0 auto!important;white-space:nowrap!important}
+.ah-bottomnav a.ah-gist{color:var(--ah-green)!important;font-weight:800!important}
+.ah-bottomnav a.ah-gist[aria-current="page"]{color:var(--ah-dark)!important}
