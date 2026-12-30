@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',function(){
  /* calm top: simple trust line, search icon in header */
  var top=document.querySelector('.topline');
  if(!top){top=document.createElement('div');top.className='topline';document.body.prepend(top);}
- top.textContent='FREE DELIVERY ANYWHERE IN NIGERIA';
+ top.textContent='FREE DELIVERY IN NIGERIA · GHANA & DIASPORA SHIPPING ARRANGED ON WHATSAPP';
  var header=document.querySelector('header');
  if(header&&!header.querySelector('.ah-search')){
   var sb=document.createElement('button');sb.className='ah-search';sb.type='button';
@@ -72,17 +72,18 @@ document.addEventListener('DOMContentLoaded',function(){
    shortConcerns.map(function(c){return '<a class="ah-concern-item" href="'+rel(c[1])+'"><span class="ah-concern-circle">'+c[2]+'</span>'+c[0]+'</a>'}).join('')+'</div>';
   return d;
  }
- var hero=document.querySelector('.hero');
- if(hero&&!document.querySelector('.ah-concerns'))hero.after(concernBlock());
+ var hero=document.querySelector('.hero');var best=document.getElementById('bestsellers');
+ if(best&&!document.querySelector('.ah-concerns'))best.after(concernBlock());else if(hero&&!document.querySelector('.ah-concerns'))hero.after(concernBlock());
  var sg=document.querySelector('.shop-grid');
  if(sg&&!document.querySelector('.ah-concerns'))sg.before(concernBlock());
  /* trust badges row after bestsellers / shop grid */
  function badgeBlock(){
   var d=document.createElement('section');d.className='ah-badges';d.setAttribute('aria-label','Why shop with Asoherbs');
-  d.innerHTML='<div class="ah-badge ah-badge-green"><strong>Free delivery in Nigeria</strong>Abuja 1 to 3 days, other states 4 to 7 working days.</div>'+
-  '<div class="ah-badge ah-badge-gold"><strong>Secure payment</strong>Card, transfer or USSD through Paystack.</div>'+
-  '<div class="ah-badge ah-badge-gold"><strong>Real human support</strong>Chat with us on WhatsApp, 0906 789 4339.</div>'+
-  '<div class="ah-badge ah-badge-green"><strong>Customer reviews</strong><a href="'+rel('reviews/')+'">Read what customers say</a>.</div>';
+  var badgeIcon=function(paths){return '<span class="ah-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg></span>'};
+  d.innerHTML='<div class="ah-badge ah-badge-green">'+badgeIcon('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>')+'<div><strong>Free delivery in Nigeria</strong><p>Abuja 1 to 3 days. Other states 4 to 7 working days. Ghana and diaspora shipping arranged on WhatsApp.</p></div></div>'+
+  '<div class="ah-badge ah-badge-gold">'+badgeIcon('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>')+'<div><strong>Secure payment</strong><p>Card, transfer or USSD through Paystack. No pay on delivery.</p></div></div>'+
+  '<div class="ah-badge ah-badge-gold">'+badgeIcon('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')+'<div><strong>Real human support</strong><p><a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp 0906 789 4339</a><br>Mon to Fri, 9am to 4pm.</p></div></div>'+
+  '<div class="ah-badge ah-badge-green">'+badgeIcon('<path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.4l6-.9z"/>')+'<div><strong>Customer reviews</strong><p>Approved words from Asoherbs customers.</p><a class="ah-badge-link" href="'+rel('reviews/')+'">Read or write a review</a></div></div>';
   return d;
  }
  var showcase=document.querySelector('.product-showcase');
@@ -111,7 +112,7 @@ document.addEventListener('DOMContentLoaded',function(){
    a.setAttribute('aria-label','Choose options for '+name.trim());card.appendChild(a);});
  /* concern sheet */
  var sheet=document.createElement('div');sheet.className='ah-sheet';sheet.id='ahSheet';
- sheet.innerHTML='<div class="ah-sheet-panel" role="dialog" aria-label="Shop by concern"><button class="ah-close" aria-label="Close">&times;</button><h2>Shop by concern</h2><input class="ah-sheet-search" type="search" placeholder="Search a concern or product" aria-label="Search a concern or product"><p>Wellness support, formulated with care. Free delivery anywhere in Nigeria.</p>'+
+ sheet.innerHTML='<div class="ah-sheet-panel" role="dialog" aria-label="Shop by concern"><button class="ah-close" aria-label="Close">&times;</button><h2>Shop by concern</h2><input class="ah-sheet-search" type="search" placeholder="Search a concern or product" aria-label="Search a concern or product"><p>Wellness support, formulated with care. Free delivery in Nigeria. Ghana and diaspora orders arranged on WhatsApp.</p>'+
   concerns.map(function(c){return '<a class="ah-concern" href="'+rel(c[1])+'"><span>'+c[0]+'</span><span>&rsaquo;</span></a>'}).join('')+
   '<a class="ah-concern" href="'+rel('reviews/')+'"><span>Customer reviews</span><span>&rsaquo;</span></a>'+
   '<a class="ah-concern" href="'+rel('track-order/')+'"><span>Track your order</span><span>&rsaquo;</span></a>'+
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded',function(){
  var nav=document.createElement('nav');nav.className='ah-bottomnav';nav.setAttribute('aria-label','Quick navigation');
  nav.innerHTML='<a href="'+rel('index.html')+'"><span class="ic">&#8962;</span>Home</a>'+
  '<a href="'+rel('shop.html')+'"><span class="ic">&#9783;</span>Shop</a>'+
- '<button type="button" class="ah-explore" id="ahExplore"><span class="ic">&#10022;</span>Explore</button>'+
+ '<a href="https://wa.me/2349067894339" target="_blank" rel="noopener"><span class="ic">&#128172;</span>WhatsApp</a>'+
  '<a href="'+rel('index.html?cart=open')+'"><span class="ic">&#128717;</span>Cart '+(count?' <span class="ah-cartcount">'+count+'</span>':'')+'</a>'+
- '<a class="ah-register" href="'+rel('rewards.html#join')+'"><span class="ic">&#9733;</span>Register</a>';
+ '<a class="ah-register" href="'+rel('rewards.html')+'"><span class="ic">&#9733;</span>Rewards</a>';
  document.body.appendChild(nav);
- document.getElementById('ahExplore').addEventListener('click',openSheet);
+ var ex=document.getElementById('ahExplore');if(ex)ex.addEventListener('click',openSheet);
 
  /* rewards: capture referral code, link checkout to member session */
  try{
@@ -184,4 +185,140 @@ document.addEventListener('DOMContentLoaded',function(){
   '<div><h3>Get in touch</h3><a target="_blank" rel="noopener" href="https://wa.me/2349067894339">WhatsApp: 0906 789 4339</a><a href="mailto:info@asoherbs.com">info@asoherbs.com</a><a href="'+rel('index.html#services')+'">Consultations Mon–Fri 9am–4pm</a></div>';
   footer.appendChild(fl);}
 });
+})();
+
+
+/* Product gallery first enhancements: captions, aria-current, missing swipe/autoplay */
+(function(){
+ function initTopGalleries(){
+  document.querySelectorAll('.ah-top-gallery').forEach(function(gallery){
+   var dots=Array.prototype.slice.call(gallery.querySelectorAll('.gallery-dot'));
+   var caption=gallery.querySelector('.ah-gallery-caption');
+   var img=gallery.querySelector('.gallery-main img');
+   var heading=document.querySelector('h1');
+   var product=heading?heading.textContent.trim():'Product';
+   function sync(){
+    var active=dots.findIndex(function(dot){return dot.classList.contains('active')});
+    if(active<0)active=0;
+    dots.forEach(function(dot,i){
+     if(i===active)dot.setAttribute('aria-current','true');
+     else dot.removeAttribute('aria-current');
+    });
+    if(caption&&img&&gallery.getAttribute('data-ah-autoplay')!=='fibrocare'){
+     var label=active===0?product+' main product picture':product+' product picture';
+     caption.textContent=label+' · Picture '+(active+1)+' of '+dots.length;
+     img.alt=label;
+    }
+   }
+   sync();
+   if(window.MutationObserver){
+    var observer=new MutationObserver(sync);
+    dots.forEach(function(dot){observer.observe(dot,{attributes:true,attributeFilter:['class']})});
+    if(img)observer.observe(img,{attributes:true,attributeFilter:['src']});
+   }
+   if(gallery.getAttribute('data-ah-swipe')==='shared'){
+    var startX=0;
+    gallery.addEventListener('touchstart',function(e){startX=e.changedTouches[0].screenX},{passive:true});
+    gallery.addEventListener('touchend',function(e){
+     var delta=e.changedTouches[0].screenX-startX;
+     if(Math.abs(delta)>45){
+      var button=gallery.querySelector(delta<0?'.gallery-next':'.gallery-prev');
+      if(button)button.click();
+     }
+    },{passive:true});
+   }
+   if(gallery.getAttribute('data-ah-focus-pause')==='shared'&&gallery.getAttribute('data-ah-autoplay')!=='shared'){
+    gallery.addEventListener('focusin',function(){gallery.dispatchEvent(new Event('mouseenter'))});
+    gallery.addEventListener('focusout',function(){gallery.dispatchEvent(new Event('mouseleave'))});
+   }
+   if(gallery.getAttribute('data-ah-autoplay')==='shared'){
+    var timer=null,resumeTimer=null,paused=false;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function stop(){if(timer){clearInterval(timer);timer=null}}
+    function start(){
+     stop();
+     if(paused||reduced||document.hidden)return;
+     timer=setInterval(function(){
+      var next=gallery.querySelector('.gallery-next');
+      if(next)next.click();
+     },4000);
+    }
+    function pause(){paused=true;stop();if(resumeTimer)clearTimeout(resumeTimer)}
+    function resume(){paused=false;start()}
+    gallery.addEventListener('mouseenter',pause);
+    gallery.addEventListener('mouseleave',resume);
+    gallery.addEventListener('focusin',pause);
+    gallery.addEventListener('focusout',resume);
+    gallery.addEventListener('touchstart',pause,{passive:true});
+    gallery.addEventListener('touchend',function(){
+     if(resumeTimer)clearTimeout(resumeTimer);
+     resumeTimer=setTimeout(resume,2500);
+    },{passive:true});
+    gallery.addEventListener('click',function(e){
+     if(e.isTrusted&&e.target.closest('.gallery-arrow,.gallery-dot')){
+      pause();
+      resumeTimer=setTimeout(resume,2500);
+     }
+    });
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
+    start();
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTopGalleries);
+ else initTopGalleries();
+})();
+
+/* Annotation fixes 2026-12-30: synced bundle selectors and clickable product pictures */
+(function(){
+ function initBundleSync(){
+  var main=document.querySelector('main');
+  if(!main||!main.querySelector('[data-ah-bundle-sync]'))return;
+  var selects=Array.prototype.slice.call(main.querySelectorAll('select'));
+  var syncing=false;
+  selects.forEach(function(select){select.setAttribute('data-ah-bundle-sync','true')});
+  function sync(value,source){
+   if(syncing)return;
+   syncing=true;
+   selects.forEach(function(select){
+    if(select!==source&&select.value!==value){
+     select.value=value;
+     select.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+   });
+   syncing=false;
+   if(typeof window.updatePrice==='function')window.updatePrice();
+  }
+  selects.forEach(function(select){
+   select.addEventListener('change',function(){sync(select.value,select)});
+  });
+  document.addEventListener('click',function(event){
+   var button=event.target.closest('button');
+   if(!button)return;
+   var action=button.getAttribute('onclick')||'';
+   if(!button.hasAttribute('data-ah-buy')&&!/ToCart|BuyNow|addToCart/.test(action))return;
+   var scope=button.closest('.ah-bundle-bar,section,article,div');
+   var select=scope?scope.querySelector('select'):null;
+   if(select)sync(select.value,select);
+  },true);
+ }
+ function initClickableProducts(){
+  document.querySelectorAll('.shop-card,.product-slide,.best-card').forEach(function(card){
+   var link=card.querySelector('a.btn[href$=".html"],a.best-image-link[href$=".html"]');
+   if(!link)return;
+   card.querySelectorAll('img').forEach(function(img){
+    if(img.closest('a'))return;
+    var wrap=document.createElement('a');
+    wrap.className='shop-image-link';
+    wrap.href=link.href;
+    var name=(card.querySelector('h2,h3,.product-slide-title')||{}).textContent||img.alt||'product';
+    wrap.setAttribute('aria-label','View '+name.trim());
+    img.parentNode.insertBefore(wrap,img);
+    wrap.appendChild(img);
+   });
+  });
+ }
+ function init(){initBundleSync();initClickableProducts();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+ else init();
 })();

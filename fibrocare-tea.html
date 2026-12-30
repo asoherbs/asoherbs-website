@@ -500,11 +500,12 @@ nav>a:hover::after{width:100%}
   ]
 }
 </script>
-<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="redesign.css?v=20261230bundlefix">
 </head>
 
 <body>
 
+<div class="topline">FREE DELIVERY IN NIGERIA · AFFORDABLE GHANA &amp; DIASPORA SHIPPING ARRANGED ON WHATSAPP</div>
 <header>
   <a href="index.html" aria-label="Asoherbs Home">
     <img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd.">
@@ -542,7 +543,55 @@ nav>a:hover::after{width:100%}
 
 
 <main class="wrap">
+<section class="gallery ah-top-gallery" data-ah-gallery-top="true" role="region" aria-roledescription="carousel" aria-label="Fibrocare Tea image carousel">
 
+  <button class="gallery-arrow gallery-prev" type="button"
+    onclick="moveGallery(-1)" aria-label="Previous product picture">&#10094;</button>
+
+  <div class="gallery-track" id="galleryTrack">
+
+    <figure class="gallery-slide">
+      <img src="fibrocare-gallery-01.png" alt="Fibrocare Tea front pouch" fetchpriority="high"><figcaption class="ah-gallery-caption">Fibrocare Tea front pouch · Picture 1 of 6</figcaption>
+    </figure>
+
+    <figure class="gallery-slide">
+      <img src="fibrocare-gallery-02.png" alt="Fibrocare Tea back pouch" loading="lazy"><figcaption class="ah-gallery-caption">Fibrocare Tea back pouch · Picture 2 of 6</figcaption>
+    </figure>
+
+    <figure class="gallery-slide">
+      <img src="fibrocare-gallery-03.png" alt="Woman holding Fibrocare Tea" loading="lazy"><figcaption class="ah-gallery-caption">Woman holding Fibrocare Tea · Picture 3 of 6</figcaption>
+    </figure>
+
+    <figure class="gallery-slide">
+      <img src="fibrocare-gallery-04.png" alt="Preparing Fibrocare Tea" loading="lazy"><figcaption class="ah-gallery-caption">Preparing Fibrocare Tea · Picture 4 of 6</figcaption>
+    </figure>
+
+    <figure class="gallery-slide">
+      <img src="fibrocare-gallery-05.png" alt="Woman enjoying Fibrocare Tea" loading="lazy"><figcaption class="ah-gallery-caption">Woman enjoying Fibrocare Tea · Picture 5 of 6</figcaption>
+    </figure>
+
+    <figure class="gallery-slide">
+      <img src="fibrocare-gallery-06.png" alt="Fibrocare Tea ingredients" loading="lazy"><figcaption class="ah-gallery-caption">Fibrocare Tea ingredients · Picture 6 of 6</figcaption>
+    </figure>
+
+  </div>
+
+  <button class="gallery-arrow gallery-next" type="button"
+    onclick="moveGallery(1)" aria-label="Next product picture">&#10095;</button>
+
+  <div class="gallery-dots" id="galleryDots">
+    <button class="gallery-dot active" aria-current="true" onclick="showGallery(0)" aria-label="Show Fibrocare Tea picture 1 of 6"></button>
+    <button class="gallery-dot" onclick="showGallery(1)" aria-label="Show Fibrocare Tea picture 2 of 6"></button>
+    <button class="gallery-dot" onclick="showGallery(2)" aria-label="Show Fibrocare Tea picture 3 of 6"></button>
+    <button class="gallery-dot" onclick="showGallery(3)" aria-label="Show Fibrocare Tea picture 4 of 6"></button>
+    <button class="gallery-dot" onclick="showGallery(4)" aria-label="Show Fibrocare Tea picture 5 of 6"></button>
+    <button class="gallery-dot" onclick="showGallery(5)" aria-label="Show Fibrocare Tea picture 6 of 6"></button>
+  </div>
+
+</section>
+
+
+<section class="ah-bundle-bar" data-ah-bundle-position="top" aria-label="Select bundle for Fibrocare Tea"><label for="fibrocare-bundle-top">Select bundle</label><select id="fibrocare-bundle-top" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addFibrocareToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyFibrocareNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 <section class="intro">
   <h1>Fibrocare Tea</h1>
   <p>Herbal wellness support for uterine and reproductive wellbeing.</p>
@@ -550,69 +599,9 @@ nav>a:hover::after{width:100%}
 
   <section class="sf1-quickbuy" aria-label="Order Fibrocare Tea">
     <p class="sf1-price">₦27,000 <span style="font-size:15px;font-weight:700">per pack</span></p>
-    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free nationwide delivery · 30 tea bags (150 g) per pack</p>
-    <label for="sf1Package-fibrocare">Choose your package</label>
-    <select id="sf1Package-fibrocare">
-      <option value="1">1 pack: ₦27,000</option>
-      <option value="3">3 packs (30 days' supply): ₦66,999</option>
-    </select>
-    <div class="sf1-actions">
-      <button class="sf1-btn" type="button" onclick="addFibrocareToCart()">Add to Cart</button>
-      <a class="sf1-btn sf1-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    </div>
-    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other states 4–7 working days · More bundle sizes below.</p>
+    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free delivery in Nigeria · Affordable Ghana &amp; diaspora shipping arranged on WhatsApp · 30 tea bags (150 g) per pack</p>
+    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other Nigerian states 4–7 working days · Outside Nigeria, message us on WhatsApp to agree shipping method and fee.</p>
   </section>
-
-
-<!-- SIX-IMAGE PRODUCT CAROUSEL -->
-
-<section class="gallery" aria-label="Fibrocare Tea image carousel">
-
-  <button class="gallery-arrow gallery-prev" type="button"
-    onclick="moveGallery(-1)" aria-label="Previous image">&#10094;</button>
-
-  <div class="gallery-track" id="galleryTrack">
-
-    <figure class="gallery-slide">
-      <img src="fibrocare-gallery-01.png" alt="Fibrocare Tea front pouch">
-    </figure>
-
-    <figure class="gallery-slide">
-      <img src="fibrocare-gallery-02.png" alt="Fibrocare Tea back pouch">
-    </figure>
-
-    <figure class="gallery-slide">
-      <img src="fibrocare-gallery-03.png" alt="Woman holding Fibrocare Tea">
-    </figure>
-
-    <figure class="gallery-slide">
-      <img src="fibrocare-gallery-04.png" alt="Preparing Fibrocare Tea">
-    </figure>
-
-    <figure class="gallery-slide">
-      <img src="fibrocare-gallery-05.png" alt="Woman enjoying Fibrocare Tea">
-    </figure>
-
-    <figure class="gallery-slide">
-      <img src="fibrocare-gallery-06.png" alt="Fibrocare Tea ingredients">
-    </figure>
-
-  </div>
-
-  <button class="gallery-arrow gallery-next" type="button"
-    onclick="moveGallery(1)" aria-label="Next image">&#10095;</button>
-
-  <div class="gallery-dots" id="galleryDots">
-    <button class="gallery-dot active" onclick="showGallery(0)" aria-label="Image 1"></button>
-    <button class="gallery-dot" onclick="showGallery(1)" aria-label="Image 2"></button>
-    <button class="gallery-dot" onclick="showGallery(2)" aria-label="Image 3"></button>
-    <button class="gallery-dot" onclick="showGallery(3)" aria-label="Image 4"></button>
-    <button class="gallery-dot" onclick="showGallery(4)" aria-label="Image 5"></button>
-    <button class="gallery-dot" onclick="showGallery(5)" aria-label="Image 6"></button>
-  </div>
-
-</section>
-
 <section class="panel">
 
   <h2>About Fibrocare Tea</h2>
@@ -633,6 +622,7 @@ nav>a:hover::after{width:100%}
 
 </section>
 
+<section class="ah-bundle-bar" data-ah-bundle-position="mid" aria-label="Select bundle for Fibrocare Tea"><label for="fibrocare-bundle-mid">Select bundle</label><select id="fibrocare-bundle-mid" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addFibrocareToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyFibrocareNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 <section class="panel">
 
   <h2>Ingredients</h2>
@@ -684,6 +674,8 @@ nav>a:hover::after{width:100%}
 
 </section>
 
+<section class="ah-bundle-bar" data-ah-bundle-position="final" aria-label="Select bundle for Fibrocare Tea"><label for="fibrocare-bundle-final">Select bundle</label><select id="fibrocare-bundle-final" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addFibrocareToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyFibrocareNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="ah-product-reviews ah-review-button-only" aria-label="Customer reviews"><a class="ah-bundle-btn" href="reviews/">Read customer reviews / Write a review</a></section>
 </main>
 
 <script>
@@ -741,7 +733,7 @@ function startGalleryAutoplay() {
 
   galleryTimer = window.setInterval(() => {
     moveGallery(1);
-  }, 3500);
+  }, 4000);
 }
 
 function stopGalleryAutoplay() {
@@ -915,7 +907,7 @@ window.addEventListener("storage", updateCartCount);
     main.dispatchEvent(new Event("change", { bubbles: true }));
   });
   main.addEventListener("change", function() {
-    if (main.value === "1" || main.value === "3") quick.value = main.value;
+    if (Array.prototype.some.call(quick.options, function(option) { return option.value === main.value; })) quick.value = main.value;
   });
 })();
 </script>
@@ -942,6 +934,6 @@ function hideAddedBanner() {
   clearTimeout(asoAddedTimer);
 }
 </script>
-<script src="redesign.js" defer></script>
+<script src="redesign.js?v=20261230bundlefix" defer></script>
 </body>
 </html>

@@ -608,7 +608,7 @@ nav > a:focus-visible::after {
   ]
 }
 </script>
-<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="redesign.css?v=20261230bundlefix">
 </head>
 
 <body>
@@ -642,6 +642,7 @@ document.addEventListener("keydown", function(event) {
 });
 </script>
 
+<div class="topline">FREE DELIVERY IN NIGERIA · AFFORDABLE GHANA &amp; DIASPORA SHIPPING ARRANGED ON WHATSAPP</div>
 <header>
 
   <a href="index.html" aria-label="Asoherbs Home">
@@ -680,8 +681,50 @@ document.addEventListener("keydown", function(event) {
 </header>
 
 <main class="wrap">
+<section class="gallery ah-top-gallery" data-ah-gallery-top="true" role="region" aria-roledescription="carousel" aria-label="Cang Zhu Tea product gallery">
 
-  <section class="intro">
+    <div class="gallery-main">
+
+      <img
+        id="cangzhuMainImage"
+        src="cang zhu tea 1.png"
+        alt="Asoherbs Cang Zhu Tea product packaging"
+       fetchpriority="high">
+
+      <button
+        class="gallery-arrow gallery-prev"
+        type="button"
+        onclick="changeCangzhuImage(-1)"
+        aria-label="Previous product picture"
+      >&#8249;</button>
+
+      <button
+        class="gallery-arrow gallery-next"
+        type="button"
+        onclick="changeCangzhuImage(1)"
+        aria-label="Next product picture"
+      >&#8250;</button>
+
+    </div><p class="ah-gallery-caption" aria-live="polite">Cang Zhu Tea main product picture · Picture 1 of 3</p>
+
+    <div class="gallery-dots" id="cangzhuGalleryDots">
+
+      <button class="gallery-dot active" aria-current="true" type="button"
+        onclick="showCangzhuImage(0)" aria-label="Show Cang Zhu Tea picture 1 of 3"></button>
+
+      <button class="gallery-dot" type="button"
+        onclick="showCangzhuImage(1)" aria-label="Show Cang Zhu Tea picture 2 of 3"></button>
+
+      <button class="gallery-dot" type="button"
+        onclick="showCangzhuImage(2)" aria-label="Show Cang Zhu Tea picture 3 of 3"></button>
+
+    </div>
+
+  </section>
+
+
+  <section class="ah-bundle-bar" data-ah-bundle-position="top" aria-label="Select bundle for Cang Zhu Tea"><label for="cang-zhu-bundle-top">Select bundle</label><select id="cang-zhu-bundle-top" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addCangzhuToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyCangzhuNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="intro">
 
     <h1>Cang Zhu Tea</h1>
 
@@ -706,64 +749,10 @@ document.addEventListener("keydown", function(event) {
 
   <section class="sf1-quickbuy" aria-label="Order Cang Zhu Tea">
     <p class="sf1-price">₦27,000 <span style="font-size:15px;font-weight:700">per pack</span></p>
-    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free nationwide delivery · 30 tea bags (150 g) per pack</p>
-    <label for="sf1Package-cang-zhu">Choose your package</label>
-    <select id="sf1Package-cang-zhu">
-      <option value="1">1 pack: ₦27,000</option>
-      <option value="3">3 packs (30 days' supply): ₦66,999</option>
-    </select>
-    <div class="sf1-actions">
-      <button class="sf1-btn" type="button" onclick="addCangzhuToCart()">Add to Cart</button>
-      <a class="sf1-btn sf1-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    </div>
-    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other states 4–7 working days · More bundle sizes below.</p>
+    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free delivery in Nigeria · Affordable Ghana &amp; diaspora shipping arranged on WhatsApp · 30 tea bags (150 g) per pack</p>
+    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other Nigerian states 4–7 working days · Outside Nigeria, message us on WhatsApp to agree shipping method and fee.</p>
   </section>
-
-
-  <!-- CANG ZHU TEA IMAGE CAROUSEL -->
-
-  <section class="gallery" aria-label="Cang Zhu Tea product gallery">
-
-    <div class="gallery-main">
-
-      <img
-        id="cangzhuMainImage"
-        src="cang zhu tea 1.png"
-        alt="Asoherbs Cang Zhu Tea product packaging"
-      >
-
-      <button
-        class="gallery-arrow gallery-prev"
-        type="button"
-        onclick="changeCangzhuImage(-1)"
-        aria-label="Previous image"
-      >&#8249;</button>
-
-      <button
-        class="gallery-arrow gallery-next"
-        type="button"
-        onclick="changeCangzhuImage(1)"
-        aria-label="Next image"
-      >&#8250;</button>
-
-    </div>
-
-    <div class="gallery-dots" id="cangzhuGalleryDots">
-
-      <button class="gallery-dot active" type="button"
-        onclick="showCangzhuImage(0)" aria-label="Image 1"></button>
-
-      <button class="gallery-dot" type="button"
-        onclick="showCangzhuImage(1)" aria-label="Image 2"></button>
-
-      <button class="gallery-dot" type="button"
-        onclick="showCangzhuImage(2)" aria-label="Image 3"></button>
-
-    </div>
-
-  </section>
-
-  <section class="panel">
+<section class="panel">
 
     <h2>About Cang Zhu Tea</h2>
 
@@ -793,7 +782,8 @@ document.addEventListener("keydown", function(event) {
 
   </section>
 
-  <section class="panel">
+  <section class="ah-bundle-bar" data-ah-bundle-position="mid" aria-label="Select bundle for Cang Zhu Tea"><label for="cang-zhu-bundle-mid">Select bundle</label><select id="cang-zhu-bundle-mid" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addCangzhuToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyCangzhuNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="panel">
 
     <h2>Botanical Ingredients</h2>
 
@@ -885,6 +875,8 @@ document.addEventListener("keydown", function(event) {
 
   </section>
 
+<section class="ah-bundle-bar" data-ah-bundle-position="final" aria-label="Select bundle for Cang Zhu Tea"><label for="cang-zhu-bundle-final">Select bundle</label><select id="cang-zhu-bundle-final" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addCangzhuToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyCangzhuNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="ah-product-reviews ah-review-button-only" aria-label="Customer reviews"><a class="ah-bundle-btn" href="reviews/">Read customer reviews / Write a review</a></section>
 </main>
 
 <footer>
@@ -1227,7 +1219,7 @@ window.addEventListener("storage", updateCartCount);
     main.dispatchEvent(new Event("change", { bubbles: true }));
   });
   main.addEventListener("change", function() {
-    if (main.value === "1" || main.value === "3") quick.value = main.value;
+    if (Array.prototype.some.call(quick.options, function(option) { return option.value === main.value; })) quick.value = main.value;
   });
 })();
 </script>
@@ -1254,6 +1246,6 @@ function hideAddedBanner() {
   clearTimeout(asoAddedTimer);
 }
 </script>
-<script src="redesign.js" defer></script>
+<script src="redesign.js?v=20261230bundlefix" defer></script>
 </body>
 </html>
