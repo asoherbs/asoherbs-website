@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Gist | Ask &amp; Share</title>
+<meta name="description" content="Real Gist: ask questions, share real information and chit-chat. Health, family, business and everyday life. Free for everyone.">
+<link rel="canonical" href="https://www.asoherbs.com/community/">
+<link rel="stylesheet" href="../redesign.css?v=20261230bundlefix">
+<style>
+:root{--green:#008037;--leaf:#689F38;--gold:#F5BD00;--ink:#183323;--cream:#FAFFF7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:#26352a;font:17px/1.6 Dosis,Arial,sans-serif}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e4eadf;box-shadow:0 3px 14px rgba(24,51,35,.06);padding:14px max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;max-width:230px}
+.logo img{display:block;width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left center}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;font-weight:700;color:var(--ink)}
+nav a:hover,nav a[aria-current="page"]{color:var(--green)}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 70px}
+.hero{background:linear-gradient(135deg,#006b2f,#008037 55%,#689F38);color:#fff;border-radius:20px;padding:34px 28px;margin:10px 0 20px}
+.hero h1{font-family:Bellefair,Georgia,serif;font-size:42px;line-height:1.1;margin:0 0 10px}
+.hero p{font-size:19px;margin:0 0 18px;max-width:640px}
+.hero .free{display:inline-block;background:var(--gold);color:#183323;font-weight:800;border-radius:999px;padding:7px 16px;font-size:15px}
+.card{background:#fff;border:1px solid #e2eae0;border-radius:16px;padding:22px;margin-bottom:18px}
+.rules{background:#fff8dd;border:1px solid #f0dc8a;border-radius:16px;padding:18px 22px;margin-bottom:18px}
+.rules h2{margin:0 0 8px;color:#7a5b00;font-size:20px}
+.rules p{margin:0}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.chip{border:2px solid #cfe3c8;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd8c9;border-radius:10px;font:inherit;background:#fff}
+label{display:block;margin:14px 0 5px;font-weight:700}
+button.primary{background:var(--green);color:#fff;border:0;border-radius:10px;padding:14px 24px;font:inherit;font-weight:800;cursor:pointer}
+button.primary:hover{background:#006b2f}
+button.ghost{background:#fff;border:2px solid #cfe3c8;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.topic{border-bottom:1px solid #e8eee6;padding:18px 0}
+.topic:last-child{border-bottom:0}
+.topic h3{margin:6px 0;font-size:22px;line-height:1.3}
+.topic h3 a{color:var(--ink);text-decoration:none}
+.topic h3 a:hover{color:var(--green)}
+.meta{color:#69766c;font-size:15px}
+.section-tag{display:inline-block;background:#edf6e9;color:var(--green);font-weight:800;font-size:13px;border-radius:999px;padding:3px 11px}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;vertical-align:middle}
+.badge-owner{background:var(--gold);color:#183323}
+.badge-sample{background:#eee;color:#555}
+.comment{border:1px solid #e2eae0;border-radius:14px;padding:16px 18px;margin:12px 0;background:#fff}
+.comment.owner{border:2px solid var(--gold);background:#fffdf2}
+.comment p{margin:8px 0;white-space:pre-wrap}
+.topic-body{white-space:pre-wrap;font-size:18px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.status{margin-top:12px;font-weight:700;color:var(--green)}
+.hidden{display:none}
+.back{font-weight:800;color:var(--green);text-decoration:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600}
+.check input{width:auto;margin-top:5px}
+footer{background:#0d3b22;color:#eaf5e6;padding:34px max(5%,calc((100% - 1160px)/2));margin-top:30px}
+footer a{color:var(--gold)}
+@media(max-width:640px){.hero h1{font-size:34px}header{justify-content:center}nav{justify-content:center;gap:14px}nav a{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="../index.html" aria-label="Asoherbs Nutraceuticals Ltd. home"><img src="../asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../shop.html">Shop</a>
+    <a href="../reviews/">Reviews</a>
+    <a href="./" aria-current="page">Real Gist</a>
+    <a href="../rewards.html">Rewards</a>
+    <a href="../track-order/">Track Order</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Real Gist</h1>
+    <p>Ask &amp; Share. Health, family, business and everyday life.</p>
+    <span class="free">Free for everyone</span>
+  </section>
+
+  <section class="rules">
+    <h2>Just be civil</h2>
+    <p>Share real information. No scams, no phone numbers, no abuse, no fake news, no cure promises.</p>
+  </section>
+
+  <div id="feedView">
+    <section class="card">
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search topics, e.g. fibroids, business, sleep" aria-label="Search topics">
+        <button class="ghost" id="sortLatest" type="button">Latest</button>
+        <button class="ghost" id="sortTrending" type="button">Trending</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="meta" id="feedMsg">Loading topics…</p>
+      <div id="topics"></div>
+      <button class="ghost hidden" id="moreBtn" type="button">Show more topics</button>
+    </section>
+
+    <section class="card">
+      <h2 style="color:var(--green);margin-top:0">Start a topic</h2>
+      <form id="topicForm">
+        <label for="tSection">Section</label>
+        <select id="tSection" required></select>
+        <label for="tTitle">Title</label>
+        <input id="tTitle" maxlength="120" required placeholder="Give your topic a clear title">
+        <label for="tBody">Your post</label>
+        <textarea id="tBody" rows="5" maxlength="2000" required placeholder="Ask your question or share your gist…"></textarea>
+        <label for="tName">Your name</label>
+        <input id="tName" maxlength="50" placeholder="e.g. Sister Mary, Lagos">
+        <label class="check"><input type="checkbox" id="tAnon"> Post anonymously (your name will not show)</label>
+        <input type="text" id="tWebsite" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p><button class="primary" type="submit">Post topic</button></p>
+        <p class="status" id="topicStatus"></p>
+      </form>
+    </section>
+  </div>
+
+  <div id="topicView" class="hidden">
+    <p><a class="back" href="./" id="backLink">← Back to all topics</a></p>
+    <section class="card" id="topicCard"></section>
+    <section class="card">
+      <h2 style="color:var(--green);margin-top:0">Join the discussion</h2>
+      <form id="commentForm">
+        <label for="cBody">Your comment</label>
+        <textarea id="cBody" rows="4" maxlength="2000" required placeholder="Share your answer or your experience…"></textarea>
+        <label for="cName">Your name</label>
+        <input id="cName" maxlength="50" placeholder="e.g. Sister Mary, Lagos">
+        <label class="check"><input type="checkbox" id="cAnon"> Comment anonymously</label>
+        <input type="text" id="cWebsite" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p><button class="primary" type="submit">Post comment</button></p>
+        <p class="status" id="commentStatus"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p><strong>Asoherbs Nutraceuticals Ltd.</strong> Fertility &amp; Wellness Home, Kuje, Abuja.</p>
+  <p><a href="../shop.html">Shop</a> · <a href="../reviews/">Reviews</a> · <a href="../rewards.html">Rewards</a> · <a href="../index.html#contact">Contact us</a></p>
+</footer>
+
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sections=[],activeSection='',sort='latest',page=1,currentTopic=null,searchTimer=null;
+const $=id=>document.getElementById(id);
+const sectionName=slug=>(sections.find(s=>s.slug===slug)||{}).name||slug;
+const when=t=>{try{return new Date(t.replace(' ','T')+'Z').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+function badges(x){
+  let b='';
+  if(x.is_owner)b+=' <span class="badge badge-owner">✓ Oluwabukola • Founder, Asoherbs</span>';
+  if(x.is_sample)b+=' <span class="badge badge-sample">SAMPLE</span>';
+  return b;
+}
+function topicHtml(t){
+  return `<article class="topic">
+    <span class="section-tag">${esc(sectionName(t.section))}</span>${badges(t)}
+    <h3><a href="?topic=${t.id}" data-topic="${t.id}">${esc(t.title)}</a></h3>
+    <p style="margin:4px 0">${esc(String(t.body).slice(0,180))}${String(t.body).length>180?'…':''}</p>
+    <p class="meta">By ${esc(t.author_name)} · ${when(t.created_at)} · ${t.comment_count||0} comments · ${t.helpful_count||0} helpful</p>
+  </article>`;
+}
+async function loadFeed(reset){
+  if(reset)page=1;
+  const q=$('search').value.trim();
+  const params=new URLSearchParams({page,sort});
+  if(activeSection)params.set('section',activeSection);
+  if(q)params.set('q',q);
+  $('feedMsg').textContent='Loading topics…';
+  try{
+    const r=await fetch('/api/community?'+params),d=await r.json();
+    if(!r.ok)throw Error(d.error||'Unable to load topics');
+    sections=d.sections||sections;renderChips();renderSectionOptions();
+    const html=d.topics.map(topicHtml).join('');
+    $('topics').innerHTML=reset?html:$('topics').innerHTML+html;
+    $('feedMsg').textContent=d.topics.length||!reset?'':'No topics here yet. Start the first one below.';
+    $('moreBtn').classList.toggle('hidden',!d.hasMore);
+    document.querySelectorAll('[data-topic]').forEach(a=>a.onclick=e=>{e.preventDefault();openTopic(a.dataset.topic)});
+  }catch(e){$('feedMsg').textContent=e.message}
+}
+function renderChips(){
+  const all=[{slug:'',name:'All sections'}].concat(sections);
+  $('chips').innerHTML=all.map(s=>`<button type="button" class="chip ${s.slug===activeSection?'active':''}" data-section="${esc(s.slug)}">${esc(s.name)}</button>`).join('');
+  document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>{activeSection=b.dataset.section;loadFeed(true)});
+}
+function renderSectionOptions(){
+  const sel=$('tSection');const cur=sel.value;
+  sel.innerHTML=sections.map(s=>`<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('');
+  if(cur)sel.value=cur;
+  const wanted=new URLSearchParams(location.search).get('section');
+  if(wanted&&sections.some(s=>s.slug===wanted))sel.value=wanted;
+}
+async function openTopic(id){
+  try{
+    const r=await fetch('/api/community?topic='+encodeURIComponent(id)),d=await r.json();
+    if(!r.ok)throw Error(d.error||'Topic not found');
+    sections=d.sections||sections;currentTopic=d.topic;
+    history.replaceState(null,'','?topic='+id);
+    $('feedView').classList.add('hidden');$('topicView').classList.remove('hidden');
+    window.scrollTo(0,0);
+    const t=d.topic;
+    $('topicCard').innerHTML=`
+      <span class="section-tag">${esc(sectionName(t.section))}</span>${badges(t)}
+      <h2 style="font-size:30px;line-height:1.25;margin:10px 0">${esc(t.title)}</h2>
+      <p class="meta">By ${esc(t.author_name)} · ${when(t.created_at)}</p>
+      <p class="topic-body">${esc(t.body)}</p>
+      <div class="actions">
+        <button class="ghost" type="button" onclick="helpful('topic',${t.id},this)">Helpful (${t.helpful_count||0})</button>
+        <button class="ghost" type="button" onclick="reportPost('topic',${t.id})">Report</button>
+      </div>
+      <h3 style="color:var(--green)">${d.comments.length} comments</h3>
+      ${d.comments.map(c=>`<div class="comment ${c.is_owner?'owner':''}">
+        <strong>${esc(c.author_name)}</strong>${badges(c)}
+        <p>${esc(c.body)}</p>
+        <p class="meta">${when(c.created_at)}</p>
+        <div class="actions">
+          <button class="ghost" type="button" onclick="helpful('comment',${c.id},this)">Helpful (${c.helpful_count||0})</button>
+          <button class="ghost" type="button" onclick="reportPost('comment',${c.id})">Report</button>
+        </div>
+      </div>`).join('')||'<p class="meta">No comments yet. Be the first to answer below. Your comment will show after approval.</p>'}`;
+  }catch(e){alert(e.message)}
+}
+async function postJson(payload){
+  const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Something went wrong. Please try again.');
+  return d;
+}
+window.helpful=async(type,id,btn)=>{
+  const key='helpful-'+type+'-'+id;
+  if(localStorage.getItem(key)){btn.textContent='Thank you ✓';return}
+  try{await postJson({action:'helpful',target_type:type,target_id:id});localStorage.setItem(key,'1');btn.textContent='Thank you ✓'}
+  catch(e){alert(e.message)}
+};
+window.reportPost=async(type,id)=>{
+  if(!confirm('Report this post to Oluwabukola for checking?'))return;
+  try{const d=await postJson({action:'report',target_type:type,target_id:id,reason:'Reported from community page'});alert(d.message)}
+  catch(e){alert(e.message)}
+};
+$('topicForm').onsubmit=async e=>{
+  e.preventDefault();$('topicStatus').textContent='Posting…';
+  try{
+    const d=await postJson({action:'topic',section:$('tSection').value,title:$('tTitle').value,body:$('tBody').value,name:$('tName').value,anonymous:$('tAnon').checked,website:$('tWebsite').value});
+    $('topicStatus').textContent=d.message;e.target.reset();renderSectionOptions();
+  }catch(err){$('topicStatus').textContent=err.message}
+};
+$('commentForm').onsubmit=async e=>{
+  e.preventDefault();$('commentStatus').textContent='Posting…';
+  try{
+    const d=await postJson({action:'comment',topic_id:currentTopic.id,body:$('cBody').value,name:$('cName').value,anonymous:$('cAnon').checked,website:$('cWebsite').value});
+    $('commentStatus').textContent=d.message;e.target.reset();
+  }catch(err){$('commentStatus').textContent=err.message}
+};
+$('search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>loadFeed(true),400)};
+$('sortLatest').onclick=()=>{sort='latest';loadFeed(true)};
+$('sortTrending').onclick=()=>{sort='trending';loadFeed(true)};
+$('moreBtn').onclick=()=>{page++;loadFeed(false)};
+$('backLink').onclick=e=>{e.preventDefault();history.replaceState(null,'','./');$('topicView').classList.add('hidden');$('feedView').classList.remove('hidden');loadFeed(true)};
+const startTopic=new URLSearchParams(location.search).get('topic');
+const startSection=new URLSearchParams(location.search).get('section');
+if(startSection)activeSection=startSection;
+loadFeed(true).then(()=>{if(startTopic)openTopic(startTopic)});
+</script>
+</body>
+</html>
