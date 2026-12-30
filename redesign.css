@@ -358,3 +358,36 @@ main.wrap{padding-top:14px!important}
  .sf1-actions.ah-buy-actions{grid-template-columns:1fr 1fr!important}
  .sf1-actions.ah-buy-actions a{grid-column:1/-1}
 }
+
+/* Annotation fixes 2026-12-30: compact header, bundle bars, natural gallery height */
+header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:6px 10px!important;min-height:0!important;box-sizing:border-box!important}
+header .ah-burger{order:1!important;flex:0 0 42px!important;width:42px!important;height:42px!important;margin:0!important}
+header>a:first-of-type{order:2!important;flex:0 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important}
+header>a:first-of-type img{width:clamp(92px,28vw,128px)!important;max-width:128px!important;height:34px!important;object-fit:contain!important;display:block!important}
+header nav{order:3!important;margin-left:auto!important;min-width:0!important}
+header .ah-search{order:4!important;margin-left:auto!important;flex:0 0 40px!important;width:40px!important;height:40px!important}
+header nav+.ah-search{margin-left:0!important}
+header .cartbtn,header>a.btn{order:5!important;flex:0 0 auto!important;white-space:nowrap!important;margin:0!important;padding:9px 12px!important}
+@media(max-width:760px){header nav{display:none!important}header .ah-search{margin-left:auto!important}}
+.ah-top-gallery-section{padding:6px 10px 0!important}
+.gallery.ah-top-gallery,.gallery-card.ah-top-gallery{max-width:920px!important;margin:0 auto 8px!important;padding:4px!important;border-radius:16px!important}
+.ah-top-gallery .gallery-main{margin:0!important;padding:0!important;line-height:0!important}
+.ah-top-gallery .gallery-track{align-items:flex-start!important}
+.ah-top-gallery .gallery-slide{height:auto!important;line-height:0!important}
+.ah-top-gallery .gallery-main img,.ah-top-gallery .gallery-slide img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:12px!important}
+.ah-top-gallery .gallery-main figcaption,.ah-top-gallery .ah-gallery-caption{padding:6px 42px 0!important;line-height:1.3!important}
+.ah-top-gallery .gallery-dots{padding:7px 6px 3px!important}
+.ah-bundle-bar{max-width:920px;margin:8px auto 14px;padding:12px;background:#fff;border:1px solid #dfe9dc;border-radius:16px;box-shadow:0 8px 24px rgba(24,51,35,.07);box-sizing:border-box}
+main.wrap .ah-bundle-bar{max-width:none}
+.ah-bundle-bar label{display:block;font-weight:900;color:#0b2e1a;margin:0 0 6px;font-size:16px}
+.ah-bundle-bar select{width:100%;box-sizing:border-box;border:1px solid #b9cfb5;border-radius:10px;padding:12px;font:inherit;font-weight:700;background:#fff;color:#17301f;margin:0 0 10px}
+.ah-bundle-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ah-bundle-btn{display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:999px;padding:12px 14px;background:#008037;color:#fff!important;font:inherit;font-weight:900;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.ah-bundle-gold{background:#f5bd00;color:#0b2e1a!important}
+.ah-bundle-outline{grid-column:1/-1;background:#fff;color:#008037!important;border:2px solid #008037}
+.ah-product-reviews{margin:14px 0 22px;padding:18px;background:#fff;border:1px solid #dfe9dc;border-radius:16px;text-align:center}
+.ah-product-reviews h2{margin:0 0 6px;color:#0b2e1a}.ah-product-reviews p{margin:0 0 12px;color:#435448}
+.shop-image-link{display:block;text-decoration:none}.shop-card.featured .shop-image-link{height:100%}.shop-image-link img{width:100%!important}
+@media(min-width:760px){.ah-bundle-actions{grid-template-columns:1fr 1fr 1fr}.ah-bundle-outline{grid-column:auto}}
+@media(max-width:1100px){header nav{display:none!important}header .ah-search{margin-left:auto!important}}
+@media(min-width:761px){.gallery.ah-top-gallery,.gallery-card.ah-top-gallery{max-width:min(920px,72vh)!important}.ah-bundle-bar{max-width:min(920px,72vh)}main.wrap .ah-bundle-bar{max-width:min(920px,72vh);margin-left:auto;margin-right:auto}}

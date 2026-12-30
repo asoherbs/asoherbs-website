@@ -332,7 +332,7 @@ nav > a:focus-visible::after { transform: scaleX(1); }
   ]
 }
 </script>
-<link rel="stylesheet" href="redesign.css?v=20261230gallerytop">
+<link rel="stylesheet" href="redesign.css?v=20261230bundlefix">
 </head>
 <body>
 <script>
@@ -407,7 +407,8 @@ document.addEventListener("keydown", function(event) {
     </div>
   </section>
 
-  <section class="intro">
+  <section class="ah-bundle-bar" data-ah-bundle-position="top" aria-label="Select bundle for Kidney Care Tea"><label for="kidney-care-bundle-top">Select bundle</label><select id="kidney-care-bundle-top" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addKidneyToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyKidneyNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="intro">
     <h1>Kidney Care Tea</h1>
     <p class="subtitle">Kidney Essence &amp; Vitality Herbal Tea</p>
     <p>A carefully crafted herbal tea based on Traditional Chinese Medicine (TCM) principles to nourish Kidney Essence (Jing), support the balance of Kidney Yin and Yang, and help maintain vitality, reproductive wellness and healthy ageing.</p>
@@ -421,12 +422,6 @@ document.addEventListener("keydown", function(event) {
   <section class="sf1-quickbuy" aria-label="Order Kidney Care Tea">
     <p class="sf1-price">₦27,000 <span style="font-size:15px;font-weight:700">per pack</span></p>
     <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free delivery in Nigeria · Affordable Ghana &amp; diaspora shipping arranged on WhatsApp · 30 tea bags (150 g) per pack</p>
-    <label for="sf1Package-kidney-care">Choose your package</label>
-    <select id="sf1Package-kidney-care"><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select>
-    <div class="sf1-actions ah-buy-actions">
-      <button class="sf1-btn" type="button" onclick="addKidneyToCart()">Add to Cart</button><button class="sf1-btn" type="button" style="background:#f5bd00;color:#0b2e1a" onclick="buyKidneyNow()">Buy Now</button>
-      <a class="sf1-btn sf1-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    </div>
     <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other Nigerian states 4–7 working days · Outside Nigeria, message us on WhatsApp to agree shipping method and fee.</p>
   </section>
 <section class="panel">
@@ -442,7 +437,8 @@ document.addEventListener("keydown", function(event) {
     </ul>
   </section>
 
-  <section class="panel">
+  <section class="ah-bundle-bar" data-ah-bundle-position="mid" aria-label="Select bundle for Kidney Care Tea"><label for="kidney-care-bundle-mid">Select bundle</label><select id="kidney-care-bundle-mid" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addKidneyToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyKidneyNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="panel">
     <h2>Botanical Ingredients</h2>
     <ul>
       <li><i>Rehmannia glutinosa</i></li>
@@ -487,6 +483,8 @@ document.addEventListener("keydown", function(event) {
     <h2>Storage</h2>
     <p>Keep in a cool, dry place. Keep out of reach of children.</p>
   </section>
+<section class="ah-bundle-bar" data-ah-bundle-position="final" aria-label="Select bundle for Kidney Care Tea"><label for="kidney-care-bundle-final">Select bundle</label><select id="kidney-care-bundle-final" data-ah-bundle-sync><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select><div class="ah-bundle-actions"><button class="ah-bundle-btn" type="button" data-ah-buy onclick="addKidneyToCart()">Add to Cart</button><button class="ah-bundle-btn ah-bundle-gold" type="button" data-ah-buy onclick="buyKidneyNow()">Buy Now</button><a class="ah-bundle-btn ah-bundle-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="ah-product-reviews" aria-label="Customer reviews"><h2>Customer Reviews</h2><p>Read what customers say, or share your own experience.</p><a class="ah-bundle-btn" href="reviews/">Read customer reviews / Write a review</a></section>
 </main>
 
 <footer>
@@ -686,6 +684,6 @@ function hideAddedBanner() {
   clearTimeout(asoAddedTimer);
 }
 </script>
-<script src="redesign.js?v=20261230gallerytop" defer></script>
+<script src="redesign.js?v=20261230bundlefix" defer></script>
 </body>
 </html>

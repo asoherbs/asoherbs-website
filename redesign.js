@@ -267,3 +267,57 @@ document.addEventListener('DOMContentLoaded',function(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTopGalleries);
  else initTopGalleries();
 })();
+
+/* Annotation fixes 2026-12-30: synced bundle selectors and clickable product pictures */
+(function(){
+ function initBundleSync(){
+  var main=document.querySelector('main');
+  if(!main||!main.querySelector('[data-ah-bundle-sync]'))return;
+  var selects=Array.prototype.slice.call(main.querySelectorAll('select'));
+  var syncing=false;
+  selects.forEach(function(select){select.setAttribute('data-ah-bundle-sync','true')});
+  function sync(value,source){
+   if(syncing)return;
+   syncing=true;
+   selects.forEach(function(select){
+    if(select!==source&&select.value!==value){
+     select.value=value;
+     select.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+   });
+   syncing=false;
+   if(typeof window.updatePrice==='function')window.updatePrice();
+  }
+  selects.forEach(function(select){
+   select.addEventListener('change',function(){sync(select.value,select)});
+  });
+  document.addEventListener('click',function(event){
+   var button=event.target.closest('button');
+   if(!button)return;
+   var action=button.getAttribute('onclick')||'';
+   if(!button.hasAttribute('data-ah-buy')&&!/ToCart|BuyNow|addToCart/.test(action))return;
+   var scope=button.closest('.ah-bundle-bar,section,article,div');
+   var select=scope?scope.querySelector('select'):null;
+   if(select)sync(select.value,select);
+  },true);
+ }
+ function initClickableProducts(){
+  document.querySelectorAll('.shop-card,.product-slide,.best-card').forEach(function(card){
+   var link=card.querySelector('a.btn[href$=".html"],a.best-image-link[href$=".html"]');
+   if(!link)return;
+   card.querySelectorAll('img').forEach(function(img){
+    if(img.closest('a'))return;
+    var wrap=document.createElement('a');
+    wrap.className='shop-image-link';
+    wrap.href=link.href;
+    var name=(card.querySelector('h2,h3,.product-slide-title')||{}).textContent||img.alt||'product';
+    wrap.setAttribute('aria-label','View '+name.trim());
+    img.parentNode.insertBefore(wrap,img);
+    wrap.appendChild(img);
+   });
+  });
+ }
+ function init(){initBundleSync();initClickableProducts();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+ else init();
+})();
