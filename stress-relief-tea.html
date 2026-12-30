@@ -265,9 +265,10 @@ footer{background:#064b2a;color:#fff;text-align:center;padding:28px 18px}footer 
   ]
 }
 </script>
-<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="redesign.css?v=20261230gallerytop">
 </head>
 <body>
+<div class="topline">FREE DELIVERY IN NIGERIA · AFFORDABLE GHANA &amp; DIASPORA SHIPPING ARRANGED ON WHATSAPP</div>
 <header>
   <a href="index.html" aria-label="Asoherbs Home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
   <nav aria-label="Main navigation">
@@ -298,6 +299,19 @@ footer{background:#064b2a;color:#fff;text-align:center;padding:28px 18px}footer 
 </header>
 
 <main class="wrap">
+<section class="gallery ah-top-gallery" data-ah-gallery-top="true" data-ah-swipe="shared" data-ah-focus-pause="shared" role="region" aria-roledescription="carousel" aria-label="Stress Relief Tea product gallery">
+    <div class="gallery-main">
+      <img id="stressMainImage" src="stress relief tea 1.png" alt="Asoherbs Stress Relief Tea product packaging" fetchpriority="high">
+      <button class="gallery-arrow gallery-prev" type="button" onclick="changeStressImage(-1)" aria-label="Previous product picture">&#8249;</button>
+      <button class="gallery-arrow gallery-next" type="button" onclick="changeStressImage(1)" aria-label="Next product picture">&#8250;</button>
+    </div><p class="ah-gallery-caption" aria-live="polite">Stress Relief Tea main product picture · Picture 1 of 3</p>
+    <div class="gallery-dots" id="stressGalleryDots">
+      <button class="gallery-dot active" aria-current="true" type="button" onclick="selectStressImage(0)" aria-label="Show Stress Relief Tea picture 1 of 3"></button>
+      <button class="gallery-dot" type="button" onclick="selectStressImage(1)" aria-label="Show Stress Relief Tea picture 2 of 3"></button>
+      <button class="gallery-dot" type="button" onclick="selectStressImage(2)" aria-label="Show Stress Relief Tea picture 3 of 3"></button>
+    </div>
+  </section>
+
   <section class="intro">
     <h1>Stress Relief Tea</h1>
     <p class="subtitle">Shen-Calming Herbal Wellness Tea</p>
@@ -311,34 +325,16 @@ footer{background:#064b2a;color:#fff;text-align:center;padding:28px 18px}footer 
 
   <section class="sf1-quickbuy" aria-label="Order Stress Relief Tea">
     <p class="sf1-price">₦27,000 <span style="font-size:15px;font-weight:700">per pack</span></p>
-    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free nationwide delivery · 30 tea bags (150 g) per pack</p>
+    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free delivery in Nigeria · Affordable Ghana &amp; diaspora shipping arranged on WhatsApp · 30 tea bags (150 g) per pack</p>
     <label for="sf1Package-stress-relief">Choose your package</label>
-    <select id="sf1Package-stress-relief">
-      <option value="1">1 pack: ₦27,000</option>
-      <option value="3">3 packs (30 days' supply): ₦66,999</option>
-    </select>
-    <div class="sf1-actions">
-      <button class="sf1-btn" type="button" onclick="addStressToCart()">Add to Cart</button>
+    <select id="sf1Package-stress-relief"><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select>
+    <div class="sf1-actions ah-buy-actions">
+      <button class="sf1-btn" type="button" onclick="addStressToCart()">Add to Cart</button><button class="sf1-btn" type="button" style="background:#f5bd00;color:#0b2e1a" onclick="buyStressNow()">Buy Now</button>
       <a class="sf1-btn sf1-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
-    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other states 4–7 working days · More bundle sizes below.</p>
+    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other Nigerian states 4–7 working days · Outside Nigeria, message us on WhatsApp to agree shipping method and fee.</p>
   </section>
-
-
-  <section class="gallery" aria-label="Stress Relief Tea product gallery">
-    <div class="gallery-main">
-      <img id="stressMainImage" src="stress relief tea 1.png" alt="Asoherbs Stress Relief Tea product packaging">
-      <button class="gallery-arrow gallery-prev" type="button" onclick="changeStressImage(-1)" aria-label="Previous image">&#8249;</button>
-      <button class="gallery-arrow gallery-next" type="button" onclick="changeStressImage(1)" aria-label="Next image">&#8250;</button>
-    </div>
-    <div class="gallery-dots" id="stressGalleryDots">
-      <button class="gallery-dot active" type="button" onclick="selectStressImage(0)" aria-label="Image 1"></button>
-      <button class="gallery-dot" type="button" onclick="selectStressImage(1)" aria-label="Image 2"></button>
-      <button class="gallery-dot" type="button" onclick="selectStressImage(2)" aria-label="Image 3"></button>
-    </div>
-  </section>
-
-  <section class="panel">
+<section class="panel">
     <h2>About Stress Relief Tea</h2>
     <p>In Traditional Chinese Medicine, the Shen is associated with mental and emotional activity, restfulness and a settled state of mind. Stress Relief Tea is inspired by Shen-calming principles and is designed to support a calm, balanced state while maintaining everyday clarity and function.</p>
     <h2>Key Benefits</h2>
@@ -583,7 +579,7 @@ document.addEventListener("keydown", event => {
     main.dispatchEvent(new Event("change", { bubbles: true }));
   });
   main.addEventListener("change", function() {
-    if (main.value === "1" || main.value === "3") quick.value = main.value;
+    if (Array.prototype.some.call(quick.options, function(option) { return option.value === main.value; })) quick.value = main.value;
   });
 })();
 </script>
@@ -610,6 +606,6 @@ function hideAddedBanner() {
   clearTimeout(asoAddedTimer);
 }
 </script>
-<script src="redesign.js" defer></script>
+<script src="redesign.js?v=20261230gallerytop" defer></script>
 </body>
 </html>

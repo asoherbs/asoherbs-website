@@ -332,7 +332,7 @@ nav > a:focus-visible::after { transform: scaleX(1); }
   ]
 }
 </script>
-<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="redesign.css?v=20261230gallerytop">
 </head>
 <body>
 <script>
@@ -361,6 +361,7 @@ document.addEventListener("keydown", function(event) {
 });
 </script>
 
+<div class="topline">FREE DELIVERY IN NIGERIA · AFFORDABLE GHANA &amp; DIASPORA SHIPPING ARRANGED ON WHATSAPP</div>
 <header>
   <a href="index.html" aria-label="Asoherbs Home"><img src="asoherbs-logo.svg" alt="Asoherbs Nutraceuticals Ltd."></a>
   <nav aria-label="Main navigation">
@@ -391,6 +392,21 @@ document.addEventListener("keydown", function(event) {
 </header>
 
 <main class="wrap">
+<section class="gallery ah-top-gallery" data-ah-gallery-top="true" data-ah-swipe="shared" data-ah-focus-pause="shared" role="region" aria-roledescription="carousel" aria-label="Kidney Care Tea product gallery">
+    <div class="gallery-main">
+      <img id="kidneyMainImage" src="Kidney care tea 1.png" alt="Asoherbs Kidney Care Tea product packaging" fetchpriority="high">
+      <button class="gallery-arrow gallery-prev" type="button" onclick="changeKidneyImage(-1)" aria-label="Previous product picture">&#8249;</button>
+      <button class="gallery-arrow gallery-next" type="button" onclick="changeKidneyImage(1)" aria-label="Next product picture">&#8250;</button>
+    </div><p class="ah-gallery-caption" aria-live="polite">Kidney Care Tea main product picture · Picture 1 of 5</p>
+    <div class="gallery-dots" id="kidneyGalleryDots">
+      <button class="gallery-dot active" aria-current="true" type="button" onclick="showKidneyImage(0)" aria-label="Show Kidney Care Tea picture 1 of 5"></button>
+      <button class="gallery-dot" type="button" onclick="showKidneyImage(1)" aria-label="Show Kidney Care Tea picture 2 of 5"></button>
+      <button class="gallery-dot" type="button" onclick="showKidneyImage(2)" aria-label="Show Kidney Care Tea picture 3 of 5"></button>
+      <button class="gallery-dot" type="button" onclick="showKidneyImage(3)" aria-label="Show Kidney Care Tea picture 4 of 5"></button>
+      <button class="gallery-dot" type="button" onclick="showKidneyImage(4)" aria-label="Show Kidney Care Tea picture 5 of 5"></button>
+    </div>
+  </section>
+
   <section class="intro">
     <h1>Kidney Care Tea</h1>
     <p class="subtitle">Kidney Essence &amp; Vitality Herbal Tea</p>
@@ -404,36 +420,16 @@ document.addEventListener("keydown", function(event) {
 
   <section class="sf1-quickbuy" aria-label="Order Kidney Care Tea">
     <p class="sf1-price">₦27,000 <span style="font-size:15px;font-weight:700">per pack</span></p>
-    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free nationwide delivery · 30 tea bags (150 g) per pack</p>
+    <p class="sf1-note">3 packs (30 days' supply): ₦66,999 · Free delivery in Nigeria · Affordable Ghana &amp; diaspora shipping arranged on WhatsApp · 30 tea bags (150 g) per pack</p>
     <label for="sf1Package-kidney-care">Choose your package</label>
-    <select id="sf1Package-kidney-care">
-      <option value="1">1 pack: ₦27,000</option>
-      <option value="3">3 packs (30 days' supply): ₦66,999</option>
-    </select>
-    <div class="sf1-actions">
-      <button class="sf1-btn" type="button" onclick="addKidneyToCart()">Add to Cart</button>
+    <select id="sf1Package-kidney-care"><option value="1">1 pack: ₦27,000</option><option value="2">2 packs: ₦46,999</option><option value="3">3 packs (30 days' supply): ₦66,999</option><option value="6">6 packs: ₦122,999</option><option value="9">9 packs: ₦174,999</option></select>
+    <div class="sf1-actions ah-buy-actions">
+      <button class="sf1-btn" type="button" onclick="addKidneyToCart()">Add to Cart</button><button class="sf1-btn" type="button" style="background:#f5bd00;color:#0b2e1a" onclick="buyKidneyNow()">Buy Now</button>
       <a class="sf1-btn sf1-outline" href="https://wa.me/2349067894339" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
-    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other states 4–7 working days · More bundle sizes below.</p>
+    <p class="sf1-trust">Secure payment via Paystack, card, transfer or USSD · No pay on delivery · Abuja 1–3 days, other Nigerian states 4–7 working days · Outside Nigeria, message us on WhatsApp to agree shipping method and fee.</p>
   </section>
-
-
-  <section class="gallery" aria-label="Kidney Care Tea product gallery">
-    <div class="gallery-main">
-      <img id="kidneyMainImage" src="Kidney care tea 1.png" alt="Asoherbs Kidney Care Tea product packaging">
-      <button class="gallery-arrow gallery-prev" type="button" onclick="changeKidneyImage(-1)" aria-label="Previous image">&#8249;</button>
-      <button class="gallery-arrow gallery-next" type="button" onclick="changeKidneyImage(1)" aria-label="Next image">&#8250;</button>
-    </div>
-    <div class="gallery-dots" id="kidneyGalleryDots">
-      <button class="gallery-dot active" type="button" onclick="showKidneyImage(0)" aria-label="Image 1"></button>
-      <button class="gallery-dot" type="button" onclick="showKidneyImage(1)" aria-label="Image 2"></button>
-      <button class="gallery-dot" type="button" onclick="showKidneyImage(2)" aria-label="Image 3"></button>
-      <button class="gallery-dot" type="button" onclick="showKidneyImage(3)" aria-label="Image 4"></button>
-      <button class="gallery-dot" type="button" onclick="showKidneyImage(4)" aria-label="Image 5"></button>
-    </div>
-  </section>
-
-  <section class="panel">
+<section class="panel">
     <h2>About Kidney Care Tea</h2>
     <p>Kidney Care Tea is formulated around traditional TCM principles of nourishing Kidney Essence (Jing) and supporting the relationship between Kidney Yin and Kidney Yang. It is designed as a wellness tea to support vitality, resilience and overall well-being.</p>
     <h2>Key Benefits</h2>
@@ -663,7 +659,7 @@ window.addEventListener("storage", updateCartCount);
     main.dispatchEvent(new Event("change", { bubbles: true }));
   });
   main.addEventListener("change", function() {
-    if (main.value === "1" || main.value === "3") quick.value = main.value;
+    if (Array.prototype.some.call(quick.options, function(option) { return option.value === main.value; })) quick.value = main.value;
   });
 })();
 </script>
@@ -690,6 +686,6 @@ function hideAddedBanner() {
   clearTimeout(asoAddedTimer);
 }
 </script>
-<script src="redesign.js" defer></script>
+<script src="redesign.js?v=20261230gallerytop" defer></script>
 </body>
 </html>

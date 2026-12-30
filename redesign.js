@@ -185,3 +185,85 @@ document.addEventListener('DOMContentLoaded',function(){
   footer.appendChild(fl);}
 });
 })();
+
+
+/* Product gallery first enhancements: captions, aria-current, missing swipe/autoplay */
+(function(){
+ function initTopGalleries(){
+  document.querySelectorAll('.ah-top-gallery').forEach(function(gallery){
+   var dots=Array.prototype.slice.call(gallery.querySelectorAll('.gallery-dot'));
+   var caption=gallery.querySelector('.ah-gallery-caption');
+   var img=gallery.querySelector('.gallery-main img');
+   var heading=document.querySelector('h1');
+   var product=heading?heading.textContent.trim():'Product';
+   function sync(){
+    var active=dots.findIndex(function(dot){return dot.classList.contains('active')});
+    if(active<0)active=0;
+    dots.forEach(function(dot,i){
+     if(i===active)dot.setAttribute('aria-current','true');
+     else dot.removeAttribute('aria-current');
+    });
+    if(caption&&img&&gallery.getAttribute('data-ah-autoplay')!=='fibrocare'){
+     var label=active===0?product+' main product picture':product+' product picture';
+     caption.textContent=label+' · Picture '+(active+1)+' of '+dots.length;
+     img.alt=label;
+    }
+   }
+   sync();
+   if(window.MutationObserver){
+    var observer=new MutationObserver(sync);
+    dots.forEach(function(dot){observer.observe(dot,{attributes:true,attributeFilter:['class']})});
+    if(img)observer.observe(img,{attributes:true,attributeFilter:['src']});
+   }
+   if(gallery.getAttribute('data-ah-swipe')==='shared'){
+    var startX=0;
+    gallery.addEventListener('touchstart',function(e){startX=e.changedTouches[0].screenX},{passive:true});
+    gallery.addEventListener('touchend',function(e){
+     var delta=e.changedTouches[0].screenX-startX;
+     if(Math.abs(delta)>45){
+      var button=gallery.querySelector(delta<0?'.gallery-next':'.gallery-prev');
+      if(button)button.click();
+     }
+    },{passive:true});
+   }
+   if(gallery.getAttribute('data-ah-focus-pause')==='shared'&&gallery.getAttribute('data-ah-autoplay')!=='shared'){
+    gallery.addEventListener('focusin',function(){gallery.dispatchEvent(new Event('mouseenter'))});
+    gallery.addEventListener('focusout',function(){gallery.dispatchEvent(new Event('mouseleave'))});
+   }
+   if(gallery.getAttribute('data-ah-autoplay')==='shared'){
+    var timer=null,resumeTimer=null,paused=false;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function stop(){if(timer){clearInterval(timer);timer=null}}
+    function start(){
+     stop();
+     if(paused||reduced||document.hidden)return;
+     timer=setInterval(function(){
+      var next=gallery.querySelector('.gallery-next');
+      if(next)next.click();
+     },4000);
+    }
+    function pause(){paused=true;stop();if(resumeTimer)clearTimeout(resumeTimer)}
+    function resume(){paused=false;start()}
+    gallery.addEventListener('mouseenter',pause);
+    gallery.addEventListener('mouseleave',resume);
+    gallery.addEventListener('focusin',pause);
+    gallery.addEventListener('focusout',resume);
+    gallery.addEventListener('touchstart',pause,{passive:true});
+    gallery.addEventListener('touchend',function(){
+     if(resumeTimer)clearTimeout(resumeTimer);
+     resumeTimer=setTimeout(resume,2500);
+    },{passive:true});
+    gallery.addEventListener('click',function(e){
+     if(e.isTrusted&&e.target.closest('.gallery-arrow,.gallery-dot')){
+      pause();
+      resumeTimer=setTimeout(resume,2500);
+     }
+    });
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
+    start();
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTopGalleries);
+ else initTopGalleries();
+})();
