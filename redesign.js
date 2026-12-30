@@ -79,10 +79,11 @@ document.addEventListener('DOMContentLoaded',function(){
  /* trust badges row after bestsellers / shop grid */
  function badgeBlock(){
   var d=document.createElement('section');d.className='ah-badges';d.setAttribute('aria-label','Why shop with Asoherbs');
-  d.innerHTML='<div class="ah-badge ah-badge-green"><strong>Free delivery in Nigeria</strong>Abuja 1 to 3 days, other states 4 to 7 working days. Affordable Ghana and diaspora shipping arranged on WhatsApp.</div>'+
-  '<div class="ah-badge ah-badge-gold"><strong>Secure payment</strong>Card, transfer or USSD through Paystack.</div>'+
-  '<div class="ah-badge ah-badge-gold"><strong>Real human support</strong>Chat with us on WhatsApp, 0906 789 4339.</div>'+
-  '<div class="ah-badge ah-badge-green"><strong>Customer reviews</strong><a href="'+rel('reviews/')+'">Read what customers say</a>.</div>';
+  var badgeIcon=function(paths){return '<span class="ah-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg></span>'};
+  d.innerHTML='<div class="ah-badge ah-badge-green">'+badgeIcon('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>')+'<div><strong>Free delivery in Nigeria</strong><p>Abuja 1 to 3 days. Other states 4 to 7 working days. Ghana and diaspora shipping arranged on WhatsApp.</p></div></div>'+
+  '<div class="ah-badge ah-badge-gold">'+badgeIcon('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>')+'<div><strong>Secure payment</strong><p>Card, transfer or USSD through Paystack. No pay on delivery.</p></div></div>'+
+  '<div class="ah-badge ah-badge-gold">'+badgeIcon('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')+'<div><strong>Real human support</strong><p><a href="https://wa.me/2349067894339" target="_blank" rel="noopener">WhatsApp 0906 789 4339</a><br>Mon to Fri, 9am to 4pm.</p></div></div>'+
+  '<div class="ah-badge ah-badge-green">'+badgeIcon('<path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.4l6-.9z"/>')+'<div><strong>Customer reviews</strong><p>Approved words from Asoherbs customers.</p><a class="ah-badge-link" href="'+rel('reviews/')+'">Read or write a review</a></div></div>';
   return d;
  }
  var showcase=document.querySelector('.product-showcase');

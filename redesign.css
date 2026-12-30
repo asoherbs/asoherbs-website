@@ -391,3 +391,21 @@ main.wrap .ah-bundle-bar{max-width:none}
 @media(min-width:760px){.ah-bundle-actions{grid-template-columns:1fr 1fr 1fr}.ah-bundle-outline{grid-column:auto}}
 @media(max-width:1100px){header nav{display:none!important}header .ah-search{margin-left:auto!important}}
 @media(min-width:761px){.gallery.ah-top-gallery,.gallery-card.ah-top-gallery{max-width:min(920px,72vh)!important}.ah-bundle-bar{max-width:min(920px,72vh)}main.wrap .ah-bundle-bar{max-width:min(920px,72vh);margin-left:auto;margin-right:auto}}
+
+
+/* Annotation fixes 2026-12-30b: review button only, balanced trust cards, Shop card order */
+.ah-product-reviews.ah-review-button-only{margin:10px 0 18px!important;padding:0!important;background:transparent!important;border:0!important;text-align:center!important}
+.ah-review-button-only .ah-bundle-btn{display:inline-flex!important;min-width:min(100%,420px);padding:14px 22px!important}
+.ah-badges{align-items:stretch!important;gap:10px!important;padding:12px 14px!important}
+.ah-badge{display:flex!important;align-items:flex-start!important;gap:10px!important;height:100%!important;min-height:118px!important;box-sizing:border-box!important;padding:14px!important;border-radius:16px!important;font-size:13px!important;line-height:1.45!important}
+.ah-badge-icon{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.72);color:#008037}
+.ah-badge-gold .ah-badge-icon{color:#8a6400}
+.ah-badge-icon svg{width:22px;height:22px;display:block}
+.ah-badge strong{font-size:15px!important;line-height:1.25!important;margin:0 0 4px!important}
+.ah-badge p{margin:0!important}
+.ah-badge-link{display:inline-block;margin-top:7px;padding:7px 11px;border-radius:999px;background:#008037;color:#fff!important;text-decoration:none!important;font-weight:900}
+.shop-card{display:flex!important;flex-direction:column!important}
+.shop-card .shop-image-link,.shop-card.featured .shop-image-link{display:block!important;height:auto!important;flex:0 0 auto!important}
+.shop-card .shop-card-body{order:2!important;flex:0 0 auto!important}
+.shop-card.featured .shop-card-body{padding-top:0!important}
+@media(max-width:520px){.ah-badge{min-height:132px!important;padding:12px!important;gap:8px!important}.ah-badge-icon{flex-basis:34px;width:34px;height:34px}.ah-badge-icon svg{width:20px;height:20px}.ah-badge strong{font-size:14px!important}}
