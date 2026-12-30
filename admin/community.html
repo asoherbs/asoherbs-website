@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community moderation | Asoherbs</title>
+<style>
+body{font:16px/1.55 Arial,sans-serif;background:#f7faf5;color:#243328;margin:0;padding:22px}
+.wrap{max-width:950px;margin:auto}
+h1{color:#008037}
+.post{background:#fff;border:1px solid #dce8d9;border-radius:14px;padding:18px;margin:14px 0}
+.post.pending{border-left:6px solid #F5BD00}
+.meta{color:#66736a;font-size:14px}
+button{padding:10px 16px;margin:8px 8px 0 0;border:0;border-radius:8px;background:#008037;color:#fff;cursor:pointer;font:inherit;font-weight:700}
+button.reject{background:#a33}
+button.ghost{background:#fff;color:#243328;border:2px solid #cfe3c8}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;background:#eee;color:#555}
+.badge-owner{background:#F5BD00;color:#183323}
+.badge-flag{background:#fde2e2;color:#8a1f1f}
+textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd8c9;border-radius:8px;font:inherit;margin-top:8px}
+label{display:block;font-weight:700;margin-top:14px}
+#msg{color:#536358;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Community moderation</h1>
+  <p>Nothing shows publicly until you approve it here, the same way as reviews. Your own replies publish immediately with your gold founder badge.</p>
+  <p id="msg">Loading…</p>
+  <p>
+    <button class="ghost" type="button" onclick="load()">Refresh</button>
+    <button class="reject" type="button" onclick="deleteSamples()">Delete all SAMPLE posts</button>
+  </p>
+  <h2>Topics</h2>
+  <div id="topics"></div>
+  <h2>Comments</h2>
+  <div id="comments"></div>
+  <h2>Reports</h2>
+  <div id="reports"></div>
+</main>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function badges(x){
+  let b='';
+  if(x.is_owner)b+=' <span class="badge badge-owner">✓ Oluwabukola • Founder</span>';
+  if(x.is_sample)b+=' <span class="badge">SAMPLE</span>';
+  if(x.flagged)b+=' <span class="badge badge-flag">CHECK: link/phone/scam words</span>';
+  return b;
+}
+async function api(payload){
+  const r=await fetch('/api/admin/community',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Update failed');
+  return d;
+}
+async function load(){
+  const m=document.getElementById('msg');
+  try{
+    const r=await fetch('/api/admin/community',{credentials:'same-origin',cache:'no-store'});
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'Unable to load community posts');
+    const c=d.counts||{};
+    m.textContent=`${c.pending_topics||0} topics waiting · ${c.pending_comments||0} comments waiting · ${c.open_reports||0} open reports · ${c.samples||0} sample posts`;
+    document.getElementById('topics').innerHTML=d.topics.map(t=>`
+      <article class="post ${t.status==='pending'?'pending':''}">
+        <strong>${esc(t.title)}</strong>${badges(t)}
+        <p>${esc(t.body)}</p>
+        <p class="meta">${esc(t.section)} · By ${esc(t.author_name)}${t.is_anonymous?' (anonymous)':''} · ${esc(t.created_at)} · Status: <strong>${esc(t.status)}</strong></p>
+        <button type="button" onclick="moderate('topic',${t.id},'approved')">Approve &amp; publish</button>
+        <button class="reject" type="button" onclick="moderate('topic',${t.id},'rejected')">Reject</button>
+        <button class="ghost" type="button" onclick="moderate('topic',${t.id},'delete')">Delete</button>
+        <label for="reply-${t.id}">Reply as Oluwabukola (publishes immediately with your badge)</label>
+        <textarea id="reply-${t.id}" rows="3" maxlength="2000" placeholder="Write your reply in your own words…"></textarea>
+        <button type="button" onclick="ownerReply(${t.id})">Publish my reply</button>
+      </article>`).join('')||'<p>No topics yet.</p>';
+    document.getElementById('comments').innerHTML=d.comments.map(x=>`
+      <article class="post ${x.status==='pending'?'pending':''}">
+        <strong>${esc(x.author_name)}</strong>${badges(x)}
+        <p>${esc(x.body)}</p>
+        <p class="meta">On topic: ${esc(x.topic_title||x.topic_id)} · ${esc(x.created_at)} · Status: <strong>${esc(x.status)}</strong></p>
+        <button type="button" onclick="moderate('comment',${x.id},'approved')">Approve &amp; publish</button>
+        <button class="reject" type="button" onclick="moderate('comment',${x.id},'rejected')">Reject</button>
+        <button class="ghost" type="button" onclick="moderate('comment',${x.id},'delete')">Delete</button>
+      </article>`).join('')||'<p>No comments yet.</p>';
+    document.getElementById('reports').innerHTML=d.reports.map(x=>`
+      <article class="post">
+        <strong>${esc(x.target_type)} #${x.target_id}</strong>
+        <p>${esc(x.reason)}</p>
+        <p class="meta">${esc(x.created_at)} · Status: <strong>${esc(x.status)}</strong></p>
+        ${x.status==='open'?`<button type="button" onclick="resolveReport(${x.id})">Mark resolved</button>`:''}
+      </article>`).join('')||'<p>No reports.</p>';
+  }catch(e){m.textContent=e.message+' Please sign in as admin first, then refresh this page.'}
+}
+async function moderate(type,id,status){
+  if(status==='delete'&&!confirm('Delete this post permanently?'))return;
+  try{await api({target_type:type,id,status});load()}catch(e){alert(e.message)}
+}
+async function ownerReply(topicId){
+  const body=document.getElementById('reply-'+topicId).value.trim();
+  if(!body){alert('Write your reply first.');return}
+  try{const d=await api({action:'owner_reply',topic_id:topicId,body});alert(d.message);load()}catch(e){alert(e.message)}
+}
+async function resolveReport(id){
+  try{await api({action:'resolve_report',id});load()}catch(e){alert(e.message)}
+}
+async function deleteSamples(){
+  if(!confirm('Delete every SAMPLE topic and comment? Real posts will not be touched.'))return;
+  try{const d=await api({action:'delete_samples'});alert(d.message);load()}catch(e){alert(e.message)}
+}
+load();
+</script>
+</body>
+</html>
